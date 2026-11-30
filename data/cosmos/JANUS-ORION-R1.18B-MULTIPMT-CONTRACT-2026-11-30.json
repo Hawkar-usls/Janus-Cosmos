@@ -1,0 +1,10 @@
+{
+  "schema": "janus.orion.r118b.multi-pmt.contract.v1",
+  "parent": "95818f33f4875c8021add02ffdfeb92728b4b657",
+  "source_artifact": 15404685828,
+  "selection": "same 13 DUs, earliest triggered hit per PMT, >=8 distinct PMTs per DOM, same eligible DOMs all methods",
+  "fit": "R1.17 training-only first-DOM track fit, each held-out DU excluded; calculate each PMT residual with its own position; aggregate min, 25th percentile, median; subtract respective training median; ORION spatial memory on q25 training residuals after global centering",
+  "comparison": "min vs q25 vs median vs q25+memory, same eligible DOMs; exact R1.18 calibration/test DU split, same connected window scan and strict max calibration threshold, all signs and shifts, no post-exam tuning",
+  "claim_ceiling": "post-primary exploratory repair, same single event, held-out injections only, no hardware clock or new physics claim",
+  "physical_admission": false
+}
