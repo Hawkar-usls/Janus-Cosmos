@@ -98,3 +98,14 @@ jobs:
           name: orion-r13-surface-homeostasis
           path: /tmp/orion-r13/
           retention-days: 30
+      - name: ORION R1.4 Physarum Physarius and protected AMR
+        run: |
+          python -m unittest discover -s tests -p 'test_janus_orion_r14.py' -v
+          python workspace/janus_orion_r14_physarum.py --out /tmp/orion-r14/surface.json
+          python workspace/janus_orion_r14_amr.py --out /tmp/orion-r14/amr.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r14-physarius-spacetime
+          path: /tmp/orion-r14/
+          retention-days: 30
