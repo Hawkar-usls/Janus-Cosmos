@@ -1,0 +1,110 @@
+{
+  "schema": "janus.orion.r19.discovery.contract.v1",
+  "status": "PREREGISTERED_NOT_RESULT",
+  "parent": {
+    "pr": 843,
+    "commit": "68cd1b973ff68b55fc40969489328b934fc1daac",
+    "bridge_blob": "4c985af2c88c9d17509238e38615a823df74e368",
+    "orion_r18_receipt": "185da46004e89054960d5b23a5698d608ca56dfa",
+    "source_artifact": 15384209503,
+    "source_sha256": "6a717f98d17d123c0e2b22ca2731c828ebbda3eb97541373e36c20f384ff9cd0"
+  },
+  "pins": {
+    "beetle": {
+      "repo": "Hawkar-usls/janus-lapis",
+      "commit": "f6a30b41fca4ce1dc636909e2c4c14b29891cbaf",
+      "source_blob": "cdeb4777fdd1df49090f60e36a995951fe214924"
+    },
+    "topa": {
+      "repo": "Hawkar-usls/TOPA",
+      "commit": "98a92e8abb4f05c41aae2921f0d956a210a74429",
+      "source_blob": "2c759d5be357af4ab3526d8c1ff61ace541c076b"
+    }
+  },
+  "scope": "Cell 202 forensic hypotheses only; no physical admission",
+  "budget": {
+    "max_requests_per_run": 16,
+    "max_new_candidates_per_run": 48,
+    "max_metadata_bytes_per_run": 5000000
+  },
+  "lanes": [
+    {
+      "lens": "FORWARD",
+      "topic": "Cell 202 candidate B2 1040+24A and 87GB 105148.6+222705 source identification",
+      "terms": [
+        "J1043.2+2408",
+        "J1054.5+2211",
+        "B2 1040+24A",
+        "blazar",
+        "IceCube"
+      ],
+      "arxiv": "all:\"J1043.2+2408\" OR all:\"J1054.5+2211\" OR all:\"B2 1040+24A\"",
+      "zenodo": "\"J1043.2+2408\" OR \"J1054.5+2211\" OR \"B2 1040+24A\""
+    },
+    {
+      "lens": "REVERSE",
+      "topic": "Independent gamma-neutrino time correlation and Fermi light curves",
+      "terms": [
+        "Fermi LAT",
+        "IceCube",
+        "blazar",
+        "Light Curve Repository",
+        "neutrino"
+      ],
+      "arxiv": "all:\"IceCube\" AND (all:\"Light Curve Repository\" OR all:\"blazar flare\")",
+      "zenodo": "\"Fermi\" AND \"neutrino\" AND \"blazar\""
+    },
+    {
+      "lens": "COUNTEREVIDENCE",
+      "topic": "IceTracks DR2 response, azimuth systematics and conditional scrambling",
+      "terms": [
+        "IceCube",
+        "IceTracks",
+        "time scrambling",
+        "effective area",
+        "azimuth"
+      ],
+      "arxiv": "all:\"IceCube\" AND (all:\"IceTracks\" OR all:\"azimuth\" OR all:\"time scrambling\")",
+      "zenodo": "\"IceCube\" AND (\"effective area\" OR \"IceTracks\")"
+    },
+    {
+      "lens": "CONTROL",
+      "topic": "Calibrated point source likelihood, angular resolution and independent validation",
+      "terms": [
+        "SkyLLH",
+        "IceCube",
+        "point source",
+        "angular resolution",
+        "neutrino"
+      ],
+      "arxiv": "all:\"IceCube\" AND (all:\"SkyLLH\" OR all:\"point source\")",
+      "zenodo": "\"IceCube\" AND \"point source\""
+    }
+  ],
+  "gates": [
+    "pinned originals",
+    "four lanes attempted with errors recorded",
+    "candidate dedup and canonical content hash",
+    "native TOPA hypotheses only, no world truth implied",
+    "negative controls reject heuristic authority, missing falsification, false independent replication, hypothesis promotion",
+    "at least one genuine scout candidate for live connection pass"
+  ],
+  "scientific_admission": false,
+  "production": false,
+  "live_cortex_write": false,
+  "external_effect_authority_delta": 0,
+  "native_input_gates": {
+    "RETINA": {
+      "commit": "1215a48389dd7fb6c21be696501cf2a210b17459",
+      "source_blob": "8967f278c6b4d3c35709bacbdcb3b9212233b682",
+      "status": "HOLD_DOMAIN_MISMATCH",
+      "reason": "129 uniform finite waveform samples required; irregular 30-day event counts and source-count permutations are not a calibrated waveform; no interpolation or classification as causal evidence"
+    },
+    "TACHYON": {
+      "commit": "b20c34ae955e9656e57a26082750a533b2059d97",
+      "source_blob": "8d679c2abf7f2f066a74129729b3906a4ea1739c",
+      "status": "HOLD_MISSING_IDENTIFIABLE_EVENT",
+      "reason": "No matched emission, independent calibrated timing reference, source lag constraint or five geometry-ms measurements; no synthetic adapter inputs."
+    }
+  }
+}
