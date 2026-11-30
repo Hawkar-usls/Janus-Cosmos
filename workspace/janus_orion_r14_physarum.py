@@ -10,10 +10,10 @@ import numpy as np
 from scipy.spatial import cKDTree
 from skimage.measure import find_contours,marching_cubes
 from janus_orion_r12_marching import field,reference,corners,cells,run as prior_run
-POLICIES=("HOMEOSTASIS","DIVERSITY","PHYSARUM")
+POLICIES=("HOMEOSTASIS","DIVERSITY","PHYSARUM","PHYSARIUS","FUSION")
 CASES=("CIRCLE_SPHERE","SHELL","GAP","HIDDEN")
 def choose_lane(policy,step,explore_streak,cross_count,unknown_count):
-    if policy in ("DIVERSITY","PHYSARUM"):policy="HOMEOSTASIS"
+    if policy in ("DIVERSITY","PHYSARUM","PHYSARIUS","FUSION"):policy="HOMEOSTASIS"
     if policy=="FIXED_25":return "EXPLORE" if step%4==0 or not cross_count else "HOLD"
     if policy!="HOMEOSTASIS":raise ValueError("policy")
     # Hard exploration floor and bounded exploration streak; respond to lack of contact.
@@ -24,7 +24,7 @@ def choose_lane(policy,step,explore_streak,cross_count,unknown_count):
 def run(case,dim,budget,policy):
     if policy not in POLICIES:raise ValueError("policy")
     started=time.perf_counter();tracemalloc.start()
-    net=TeroNetwork() if policy=="PHYSARUM" else None
+    net=TeroNetwork() if policy in ("PHYSARUM","FUSION") else None
     swarm=JonesSwarm() if net else None
     visits=Counter();flow_steps=0
     def tile(c):
@@ -67,7 +67,7 @@ def run(case,dim,budget,policy):
             lane="HOLD" if lane=="EXPLORE" else "EXPLORE"
             choices=crossing if lane=="HOLD" else possible
         if not choices:break
-        if policy in ("DIVERSITY","PHYSARUM") and lane=="EXPLORE":
+        if policy in ("DIVERSITY","PHYSARUM","PHYSARIUS","FUSION") and lane=="EXPLORE":
             # One common observable novelty score, plus donor routing in Physarum arm.
             candidates={tile(x[0]) for x in choices}
             novelty=[1/(1+visits[i]) if i in candidates else 0. for i in range(15)]
@@ -79,7 +79,18 @@ def run(case,dim,budget,policy):
             def score(x):
                 i=tile(x[0]);bonus=0.
                 if net:bonus=.05*sum(abs(q) for q in net.last[i])+.02*swarm.trail[i//5][i%5]
-                return (-x[0][1],-novelty[i]-bonus,min(abs(v) for v in values(x[0])),x[0][0])
+                rank=novelty[i]
+                if policy in ("PHYSARIUS","FUSION"):
+                    # Explicit spatial adapter of frozen metadata-only 5D weights.
+                    # No hidden geometry or outcome label; score has routing authority only.
+                    vv=values(x[0]);size=x[0][1]
+                    rarity=1/math.sqrt(1+visits[i])
+                    recurrence=min(1.,sum(tile(z[0])==i for z in choices)/8)
+                    anomaly=min(1.,(max(vv)-min(vv))/(math.sqrt(dim)*size/32))
+                    boundary=1. if min(abs(v) for v in vv)<size/64 else 0.
+                    utility=1/(1+x[2]/(2**dim))
+                    rank=.30*rarity+.25*recurrence+.20*anomaly+.05*boundary+.20*utility
+                return (-x[0][1],-rank-bonus,min(abs(v) for v in values(x[0])),x[0][0])
             c,children,cost=min(choices,key=score)
         else:
             c,children,cost=min(choices,key=lambda x:(-x[0][1],min(abs(v) for v in values(x[0])),x[0][0]))
@@ -109,7 +120,7 @@ def run(case,dim,budget,policy):
 def exam():
     rows=[run(c,d,b,m) for d,bs in [(2,(81,289)),(3,(125,729))] for b in bs for c in CASES for m in POLICIES]
     return dict(schema="janus.orion.r14.physarum.v1",rows=rows,
-        scope="R1.3 replay; same sample caps; 5x3 donor tile network (3D projection); diversity-only ablation; measured Python allocation not process RSS; only fully observed corners extracted; no global topology")
+        scope="R1.3 replay; same sample caps; 5x3 donor tile network (3D projection); diversity-only and PHYSARIUS-only ablations; measured Python allocation not process RSS; only fully observed corners extracted; no global topology")
 if __name__=="__main__":
     import argparse
     p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);a=p.parse_args()
