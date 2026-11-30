@@ -75,3 +75,15 @@ jobs:
           name: orion-r11-adaptive-crawling
           path: /tmp/orion-r11/
           retention-days: 30
+      - name: ORION R1.2 adaptive adhesion and marching controls
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 scipy==1.15.3 scikit-image==0.25.2
+          python -m unittest discover -s tests -p 'test_janus_orion_r12.py' -v
+          python workspace/janus_orion_r12.py --out /tmp/orion-r12/adhesion.json
+          python workspace/janus_orion_r12_marching.py --out /tmp/orion-r12/marching.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r12-adaptive-adhesion
+          path: /tmp/orion-r12/
+          retention-days: 30
