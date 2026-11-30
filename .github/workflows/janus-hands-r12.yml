@@ -18,6 +18,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Hawkar-usls/janus-lapis
+          ref: f6a30b41fca4ce1dc636909e2c4c14b29891cbaf
+          path: native-lapis
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Hawkar-usls/TOPA
+          ref: 98a92e8abb4f05c41aae2921f0d956a210a74429
+          path: native-topa
+          persist-credentials: false
+      - name: R1.9 cell 202 targeted native discovery
+        id: cell202
+        run: |
+          python -m venv /tmp/orion-r19-scout-venv
+          /tmp/orion-r19-scout-venv/bin/python -m pip install --only-binary=:all: -r native-lapis/requirements-ocean-beetle.txt
+          /tmp/orion-r19-scout-venv/bin/python workspace/janus_orion_r19_discovery.py native-lapis native-topa /tmp/orion-r19-discovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r19-cell202-native-discovery
+          path: /tmp/orion-r19-discovery/
+          retention-days: 30
       - name: Run contrast controls
         run: python -m unittest discover -s tests -p 'test_hands_r12.py' -v
       - name: Retrieve immutable R1.1 archive
