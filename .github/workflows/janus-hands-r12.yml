@@ -18,6 +18,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: R1.11 recover fixed independent ANTARES witness
+        timeout-minutes: 5
+        run: |
+          python -m venv /tmp/orion-r111-venv
+          /tmp/orion-r111-venv/bin/python -m pip install --only-binary=:all: numpy==2.2.6 scipy==1.15.3
+          /tmp/orion-r111-venv/bin/python workspace/janus_orion_r111_antares.py --out /tmp/orion-r111
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r111-antares-fixed
+          path: /tmp/orion-r111/
+          retention-days: 30
       - name: R1.10 independent public witness acquisition
         id: witness
         timeout-minutes: 9
