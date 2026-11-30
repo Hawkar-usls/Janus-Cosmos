@@ -1,0 +1,140 @@
+{
+  "schema": "janus.orion.r18.local-verified-receipt.v1",
+  "date": "2026-11-30",
+  "source": {
+    "run": 46430882193,
+    "raw_artifact": 15384209503,
+    "raw_sha256": "6a717f98d17d123c0e2b22ca2731c828ebbda3eb97541373e36c20f384ff9cd0",
+    "grid_artifact": 15384903898,
+    "grid_sha256": "ab448b21f7fa70232f3e50bfec9387b4811b20cbece5bb99cc54ed9596d70714"
+  },
+  "executed": {
+    "environment": "local Python NumPy 2.3.5",
+    "script_blob": "31587fa71f51c4dbc747993ebc9f03badf14460b",
+    "local_script_sha256": "cd13e8416388cd38517c2bd05bf34f406fc86a81ccfe26d48de42def5912a8f8",
+    "matches_local_blob": true,
+    "result_sha256": "2a0a30ef81f67dce0c893386e9c69ccb5df0548df8af50be823d0ef2bc3524a9",
+    "sensitivity_result_sha256": "6266c90b3732a35243d8aa9b9db55ce9a9a9bd5461c98751319615bc0e80f3862",
+    "sensitivity_script_sha256": "4dbff32e09ee9770f02a5044e72754235165a87632716da6d4ff836ee6dd3019",
+    "runtime_seconds": 11.205595803999984
+  },
+  "design": {
+    "grid": [
+      12,
+      24
+    ],
+    "seed": 20261130,
+    "permutations": 199,
+    "strata": "season/30-day/reconstructed muon log-energy bin",
+    "chronological_internal_holdout": true,
+    "external_preregistration": false,
+    "absolute_exposure_corrected": false
+  },
+  "audit": {
+    "IC86_rows": 1397488,
+    "older_IC40_59_79_rows": 245867,
+    "all_rows": 1643355,
+    "outside_uptime": 0
+  },
+  "discovery": {
+    "n": 621887,
+    "global_p": 0.58,
+    "max_abs_z": 2.9320182006479083
+  },
+  "holdout": {
+    "n": 775601,
+    "global_p": 0.02,
+    "max_abs_z": 4.065901888780441
+  },
+  "discovery_candidates": [
+    {
+      "cell": 121,
+      "early_z": 2.9320182006479083,
+      "late_z": 0.9184121475850074,
+      "holdout_p": 0.185
+    },
+    {
+      "cell": 282,
+      "early_z": -2.246901983281206,
+      "late_z": 0.9957155749749041,
+      "holdout_p": 0.85
+    }
+  ],
+  "late_candidate": {
+    "cell": 202,
+    "ra_deg": [
+      150,
+      165
+    ],
+    "dec_deg": [
+      19.47122063449069,
+      30
+    ],
+    "count": 3750,
+    "expected": 3532.99,
+    "z": 4.065901888780441,
+    "early_z": -1.3212920796101693,
+    "early_count": 2783,
+    "early_expected": 2850.805,
+    "selection": "posthoc",
+    "older_configs": {
+      "n": 245867,
+      "count": 895,
+      "expected": 867.315,
+      "z": 0.9845524529955809,
+      "p_one_sided": 0.175,
+      "global_p": 0.315
+    },
+    "sensitivity": [
+      {
+        "days": 7,
+        "global_p": 0.135,
+        "z": 3.4502095887733804,
+        "expected": 3538.39
+      },
+      {
+        "days": 30,
+        "global_p": 0.02,
+        "z": 4.065901888780441,
+        "expected": 3532.99
+      },
+      {
+        "days": 60,
+        "global_p": 0.025,
+        "z": 3.8286291702326816,
+        "expected": 3521.99
+      }
+    ]
+  },
+  "cross_catalog_alignment": [
+    {
+      "name": "Auger SD750",
+      "p": 0.625
+    },
+    {
+      "name": "Auger inclined",
+      "p": 0.4583333333333333
+    },
+    {
+      "name": "Auger SD1500",
+      "p": 0.9166666666666666
+    },
+    {
+      "name": "Fermi LAT",
+      "p": 0.875
+    },
+    {
+      "name": "CHIME",
+      "p": 0.16666666666666666
+    }
+  ],
+  "limits": [
+    "conditional time exchangeability not full instrument response",
+    "199 permutations; coarse Monte Carlo precision",
+    "same detector history is not independent physical confirmation",
+    "cross-catalog map alignment only, no matched event or flux inference",
+    "late candidate did not replicate, window sensitivity, retain as HOLD",
+    "local run only; no R1.8 CI confirmation"
+  ],
+  "physical_admission": false
+}
