@@ -1,0 +1,25 @@
+name: HANDS R1.1 research acquisition
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/hands-r1-multimessenger-20261130]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay catalog count map
+        run: |
+          python3 workspace/janus_hands_r11.py
+          python3 workspace/janus_hands_r1.py
+      - name: Acquire bounded public source samples
+        run: python3 scripts/fetch_hands_r11.py --out /tmp/hands-r11
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-r11-acquisition
+          path: /tmp/hands-r11/
+          retention-days: 7
