@@ -59,6 +59,13 @@ def components(points):
                 if v in todo:todo.remove(v);group.add(v);q.append(v)
         out.append(group)
     return out
+def cycle_rank(points):
+    return sum(sum(v in points for v in neighbors(p)) for p in points)//2-len(points)+len(components(points))
+def centroid(points):
+    return tuple(mean(p[i] for p in points) for i in (0,1)) if points else None
+def displacement_error(a,b,c,d):
+    if any(v is None for v in (a,b,c,d)):return None
+    return math.hypot(*[(b[i]-a[i])-(d[i]-c[i]) for i in (0,1)])
 def scan(observe,method,seeds,budget=BUDGET):
     if method not in METHODS:raise ValueError("method")
     if budget<0 or budget>N*N:raise ValueError("budget")
@@ -102,12 +109,13 @@ def warm(points,seed):
 def exam():
     rows=[]
     for case in range(120):
-        past={m:set() for m in METHODS}
+        past={m:set() for m in METHODS};last_truth=None
         for frame in range(FRAMES):
             truth,missing,decoy,obs,seed=make(case,frame)
             for m in METHODS:
                 seeds=[seed] if frame==0 else warm(past[m],seed)
                 hit,seen,sides=scan(obs,m,seeds)
+                motion_error=displacement_error(centroid(past[m]),centroid(hit),last_truth,centroid(truth))
                 past[m]=hit
                 tp=len(hit&truth);fp=len(hit-truth)
                 # Missing and rejected sites never become inferred contour points.
@@ -118,11 +126,17 @@ def exam():
                     false_points=fp,decoy_points=len(hit&decoy),missing_fabricated=len(hit&missing),
                     components=len(components(hit)),true_components_observable=len(components(truth-missing)),
                     branch_nodes=sum(sum(v in hit for v in neighbors(p))>=3 for p in hit),
+                    cycle_rank=cycle_rank(hit),truth_cycle_rank=cycle_rank(truth-missing),
+                    displacement_error_grid=motion_error,
                     two_front_queries=sides))
+            last_truth=centroid(truth)
     def aggregate(rs):
         return {m:{**{k:mean(r[k] for r in rs if r["method"]==m) for k in ("queries","recall","observable_recall","false_points","decoy_points","missing_fabricated")},
           "precision_nonempty":mean([r["precision"] for r in rs if r["method"]==m and r["precision"] is not None] or [0]),
-          "empty_rate":mean(r["precision"] is None for r in rs if r["method"]==m)} for m in METHODS}
+          "empty_rate":mean(r["precision"] is None for r in rs if r["method"]==m),
+          "cycle_rank_match":mean(r["cycle_rank"]==r["truth_cycle_rank"] for r in rs if r["method"]==m),
+          "motion_error_grid":mean([r["displacement_error_grid"] for r in rs if r["method"]==m and r["displacement_error_grid"] is not None] or [0]),
+          "motion_pairs":sum(r["displacement_error_grid"] is not None for r in rs if r["method"]==m)} for m in METHODS}
     return {"schema":"janus.orion.r11.synthetic.v1","cases":120,"frames_per_case":FRAMES,"budget_sites":BUDGET,
             "totals":aggregate(rows),"families":{f:aggregate([r for r in rows if r["family"]==f]) for f in FAMILIES},
             "rows":rows,"physical_admission":False,"scope":"2D discrete contour support; seed supplied only in first frame; no physical motion inferred"}
