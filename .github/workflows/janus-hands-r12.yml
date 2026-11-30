@@ -35,3 +35,23 @@ jobs:
           name: hands-r12-contrast
           path: /tmp/hands-r12/
           retention-days: 30
+      - name: R1.3 durable memory controls and replay
+        run: |
+          python -m unittest discover -s tests -p 'test_hands_r13.py' -v
+          python workspace/janus_hands_r13.py --out /tmp/hands-memory
+      - name: R1.4 annual exposure controls and replay
+        run: |
+          python -m unittest discover -s tests -p 'test_hands_r14.py' -v
+          python workspace/janus_hands_r14.py --summary /tmp/hands-r11-pinned/summary.zip --aux /tmp/hands-r11-pinned/auxiliary.zip --out /tmp/hands-r14/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-r14-motion
+          path: /tmp/hands-r14/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-r13-memory-replay
+          path: /tmp/hands-memory/
+          retention-days: 30
