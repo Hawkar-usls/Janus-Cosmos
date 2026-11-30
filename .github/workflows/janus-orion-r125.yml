@@ -1,0 +1,29 @@
+name: ORION R1.25 external witness acquisition
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/fetch_orion_r125_witness.py'
+      - '.github/workflows/janus-orion-r125.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/fetch_orion_r125_witness.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r125-external-witness
+          path: /tmp/orion-r125-witness/
+          retention-days: 30
