@@ -1,18 +1,20 @@
 name: HANDS R1.1 research acquisition
 on:
   workflow_dispatch:
-  push:
-    branches: [research/hands-r1-multimessenger-20261130]
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
   replay:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - name: Replay catalog count map
         run: |
+          python3 -m unittest discover -s tests -p 'test_hands_r11.py' -v
           python3 workspace/janus_hands_r11.py
           python3 workspace/janus_hands_r1.py
       - name: Acquire bounded public source samples
