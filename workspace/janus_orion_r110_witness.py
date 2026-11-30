@@ -44,17 +44,19 @@ def main(out):
     # Read official registered public service; full table, not selected only by outcome.
     for label,endpoint,query,expected in [
         ("antares_2007_2012","https://dc.g-vo.org/tap/sync","SELECT * FROM antares.data",5921),
+        ("amanda_2000_2006","https://dc.g-vo.org/tap/sync","SELECT * FROM amanda.nucand",-1),
         ("antares_2017_registry","https://dc.g-vo.org/tap/sync","SELECT DISTINCT access_url FROM rr.interface NATURAL JOIN rr.capability WHERE ivoid='ivo://km3net.org/ant20_01/nu/cone' AND standard_id LIKE 'ivo://ivoa.net/std/conesearch%'",None)
     ]:
         def parse(raw,label=label,expected=expected):
             t=table(raw)
-            if expected and len(t)!=expected:raise ValueError("unexpected row count")
+            if expected and expected>0 and len(t)!=expected:raise ValueError("unexpected row count")
             cols=list(t.colnames)
-            if not expected:
+            if expected is None:
                 return dict(rows=len(t),columns=cols,access_urls=[clean_url(str(x)) for x in t["access_url"]])
             lower={k.lower():k for k in cols}
             ra=next((lower[k] for k in ("ra","raj2000","raj2000_deg") if k in lower),None);dec=next((lower[k] for k in ("dec","dej2000","dej2000_deg") if k in lower),None)
             if ra is None or dec is None:raise ValueError("unknown coordinate columns")
+            if not 0<len(t)<20000:raise ValueError("empty/truncated table")
             a,b=np.asarray(t[ra],float),np.asarray(t[dec],float)
             if not np.isfinite(a).all() or not np.isfinite(b).all() or np.any((a<0)|(a>=360)|(abs(b)>90)):raise ValueError("invalid coordinates")
             out=[]
@@ -67,6 +69,23 @@ def main(out):
             for j,name in enumerate(TARGETS):out.append(dict(source=name,cone_deg=1,observed=obs[j],expected=float(mu[j]),p_upper=float(np.mean(stack[:,j]>=obs[j]))))
             return dict(rows=len(t),columns=cols,source_counts=out,conditional_max_p=float(np.mean(mx>=mx[0])),scope="RA-uniform conditional on observed declinations; older noncontemporaneous sample; not calibrated instrument likelihood")
         attempt(label,tap(endpoint,query),parse)
+    # Follow registered ANTARES 2017 cone service for full all-sky sample, not a new detector.
+    rr=next((r for r in receipts if r["name"]=="antares_2017_registry" and r["status"]=="PARSED"),None)
+    if rr:
+        for u in rr["result"]["access_urls"][:2]:
+            if urllib.parse.urlparse(u).hostname not in ("vo.km3net.de","vo.km3net.org"):continue
+            def ant17(raw):
+                t=table(raw)
+                if len(t)!=8754:raise ValueError("incomplete 2017 event sample")
+                cols=list(t.colnames);ra=next((k for k in cols if k.lower() in ("ra","raj2000")),None);dec=next((k for k in cols if k.lower() in ("dec","dej2000")),None)
+                if not ra or not dec:raise ValueError("coordinate schema")
+                a,b=np.asarray(t[ra],float),np.asarray(t[dec],float)
+                if not np.isfinite(a).all() or not np.isfinite(b).all() or np.any((a<0)|(a>=360)|(abs(b)>90)):raise ValueError("coordinate range")
+                return dict(rows=len(t),columns=cols,counts={n:int(np.sum(sep(a,b,*c)<=1)) for n,c in TARGETS.items()},scope="Full nested ANTARES sample descriptive 1 degree counts; not independent of 2007-2012")
+            attempt("antares_2007_2017",u+"?RA=0&DEC=0&SR=180",ant17);break
+    def kmmeta(raw):
+        d=json.loads(raw);return dict(id=d["id"],title=d["metadata"]["title"],files=[dict(name=f["key"],size=f["size"],checksum=f.get("checksum")) for f in d.get("files",[])])
+    attempt("km3net_public_event_metadata","https://zenodo.org/api/records/14860165",kmmeta)
     # KM3NeT published event: independent direction negative control, outside IceCube late window.
     km=dict(event="KM3-230213A",ra=94.3,dec=-7.8,mjd=59988.0533299,r99_deg=3.,separations_deg={n:float(sep(94.3,-7.8,*c)) for n,c in TARGETS.items()},source="https://doi.org/10.1038/s41586-024-08543-1",scope="Single event only; cannot exclude other observations")
     res=dict(schema="janus.orion.r110.witness.v1",targets=TARGETS,receipts=receipts,km3net_control=km,physical_admission=False,RETINA="HOLD_NO_VALIDATED_EVENT_CLASSIFIER",TACHYON="HOLD_NO_COMMON_EMISSION_OR_INDEPENDENT_CLOCK")
