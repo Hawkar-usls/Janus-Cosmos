@@ -26,11 +26,15 @@ def track(field, method, n=100):
             a,b=-3.,3.;fa,fb=sample(a),sample(b)
         if fa is None or fb is None or fa*fb>0:
             points.append(None);continue
+        missing=False
         for _ in range(8-used):
             m=(a+b)/2;fm=sample(m)
-            if fm is None:break
+            if fm is None:
+                missing=True;break
             if fa*fm<=0:b,fb=m,fm
             else:a,fa=m,fm
+        if missing:
+            points.append(None);continue
         y=(a+b)/2
         points.append(y);prev2,prev=prev,y
     return points,queries
