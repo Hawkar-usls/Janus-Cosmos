@@ -10,7 +10,7 @@ jobs:
   contrast:
     if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,6 +18,33 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: R1.10 independent public witness acquisition
+        id: witness
+        timeout-minutes: 9
+        run: |
+          python -m venv /tmp/orion-r110-venv
+          /tmp/orion-r110-venv/bin/python -m pip install --only-binary=:all: numpy==2.2.6 astropy==7.1.0
+          /tmp/orion-r110-venv/bin/python workspace/janus_orion_r110_witness.py --out /tmp/orion-r110-witness
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r110-independent-witness
+          path: /tmp/orion-r110-witness/
+          retention-days: 30
+      - name: R1.10 native SkyLLH pilot
+        id: skyllh
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          python -m venv /tmp/orion-r110-skyllh
+          /tmp/orion-r110-skyllh/bin/python -m pip install 'git+https://github.com/icecube/skyllh.git@fc5ee7b485bd5b036cba23d91080ab2606f8a942'
+          /tmp/orion-r110-skyllh/bin/python workspace/janus_orion_r110_skyllh.py --out /tmp/orion-r110-fit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r110-native-skyllh
+          path: /tmp/orion-r110-fit/
+          retention-days: 30
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: Hawkar-usls/janus-lapis
