@@ -109,3 +109,56 @@ jobs:
           name: orion-r14-physarius-spacetime
           path: /tmp/orion-r14/
           retention-days: 30
+  open-corpus-routing:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical and public data readers
+        run: python -m pip install --only-binary=:all: numpy==2.2.6 scipy==1.15.3 astropy==7.1.0 h5py==3.13.0
+      - name: Exact routing controls and 120 graphs
+        run: |
+          python -m unittest discover -s tests -p 'test_janus_orion_r16.py' -v
+          python workspace/janus_orion_r16_routing.py --out /tmp/orion-r16/routing.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orion-r16-exact-routing
+          path: /tmp/orion-r16/routing.json
+          retention-days: 30
+      - name: Retrieve pinned Auger and terrestrial observations
+        uses: actions/download-artifact@v4
+        with:
+          name: hands-r11-acquisition
+          run-id: '46411535837'
+          github-token: ${{ github.token }}
+          path: /tmp/hands-r11-pinned
+      - name: Public corpus bounded acquisition
+        run: python scripts/fetch_orion_open_r15.py --out /tmp/orion-open-raw
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r16-source-acquisition
+          path: /tmp/orion-open-raw/
+          retention-days: 30
+      - name: Real data grid coverage exam
+        run: python workspace/janus_orion_r15_open.py --pinned /tmp/hands-r11-pinned --raw /tmp/orion-open-raw --out /tmp/orion-r16/open
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r16-open-grid-results
+          path: /tmp/orion-r16/open/
+          retention-days: 30
+      - name: Known graph traversal on measured grids
+        run: python workspace/janus_orion_r16_discovery.py --fields /tmp/orion-r16/open/fields.npz --out /tmp/orion-r16/discovery.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r16-open-traversal
+          path: /tmp/orion-r16/discovery.json
+          retention-days: 30
