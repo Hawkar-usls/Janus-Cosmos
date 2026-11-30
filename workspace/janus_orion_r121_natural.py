@@ -3,7 +3,6 @@ import argparse, hashlib, json, zipfile, itertools
 from pathlib import Path
 from collections import defaultdict
 import numpy as np
-import km3io
 from scipy.sparse.csgraph import connected_components
 PIN="842dd3605235a6ac98f05d84e7e93605a78799bc53708252131be98f5612b454"
 FILE="KM3NeT_00000267_00025291_L1.root"
@@ -30,7 +29,7 @@ def brute(t,c):
 def fields(a,k):
     try:return np.asarray(a[k],dtype=np.int64)
     except (TypeError,KeyError,IndexError):return np.asarray(getattr(a,k),dtype=np.int64)
-def main(archive,out):
+def main(archive,out,decoded):
     out.mkdir(parents=True,exist_ok=True)
     assert hashlib.sha256(archive.read_bytes()).hexdigest()==PIN
     with zipfile.ZipFile(archive) as z:
@@ -38,13 +37,17 @@ def main(archive,out):
         (out/FILE).write_bytes(b)
         geom=z.read("km3net_offline.detx").decode()
     assert next(l for l in geom.splitlines() if l.strip() and not l.startswith("#")).split()[0]=="44"
-    f=km3io.OnlineReader(str(out/FILE))
+    rows=np.loadtxt(decoded,delimiter=',',skiprows=1,dtype=np.int64)
+    assert rows.shape==(503333,5) and set(rows[:,0])=={0,1,2}
+    order=np.lexsort((rows[:,1],rows[:,0]));rows=rows[order]
     allh=[];slices=[];n=0;checks=0
     for s in range(3):
-        frames=f.timeslices.stream("L1",s).frames
+        slab=rows[rows[:,0]==s]
+        cuts=np.r_[0,np.flatnonzero(np.diff(slab[:,1]))+1,len(slab)]
+        frames={int(slab[a,1]):slab[a:b,2:] for a,b in zip(cuts[:-1],cuts[1:])}
         hs={};raw=0;accepted=0;rejected=0
         for dom,a in sorted(frames.items()):
-            t=fields(a,"tdc");c=fields(a,"pmt");q=fields(a,"tot")
+            c,t,q=a.T
             assert len(t)==len(c)==len(q)
             raw+=len(t);valid=(c>=0)&(c<=30)&(q>=4)&(q<=255)&(t>=0)&(t<100_000_000)
             rejected+=int((~valid).sum());t=t[valid];c=c[valid];accepted+=len(t)
@@ -86,4 +89,4 @@ def main(archive,out):
     np.savez_compressed(out/"pair_histograms.npz",**{f"s{s}_dom{dom}":h for s,hs in enumerate(allh) for dom,h in hs.items()})
     print(json.dumps({**report,"folds":[{k:v for k,v in x.items() if k!="graphs"} for x in folds]},allow_nan=False),flush=True)
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args();main(a.archive,a.out)
+    p=argparse.ArgumentParser();p.add_argument("--archive",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--decoded",type=Path,required=True);a=p.parse_args();main(a.archive,a.out,a.decoded)
