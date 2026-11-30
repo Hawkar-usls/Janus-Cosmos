@@ -18,6 +18,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: R1.15 official TXS and KM3NeT reference acquisition
+        timeout-minutes: 5
+        run: python scripts/fetch_orion_r115_reference.py --out /tmp/orion-r115-reference
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r115-reference
+          path: /tmp/orion-r115-reference/
+          retention-days: 30
       - name: R1.12 ANTARES expanded independent-date witness
         timeout-minutes: 5
         run: |
