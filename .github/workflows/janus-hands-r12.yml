@@ -87,3 +87,14 @@ jobs:
           name: orion-r12-adaptive-adhesion
           path: /tmp/orion-r12/
           retention-days: 30
+      - name: ORION R1.3 surface homeostasis and curvature convergence
+        run: |
+          python -m unittest discover -s tests -p 'test_janus_orion_r13.py' -v
+          python workspace/janus_orion_r13.py --out /tmp/orion-r13/homeostasis.json
+          python workspace/janus_orion_r13_curvature.py --out /tmp/orion-r13/curvature.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r13-surface-homeostasis
+          path: /tmp/orion-r13/
+          retention-days: 30
