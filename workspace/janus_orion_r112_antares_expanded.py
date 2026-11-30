@@ -57,11 +57,29 @@ def main(out):
             def verified(raw,f=f):
                 if len(raw)!=f["filesize"] or hashlib.md5(raw).hexdigest()!=f["checksum"]["value"]:raise ValueError("publisher checksum or length mismatch")
                 return True
-            ok=attempt("file_"+str(f["id"]),BASE+"/api/access/datafile/"+str(f["id"]),verified)
+            url=BASE+"/api/access/datafile/"+str(f["id"])
+            if f["id"]==10:
+                ok=attempt("file_10",url+"?format=tab",verified)
+                if not ok:ok=attempt("file_10",url+"?format=tsv",verified)
+                if not ok:
+                    # The provider advertises a distinct original CSV length, not its MD5.
+                    # Preserve exact original bytes as a separate provenance class.
+                    def original(raw):
+                        if len(raw)!=f.get("originalFileSize"):raise ValueError("original length")
+                        return True
+                    alt=attempt("file_10_original",url+"?format=original",original)
+                    if alt:
+                        raw=(out/"file_10_original.raw").read_bytes()
+                        r["original_event_header"]=raw.decode("utf-8-sig").splitlines()[0][:250]
+                        try:
+                            data=parse(raw);r["event_integrity"]="ORIGINAL_SIZE_MATCH_AND_SHA256_ONLY__PUBLISHER_TSV_MD5_NOT_VERIFIED"
+                        except Exception as e:r["original_parser_error"]=type(e).__name__
+            else:ok=attempt("file_"+str(f["id"]),url,verified)
             if ok and f["id"]==10:
                 raw=(out/"file_10.raw").read_bytes()
                 r["event_header"]=raw.decode("utf-8-sig").splitlines()[0][:250]
-                try:data=parse(raw)
+                try:
+                    data=parse(raw);r["event_integrity"]="PUBLISHER_MD5_VERIFIED"
                 except Exception as e:r["direct_parser_error"]=type(e).__name__
     if data is None:
         url="https://vo.km3net.de/tap/sync?"+urllib.parse.urlencode(dict(REQUEST="doQuery",LANG="ADQL",FORMAT="csv",MAXREC=10000,QUERY="SELECT * FROM ant20_01.main"))
