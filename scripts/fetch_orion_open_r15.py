@@ -26,13 +26,13 @@ def acquire(out):
         try:
             if cap<=0:raise ValueError("total cap exhausted")
             with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"JANUS open scientific research/1.5"}),timeout=60) as r:
-                raw=r.read(cap+1);rec["resolved_url"]=r.geturl()
+                raw=r.read(cap+1);rec["resolved_url"]=r.geturl().split("?",1)[0].split("#",1)[0];rec["resolved_url_query_omitted"]=True
             if not raw or len(raw)>cap:raise ValueError("empty or cap exceeded")
             if raw.lstrip().lower().startswith((b"<!doctype html",b"<html")):raise ValueError("HTML instead of data")
             if expected and hashlib.md5(raw).hexdigest().lower()!=expected.lower():raise ValueError("publisher MD5 mismatch")
             (out/name).write_bytes(raw)
             rec.update(status="BYTES_ACQUIRED",bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),publisher_md5=expected)
-        except Exception as exc:rec.update(status="BLOCKED",error=f"{type(exc).__name__}: {exc}")
+        except Exception as exc:rec.update(status="BLOCKED",error=f"{type(exc).__name__}: {re.sub(r'https?://\\S+', '[URL omitted]', str(exc))}")
         return rec
     # sequential bounded transfer; no parallel requests to same provider.
     for name,url in SOURCES.items():
