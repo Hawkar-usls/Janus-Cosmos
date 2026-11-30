@@ -65,3 +65,13 @@ jobs:
           name: hands-r15-tomography-orion
           path: /tmp/hands-r15/
           retention-days: 30
+      - name: ORION R1.1 topology and bidirectional exam
+        run: |
+          python -m unittest discover -s tests -p 'test_janus_orion_r11.py' -v
+          python workspace/janus_orion_r11.py --out /tmp/orion-r11/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r11-adaptive-crawling
+          path: /tmp/orion-r11/
+          retention-days: 30
