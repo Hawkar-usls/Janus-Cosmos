@@ -17,12 +17,12 @@ def sep(ra,dec,r,d):
     a,b,r,d=map(np.deg2rad,(ra,dec,r,d))
     return np.rad2deg(np.arccos(np.clip(np.sin(b)*np.sin(d)+np.cos(b)*np.cos(d)*np.cos(a-r),-1,1)))
 def parse(raw):
-    rows=list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))))
+    s=raw.decode("utf-8-sig");rows=list(csv.DictReader(io.StringIO(s),delimiter="\t" if "\t" in s.splitlines()[0] else ","))
     if len(rows)!=8754:raise ValueError("expected 8754 rows")
     names={k.lower().strip():k for k in rows[0]}
     def key(options):
         return next(names[k] for k in options if k in names)
-    ra=key(("ra","raj2000","ra_deg"));dec=key(("dec","dej2000","dec_deg"));mjd=key(("mjd","epoch_mjd","time_mjd","time"))
+    ra=key(("ra","raj2000","ra_deg","ra[deg]","ra (deg)"));dec=key(("dec","dej2000","dec_deg","dec[deg]","dec (deg)"));mjd=key(("mjd","epoch_mjd","time_mjd","time","mjd[day]","mjd (days)"))
     a=np.array([[float(q[k]) for k in (ra,dec,mjd)] for q in rows])
     if not np.isfinite(a).all() or np.any((a[:,0]<0)|(a[:,0]>=360)|(abs(a[:,1])>90)|(a[:,2]<54000)|(a[:,2]>58200)):raise ValueError("coordinates/time")
     if len(np.unique(a,axis=0))!=len(a):raise ValueError("duplicates")
@@ -49,8 +49,23 @@ def main(out):
     meta=attempt("metadata",BASE+"/api/datasets/:persistentId/?"+urllib.parse.urlencode({"persistentId":DOI}),lambda b:json.loads(b)["data"]["latestVersion"])
     if meta is not None:
         r["files"]=[dict(id=x["dataFile"]["id"],name=x["dataFile"]["filename"],size=x["dataFile"].get("filesize"),checksum=x["dataFile"].get("checksum")) for x in meta.get("files",[])]
-    url="https://vo.km3net.de/tap/sync?"+urllib.parse.urlencode(dict(REQUEST="doQuery",LANG="ADQL",FORMAT="csv",MAXREC=10000,QUERY="SELECT * FROM ant20_01.main"))
-    data=attempt("events_tap",url,parse)
+    data=None
+    if meta is not None:
+        for row in meta.get("files",[]):
+            f=row["dataFile"];name=f["filename"]
+            if row.get("restricted") or f["id"] not in (7,8,9,10):continue
+            def verified(raw,f=f):
+                if len(raw)!=f["filesize"] or hashlib.md5(raw).hexdigest()!=f["checksum"]["value"]:raise ValueError("publisher checksum or length mismatch")
+                return True
+            ok=attempt("file_"+str(f["id"]),BASE+"/api/access/datafile/"+str(f["id"]),verified)
+            if ok and f["id"]==10:
+                raw=(out/"file_10.raw").read_bytes()
+                r["event_header"]=raw.decode("utf-8-sig").splitlines()[0][:250]
+                try:data=parse(raw)
+                except Exception as e:r["direct_parser_error"]=type(e).__name__
+    if data is None:
+        url="https://vo.km3net.de/tap/sync?"+urllib.parse.urlencode(dict(REQUEST="doQuery",LANG="ADQL",FORMAT="csv",MAXREC=10000,QUERY="SELECT * FROM ant20_01.main"))
+        data=attempt("events_tap",url,parse)
     if data is not None:
         a,cols=data;r.update(status="PARSED",columns=cols,rows=len(a),holdout=analyze(a))
     else:r["status"]="HOLD_NO_VERIFIED_EVENT_TABLE"
