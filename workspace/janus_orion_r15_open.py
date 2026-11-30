@@ -22,8 +22,9 @@ def read_csv(p):
 def coord_rows(rows,ra,dec):
     a=[];b=[]
     for row in rows:
-        try:a.append(float(row[ra]));b.append(float(row[dec]))
-        except (TypeError,ValueError):a.append(float("nan"));b.append(float("nan"))
+        try:x,y=float(row[ra]),float(row[dec])
+        except (TypeError,ValueError):x=y=float("nan")
+        a.append(x);b.append(y)
     return skymap(a,b)
 def collect(pinned,raw):
     fields=[];audit=[]
@@ -95,8 +96,9 @@ def collect(pinned,raw):
                 for line in f:
                     if not line.strip() or line.startswith("#"):continue
                     row=split(line)
-                    try:a.append(float(row[i]));b.append(float(row[j]))
-                    except (IndexError,ValueError):a.append(float("nan"));b.append(float("nan"))
+                    try:x,y=float(row[i]),float(row[j])
+                    except (IndexError,ValueError):x=y=float("nan")
+                    a.append(x);b.append(y)
                     if len(a)>=50000:
                         gg,nn,ee=skymap(a,b);g+=gg;n+=nn;e+=ee;a=[];b=[]
                 gg,nn,ee=skymap(a,b);g+=gg;n+=nn;e+=ee
@@ -217,6 +219,15 @@ def main():
         scope="Descriptive sampled-grid retrieval only. No exposure correction, inference of source distance, flux anomaly or timing claim.")
     (a.out/"open-exam.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     np.savez_compressed(a.out/"fields.npz",**{name:g for name,g,_ in fields})
+    aggregate={}
+    for kind in sorted({r["kind"] for r in rows}):
+        for b in BUDGETS:
+            for m in POLICIES:
+                rr=[r for r in rows if r["kind"]==kind and r["policy"]==m and r["budget"]==b]
+                if not rr:continue
+                aggregate[f"{kind}:{b}:{m}"]={k:float(np.mean([r[k] for r in rr if r[k] is not None])) if any(r[k] is not None for r in rr) else None for k in ("hot_recall","cold_recall","coverage","runtime_s")}
+    result["aggregate"]=aggregate
+    (a.out/"open-exam.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
     print(json.dumps({k:v for k,v in result.items() if k!="rows"},allow_nan=False),flush=True)
     if not fields:raise SystemExit("no parsed field")
 if __name__=="__main__":main()
