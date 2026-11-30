@@ -1,0 +1,87 @@
+{
+  "schema": "janus.orion.r110.contract.v1",
+  "date": "2026-11-30",
+  "targets": [
+    {
+      "name": "4FGL J1043.2+2408",
+      "association": "B2 1040+24A",
+      "ra_deg": 160.8052978515625,
+      "dec_deg": 24.145999908447266
+    },
+    {
+      "name": "4FGL J1054.5+2211",
+      "association": "87GB 105148.6+222705",
+      "ra_deg": 163.62789916992188,
+      "dec_deg": 22.191299438476562
+    }
+  ],
+  "parent": "3787d092537c109fda80a3207ba4299c687721b4",
+  "sources": {
+    "antares": {
+      "old": "https://dc.g-vo.org/tableinfo/antares.data",
+      "new": "https://antares.in2p3.fr/data/data-set-for-the-2007-2017-antares-search-for-cosmic-neutrino-point-sources/",
+      "registry": "ivo://km3net.org/ant20_01/nu/cone",
+      "nested_not_independent": true
+    },
+    "km3net": {
+      "paper": "https://doi.org/10.1038/s41586-024-08543-1",
+      "archive": "https://zenodo.org/records/14860165",
+      "separation_deg": [
+        72.24776006821092,
+        74.18176996150669
+      ],
+      "scope": "single event not entire detector"
+    },
+    "baikal": {
+      "paper": "https://doi.org/10.1093/mnras/stad2641",
+      "arxiv": "https://arxiv.org/abs/2307.07327",
+      "years": "2018-2022",
+      "status": "PUBLICATION_IDENTIFIED_EVENT_TABLE_NOT_ACQUIRED"
+    },
+    "amanda": {
+      "table": "https://dc.g-vo.org/tableinfo/amanda.nucand",
+      "scope": "historical same South Pole site, not fully independent contemporaneous"
+    },
+    "baksan": {
+      "paper": "https://journals.rcsi.science/0367-6765/article/view/321443",
+      "scope": "different GRB search; no candidate event list verified"
+    },
+    "fermi": {
+      "source_list_blob": "1b28f7942fea480371ac4f23615b06bfffd4600f",
+      "api_blob": "9a49d7c35c674069f27f7e38745264c576edbf3f",
+      "both_listed": true,
+      "cadences": [
+        3,
+        7,
+        30
+      ],
+      "upper_limits_not_zero": true
+    },
+    "skyllh": {
+      "repo": "icecube/skyllh",
+      "commit": "fc5ee7b485bd5b036cba23d91080ab2606f8a942",
+      "tag": "v26.2.0",
+      "dataset": "IceTracks-DR2",
+      "control": "NGC1068",
+      "null_trials_per_target": 99,
+      "postselected": true
+    }
+  },
+  "valakas": {
+    "status": "UNRESOLVED_NAME",
+    "searched": [
+      "Valakas",
+      "Валакас"
+    ],
+    "not_assumed_baikal": true
+  },
+  "retina": {
+    "status": "HOLD",
+    "reason": "event-level response, injected calibrated signals and instrument controls required; native waveform model invalid"
+  },
+  "tachyon": {
+    "status": "HOLD",
+    "reason": "no common emission, source lag, independent clock"
+  },
+  "physical_admission": false
+}
