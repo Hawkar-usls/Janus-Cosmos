@@ -55,3 +55,13 @@ jobs:
           name: hands-r13-memory-replay
           path: /tmp/hands-memory/
           retention-days: 30
+      - name: R1.5 tomography and ORION controls
+        run: |
+          python -m unittest discover -s tests -p 'test_hands_r15.py' -v
+          python workspace/janus_hands_r15.py --summary /tmp/hands-r11-pinned/summary.zip --out /tmp/hands-r15
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-r15-tomography-orion
+          path: /tmp/hands-r15/
+          retention-days: 30
