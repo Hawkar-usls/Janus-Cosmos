@@ -60,7 +60,7 @@ def primary(archive,contract):
             reader=csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig"))
             need={"id","gpstime","sd_energy","sd_theta","sd_ra","sd_dec"}
             if not need<=set(reader.fieldnames or []):raise ValueError("schema "+str(reader.fieldnames))
-            out=[]; seen=set(); total=0; excluded=0
+            out=[]; groups={}; total=0; excluded=0; invalid_id=0
             for r in reader:
                 total+=1
                 try:
@@ -68,12 +68,21 @@ def primary(archive,contract):
                     if not all(map(math.isfinite,(t,e,theta,ra,dec))) or not (t>0 and e>=10 and 0<=theta<60 and 0<=ra<360 and -90<=dec<=90):
                         excluded+=1;continue
                     ident=r["id"]
-                    if not ident or ident in seen:raise RuntimeError("duplicate ID")
-                    seen.add(ident);out.append((t,e,ra,dec))
+                    if not ident or not ident.strip():
+                        invalid_id+=1;continue
+                    groups.setdefault(ident.strip(),[]).append((t,e,theta,ra,dec))
                 except (ValueError,TypeError):excluded+=1
+    duplicate_exact=0; conflicting_rows=0; conflicting_ids=0
+    for ident, records in groups.items():
+        if len(set(records))!=1:
+            conflicting_ids+=1;conflicting_rows+=len(records);continue
+        duplicate_exact+=len(records)-1
+        t,e,theta,ra,dec=records[0];out.append((t,e,ra,dec))
+    if total != excluded+invalid_id+duplicate_exact+conflicting_rows+len(out):
+        raise RuntimeError("row accounting")
     split=contract["frozen"]["split_gps_s"]
     bins=[sum(lo<=r[1]<hi for r in out) for lo,hi in [(10,20),(20,40),(40,80),(80,160),(160,math.inf)]]
-    return {"source_rows":total,"selected":len(out),"excluded":excluded,"energy_counts_10_20_40_80_160_inf":bins,
+    return {"source_rows":total,"selected":len(out),"excluded":excluded,"identity_audit":{"invalid_id":invalid_id,"duplicate_identical_selected_fields":duplicate_exact,"conflicting_ids":conflicting_ids,"quarantined_conflicting_rows":conflicting_rows},"energy_counts_10_20_40_80_160_inf":bins,
             "energy_claim":"DESCRIPTIVE_ONLY","epoch_early":analyze([(a,d) for t,e,a,d in out if t<split]),
             "epoch_late":analyze([(a,d) for t,e,a,d in out if t>=split]),
             "replication_claim":"NOT_ESTABLISHED: split is same instrument; sign and selection need independent validation"}
