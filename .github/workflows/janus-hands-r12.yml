@@ -1,0 +1,37 @@
+name: HANDS R1.2 radiation contrast
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contrast:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run contrast controls
+        run: python -m unittest discover -s tests -p 'test_hands_r12.py' -v
+      - name: Retrieve immutable R1.1 archive
+        uses: actions/download-artifact@v4
+        with:
+          name: hands-r11-acquisition
+          run-id: '46411535837'
+          github-token: ${{ github.token }}
+          path: /tmp/hands-r11-pinned
+      - name: Verify primary file and run contrast
+        run: python workspace/janus_hands_r12.py --archive /tmp/hands-r11-pinned/summary.zip --output /tmp/hands-r12/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-r12-contrast
+          path: /tmp/hands-r12/
+          retention-days: 30
