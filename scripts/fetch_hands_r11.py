@@ -30,7 +30,7 @@ def acquire(out):
             req=urllib.request.Request(url,headers={"User-Agent":"JANUS-HANDS research acquisition/1.1"})
             with urllib.request.urlopen(req,timeout=25) as response:
                 raw=response.read(LIMIT+1)
-                r["resolved_url"]=response.geturl()
+                r["resolved_url"]=response.geturl().split("?",1)[0].split("#",1)[0];r["resolved_url_query_omitted"]=True
             if not raw or len(raw)>LIMIT: raise ValueError("empty/oversize")
             if expected and hashlib.md5(raw).hexdigest()!=expected: raise ValueError("published MD5 mismatch")
             if kind=="zip":
@@ -50,7 +50,7 @@ def acquire(out):
             (out/name).write_bytes(raw)
             r.update(status="ACQUIRED_FORMAT_CHECKED",bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),publisher_md5=expected)
         except Exception as exc:
-            r.update(status="BLOCKED",error=f"{type(exc).__name__}: {exc}")
+            r.update(status="BLOCKED",error=f"{type(exc).__name__}: {re.sub(r'https?://\\S+', '[URL omitted]', str(exc))}")
         receipts.append(r)
     result={"receipts":receipts,"physical_admission":False,"icecube_event_bytes_acquired":False,
             "fermi_new_bytes_acquired":False,"synchronized_near_earth_series":False}
