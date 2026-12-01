@@ -1,0 +1,177 @@
+{
+  "schema": "janus.orion.r1.1.cross_domain_contract.v1",
+  "date": "2026-11-30",
+  "status": "PREREGISTERED_NOT_EXECUTED",
+  "parent": {
+    "commit": "5a0fbce2e4edcf032c2b8bb6b906e1ba0140806e",
+    "module": "workspace/janus_hands_orion.py",
+    "blob": "50d4e65590993ba938718fb51dd406cd904c49e2",
+    "ci_run": 46416068068,
+    "ci_job": "success",
+    "artifact_id": 15377570219,
+    "artifact_digest": "sha256:89d36ca45d07fd02b95c5774b20c5c049f3e33761b3a86d0345f9eda77e7d606",
+    "limitation": "single-valued 2D interfaces with fixed x traversal"
+  },
+  "sources": [
+    {
+      "domain": "SCOBY-D0",
+      "url": "https://github.com/Hawkar-usls/SCOBY-D0/pull/17",
+      "state": "MERGED_PREREGISTRATION_P0",
+      "mechanisms": [
+        "air-liquid interface",
+        "oxygen transfer",
+        "surface tension",
+        "direct matrix interaction"
+      ],
+      "controls": [
+        "baseline",
+        "buffer",
+        "trehalose",
+        "generic protein",
+        "PvLEA4 low",
+        "PvLEA4 mid",
+        "PvLEA4 high",
+        "PvLEA4+trehalose",
+        "non-nutritional surface tension"
+      ],
+      "endpoints": [
+        "dry_BC_mass",
+        "surface_tension",
+        "oxygen_proxy"
+      ],
+      "physical_effect_confirmed": false,
+      "transfer": "time-varying interface, independent morphology witnesses; no causal claim from contour alone"
+    },
+    {
+      "domain": "PLA Genesis",
+      "url": "https://github.com/Hawkar-usls/Janus_Genesis/pull/308",
+      "state": "OPEN_UNMERGED",
+      "digital_geometry": {
+        "scaffold": "rigid control B",
+        "extent_mm": [
+          70,
+          70
+        ],
+        "pitch_mm": [
+          7,
+          10,
+          14
+        ]
+      },
+      "transfer": "closed boundaries, holes, lattice junctions, self-intersection and connectivity",
+      "physical_outcomes": null,
+      "restriction": "do not modify Genesis game main; no physical strength, growth or print admission"
+    },
+    {
+      "domain": "PLA Genesis historical runtime",
+      "url": "https://github.com/Hawkar-usls/Janus_Genesis/pull/3",
+      "transfer": "geometry contract, voxel phase ensemble, adaptive mesh convergence, mutation memory",
+      "restriction": "geometric validity does not confer material validity"
+    }
+  ],
+  "observation_schema": {
+    "coordinates": "domain-native units with explicit scale and frame",
+    "fields": [
+      "timestamp",
+      "position",
+      "scalar_field_or_boundary_mask",
+      "validity_mask",
+      "uncertainty",
+      "source_id",
+      "provenance_hash",
+      "sensor_id"
+    ],
+    "missing": "UNKNOWN_NOT_ZERO",
+    "truth": "held-out evaluator only",
+    "domain_units_not_interchangeable": true
+  },
+  "exam": {
+    "status": "NOT_RUN",
+    "families": [
+      "closed loops and holes",
+      "branching and lattice junctions",
+      "broken and occluded contours",
+      "moving and topology-changing interfaces",
+      "false contours and ambiguous roots",
+      "flat and entirely missing fields"
+    ],
+    "arms": [
+      "R1.0 unchanged regression",
+      "global contour baseline",
+      "adaptive one-way",
+      "adaptive bidirectional",
+      "adaptive bidirectional with abstention"
+    ],
+    "proposed_design": {
+      "cases_per_family": 40,
+      "seeds": [
+        20261201,
+        20261202
+      ],
+      "budget": "identical total field queries per case including initialization, reverse, branch and reacquisition; report actual cost",
+      "initial_information": "identical seeds and masks; no truth in tracker",
+      "metrics": [
+        "all-support coverage",
+        "precision",
+        "false-contour acceptance",
+        "Hausdorff and Chamfer distances",
+        "branch and component recall",
+        "gap hallucinations",
+        "reacquisition distance",
+        "forward/reverse disagreement",
+        "query count"
+      ],
+      "gates": {
+        "historical_regression": "original 120 cases unchanged",
+        "flat_missing": "zero invented contours",
+        "unobserved_gaps": "explicit unknown, no fabricated continuation",
+        "noninferiority": "coverage and precision not lower than baseline at equal budget; report each family",
+        "improvement": "freeze paired case-level analysis and practical effect before holdout"
+      },
+      "note": "numeric thresholds beyond hard gates require development calibration before holdout"
+    }
+  },
+  "domain_extensions": {
+    "scoby": {
+      "input": "calibrated real time-lapse only when acquired; otherwise synthetic",
+      "covariates": [
+        "temperature",
+        "pH",
+        "oxygen",
+        "nutrients",
+        "independent dosimetry if applicable"
+      ],
+      "radiation": "observational or licensed laboratory evidence only; no radiation-growth claim"
+    },
+    "pla": {
+      "input": "digital STL controls, geometry-only",
+      "gates": [
+        "mesh validity",
+        "connectivity",
+        "holes",
+        "self-intersection",
+        "resolution convergence"
+      ],
+      "printing_permission": false
+    },
+    "cosmos": {
+      "input": "calibrated maps, exposure masks, PSF, independent surveys",
+      "distance": "unknown unless independently measured"
+    },
+    "black_holes": {
+      "input": "simulation isosurfaces with slicing and resolution specified",
+      "restriction": "apparent horizon not necessarily event horizon; no DSS inference without convergence"
+    },
+    "retina_tachyon": {
+      "native_execution": false,
+      "restriction": "reverse traversal is geometric consistency, not time reversal or FTL evidence"
+    }
+  },
+  "permissions": {
+    "physical_admission": false,
+    "production_print": false,
+    "main_merge": false,
+    "automatic_learning": false
+  },
+  "next": "Implement native graph/level-set tracker, freeze and execute independent exam; acquire and hash actual SCOBY and PLA observation files before physical claims."
+}
