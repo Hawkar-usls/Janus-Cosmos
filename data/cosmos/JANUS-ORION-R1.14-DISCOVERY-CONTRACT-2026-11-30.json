@@ -1,0 +1,106 @@
+{
+  "schema": "janus.orion.r114.discovery.contract.v1",
+  "status": "PREREGISTERED_NOT_RESULT",
+  "parent": {
+    "contract": "39af3a01f9d150c7a8cc0c1a13655800be15761e",
+    "calibration": "16f5c6ad96b879841a9eb432391fc1720d843e5e"
+  },
+  "pins": {
+    "beetle": {
+      "repo": "Hawkar-usls/janus-lapis",
+      "commit": "f6a30b41fca4ce1dc636909e2c4c14b29891cbaf",
+      "source_blob": "cdeb4777fdd1df49090f60e36a995951fe214924"
+    },
+    "topa": {
+      "repo": "Hawkar-usls/TOPA",
+      "commit": "98a92e8abb4f05c41aae2921f0d956a210a74429",
+      "source_blob": "2c759d5be357af4ab3526d8c1ff61ace541c076b"
+    }
+  },
+  "scope": "Blind all-sky independent witness acquisition only, no sky scoring authority",
+  "budget": {
+    "max_requests_per_run": 16,
+    "max_new_candidates_per_run": 48,
+    "max_metadata_bytes_per_run": 5000000
+  },
+  "lanes": [
+    {
+      "lens": "FORWARD",
+      "topic": "Independent public all-sky neutrino event catalogs",
+      "terms": [
+        "KM3NeT",
+        "Baikal-GVD",
+        "neutrino",
+        "event catalog",
+        "public data"
+      ],
+      "arxiv": "(all:\"KM3NeT\" OR all:\"Baikal-GVD\") AND (all:\"point source\" OR all:\"event catalog\")",
+      "zenodo": "(\"KM3NeT\" OR \"Baikal-GVD\") AND \"neutrino\""
+    },
+    {
+      "lens": "REVERSE",
+      "topic": "Multimessenger coincidence and independent timing measurements",
+      "terms": [
+        "IceCube",
+        "ANTARES",
+        "coincidence",
+        "time",
+        "neutrino"
+      ],
+      "arxiv": "all:\"IceCube\" AND (all:\"multimessenger\" OR all:\"coincidence\") AND all:\"time\"",
+      "zenodo": "\"neutrino\" AND \"multimessenger\""
+    },
+    {
+      "lens": "COUNTEREVIDENCE",
+      "topic": "Instrument response and global trial calibration",
+      "terms": [
+        "neutrino",
+        "time scrambling",
+        "angular resolution",
+        "background",
+        "point spread"
+      ],
+      "arxiv": "all:\"neutrino\" AND (all:\"time scrambling\" OR all:\"angular resolution\")",
+      "zenodo": "\"neutrino\" AND (\"effective area\" OR \"smearing\")"
+    },
+    {
+      "lens": "CONTROL",
+      "topic": "Neutrino mass delay and emission lag identifiability",
+      "terms": [
+        "neutrino",
+        "time of flight",
+        "emission",
+        "Lorentz invariance",
+        "supernova"
+      ],
+      "arxiv": "all:\"neutrino\" AND (all:\"time of flight\" OR all:\"Lorentz invariance\")",
+      "zenodo": "\"neutrino\" AND \"time of flight\""
+    }
+  ],
+  "gates": [
+    "pinned originals",
+    "four lanes attempted with errors recorded",
+    "candidate dedup and canonical content hash",
+    "native TOPA hypotheses only, no world truth implied",
+    "negative controls reject heuristic authority, missing falsification, false independent replication, hypothesis promotion",
+    "at least one genuine scout candidate for live connection pass"
+  ],
+  "scientific_admission": false,
+  "production": false,
+  "live_cortex_write": false,
+  "external_effect_authority_delta": 0,
+  "native_input_gates": {
+    "RETINA": {
+      "commit": "1215a48389dd7fb6c21be696501cf2a210b17459",
+      "source_blob": "8967f278c6b4d3c35709bacbdcb3b9212233b682",
+      "status": "HOLD_DOMAIN_MISMATCH",
+      "reason": "129 uniform finite waveform samples required; irregular 30-day event counts and source-count permutations are not a calibrated waveform; no interpolation or classification as causal evidence"
+    },
+    "TACHYON": {
+      "commit": "b20c34ae955e9656e57a26082750a533b2059d97",
+      "source_blob": "8d679c2abf7f2f066a74129729b3906a4ea1739c",
+      "status": "HOLD_NO_COMMON_EMISSION",
+      "reason": "Rank 5/7 with free intrinsic lags and clock; independent lag and clock constraints required. No tachyon detector response model."
+    }
+  }
+}

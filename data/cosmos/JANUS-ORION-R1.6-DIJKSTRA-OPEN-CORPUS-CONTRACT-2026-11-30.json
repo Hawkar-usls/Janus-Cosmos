@@ -1,0 +1,58 @@
+{
+  "schema": "janus.orion.r16.open-routing.contract.v1",
+  "date": "2026-11-30",
+  "parent": {
+    "run": 46420660704,
+    "job": 141854670007,
+    "artifact": 15378472224
+  },
+  "references": [
+    "https://arxiv.org/abs/1106.0423",
+    "https://networkx.org/documentation/stable/reference/algorithms/shortest_paths/dijkstra.html"
+  ],
+  "known_graph": {
+    "cases": 120,
+    "methods": [
+      "DIJKSTRA",
+      "PHYSARUM",
+      "FUSION_DIJKSTRA"
+    ],
+    "cost": "original nonnegative weights",
+    "physarum_steps": 12,
+    "secondary": "flow tie-break never changes primary metric",
+    "claim_ceiling": "known static graph exactness, not universal speedup"
+  },
+  "open_corpus": {
+    "acquisition": "bounded 768MiB total, 128MiB per file, pinned Auger historical artifact plus attempted public catalogs and strain",
+    "search_caps": [
+      60,
+      120,
+      240,
+      480
+    ],
+    "seeds": [
+      20261130,
+      20261131,
+      20261132
+    ],
+    "unconstrained_methods": 6,
+    "route_methods": 3,
+    "route": "equal initial seed placement, known grid adjacency unit costs, unmeasured nodes terminal only, no transit through missing data",
+    "metrics": [
+      "hot/cold empirical quantile recall",
+      "observed coverage",
+      "actual reads",
+      "travel steps",
+      "runtime including donor work"
+    ],
+    "limitations": [
+      "data fields descriptive, no calibrated flux or physical anomaly",
+      "no real slew or propagation geometry",
+      "catalog downloads may fail; acquisition receipts and parser failures explicit",
+      "not exhaustive of public archives",
+      "R1.4 fusion negative result preserved",
+      "no native RETINA TACHYON or SINGULARITY execution"
+    ]
+  },
+  "physical_admission": false
+}

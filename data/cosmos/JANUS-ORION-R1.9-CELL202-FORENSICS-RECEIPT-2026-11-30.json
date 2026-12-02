@@ -1,0 +1,191 @@
+{
+  "schema": "janus.orion.r19.local.forensics.receipt.v1",
+  "date": "2026-11-30",
+  "parent": "185da46004e89054960d5b23a5698d608ca56dfa",
+  "source": {
+    "artifact": 15384209503,
+    "sha256": "6a717f98d17d123c0e2b22ca2731c828ebbda3eb97541373e36c20f384ff9cd0"
+  },
+  "region": {
+    "ra": [
+      150,
+      165
+    ],
+    "dec": [
+      19.47122063449069,
+      30
+    ]
+  },
+  "design": {
+    "permutations": 499,
+    "seed": 2026113019,
+    "postselected_region": true,
+    "conditional_null": "per-season/30 day/log muon energy strata, random time assignment without replacement",
+    "events": 1643355,
+    "late_events": 775601
+  },
+  "late": {
+    "observed": 3750,
+    "expected": 3526.53,
+    "z": 3.646714759390539,
+    "p_upper": 0.002,
+    "interpretation": "not global p; cell previously selected"
+  },
+  "seasons": [
+    [
+      "IC86_VI",
+      579,
+      573.502
+    ],
+    [
+      "IC86_VII",
+      736,
+      672.894
+    ],
+    [
+      "IC86_VIII",
+      658,
+      595.744
+    ],
+    [
+      "IC86_IX",
+      508,
+      510.044
+    ],
+    [
+      "IC86_X",
+      641,
+      591.392
+    ],
+    [
+      "IC86_XI",
+      628,
+      582.954
+    ]
+  ],
+  "energy": [
+    [
+      "<1 TeV",
+      2088,
+      1992.958
+    ],
+    [
+      "1-10 TeV",
+      1652,
+      1527.226
+    ],
+    [
+      ">=10 TeV",
+      10,
+      6.346
+    ]
+  ],
+  "angular": [
+    [
+      "<=0.5",
+      1062,
+      984.334
+    ],
+    [
+      "0.5-1",
+      1307,
+      1214.246
+    ],
+    [
+      "1-2",
+      933,
+      909.87
+    ],
+    [
+      ">2",
+      448,
+      418.08
+    ]
+  ],
+  "azimuth": [
+    [
+      "0-120",
+      1240,
+      1183.188
+    ],
+    [
+      "120-240",
+      1243,
+      1163.452
+    ],
+    [
+      "240-360",
+      1267,
+      1179.89
+    ]
+  ],
+  "window": {
+    "tested": 79,
+    "conditional_global_p": 0.468,
+    "maximum": {
+      "start": "2019-06-14",
+      "end": "2019-07-14",
+      "observed": 65,
+      "expected": 47.964
+    }
+  },
+  "fermi": {
+    "catalog_rows": 7195,
+    "region_sources": 22,
+    "source_cone_tests": 44,
+    "wide_conditional_max_p": 0.006,
+    "tight_conditional_max_p": 0.028,
+    "early_conditional_max_p": 0.116,
+    "annual_temporal_max_p": 0.274,
+    "top_tight": [
+      {
+        "source": "4FGL J1043.2+2408",
+        "association": "B2 1040+24A",
+        "late": [
+          17,
+          7.318
+        ],
+        "early": [
+          12,
+          9.208
+        ],
+        "annual_p": 0.22
+      },
+      {
+        "source": "4FGL J1054.5+2211",
+        "association": "87GB 105148.6+222705",
+        "late": [
+          17,
+          7.534
+        ],
+        "early": [
+          9,
+          8.634
+        ],
+        "annual_p": 0.136
+      }
+    ],
+    "status": "HYPOTHESES_ONLY__NO_INDEPENDENT_ASSOCIATION"
+  },
+  "local_files_sha256": {
+    "JANUS_ORION_R19_FORENSICS.json": "5e984b19fcfd947059cb654beccd2b61762923a24c190033d38aa0366947d614",
+    "JANUS_ORION_R19_SOURCE_CONES.json": "adadf253c738f4896e489aa2f90b2a864db3a57ee66b13d5b59435629877f22e",
+    "JANUS_ORION_R19_SOURCE_CONES_TIGHT.json": "e7c716e37b63bfbd61e6297894982f77f598a27aa45cfd941227cd3377425e79",
+    "JANUS_ORION_R19_SOURCE_CONES_EARLY.json": "3d9f2de4c6a42110bcf165f3032a3463d1bd3127aa69a4382f90c9d5f09f710e",
+    "JANUS_ORION_R19_FERMI_ANNUAL.json": "c5272ac146f6c94994d24456cffa5f8c1cc2e9d2e0e1fa26f1a2c99f1515b1d9",
+    "orion_r19_forensics.py": "ffe3b07f5276f0e9c1d7d5031c2701fe05aecd6c32b1e03e4a114eacc5ac5ee0",
+    "orion_r19_source_test.py": "ac4054a5134d0453488ebb7af464cb98ec5534c26f5547d79e0c1ce78414227c",
+    "orion_r19_source_test_tight.py": "bfd77781cbe023913ba14a2607dd50fdfcf00d61200abbe7971614b74e2a3642",
+    "orion_r19_source_test_early.py": "4fa076b3e834fd19b771b9ed18652260c794feb5861e9032d537545680817eae",
+    "orion_r19_fermi_time.py": "eeba07db51e21d5171fc2b75c63619663038e6119a58d2e7faf1621ef7791989"
+  },
+  "limits": [
+    "posthoc selection; local p not global discovery",
+    "angular cone heuristic not point source likelihood",
+    "annual flux comparison not event association",
+    "same detector early comparison not independent instrument",
+    "absolute exposure and smearing likelihood not computed",
+    "native RETINA/TACHYON withheld by input contract"
+  ],
+  "physical_admission": false
+}

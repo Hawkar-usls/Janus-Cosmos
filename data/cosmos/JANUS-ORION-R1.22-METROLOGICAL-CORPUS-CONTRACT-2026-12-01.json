@@ -1,0 +1,105 @@
+{
+  "schema": "janus.orion.r122.discovery.contract.v1",
+  "status": "PREREGISTERED_NOT_RESULT",
+  "parent": "350ce0c56f57b06a75003b5d478aeddccf2a450e",
+  "pins": {
+    "beetle": {
+      "repo": "Hawkar-usls/janus-lapis",
+      "commit": "f6a30b41fca4ce1dc636909e2c4c14b29891cbaf",
+      "source_blob": "cdeb4777fdd1df49090f60e36a995951fe214924"
+    },
+    "topa": {
+      "repo": "Hawkar-usls/TOPA",
+      "commit": "98a92e8abb4f05c41aae2921f0d956a210a74429",
+      "source_blob": "2c759d5be357af4ab3526d8c1ff61ace541c076b"
+    }
+  },
+  "scope": "Public metrology source discovery; no physics or training authority",
+  "budget": {
+    "max_requests_per_run": 16,
+    "max_new_candidates_per_run": 48,
+    "max_metadata_bytes_per_run": 5000000
+  },
+  "lanes": [
+    {
+      "lens": "FORWARD",
+      "topic": "Raw ARCA L0 L1 timeslice data",
+      "terms": [
+        "KM3NeT",
+        "timeslice",
+        "raw data",
+        "L0",
+        "L1"
+      ],
+      "arxiv": "all:\"KM3NeT\" AND (all:\"timeslice\" OR all:\"data acquisition\")",
+      "zenodo": "\"KM3NeT\" AND (\"timeslice\" OR \"raw data\" OR \"L1\")"
+    },
+    {
+      "lens": "REVERSE",
+      "topic": "Run matched calibration and detector geometry",
+      "terms": [
+        "KM3NeT",
+        "calibration",
+        "DETX",
+        "geometry",
+        "timing"
+      ],
+      "arxiv": "all:\"KM3NeT\" AND (all:\"calibration\" OR all:\"positioning\")",
+      "zenodo": "\"KM3NeT\" AND (\"calibration\" OR \"geometry\" OR \"DETX\")"
+    },
+    {
+      "lens": "COUNTEREVIDENCE",
+      "topic": "Potassium coincidence background and selection bias",
+      "terms": [
+        "KM3NeT",
+        "potassium",
+        "coincidence",
+        "background"
+      ],
+      "arxiv": "(all:\"KM3NeT\" OR all:\"ANTARES\") AND (all:\"potassium\" OR all:\"40K\" OR all:\"optical background\")",
+      "zenodo": "(\"KM3NeT\" OR \"ANTARES\") AND (\"potassium\" OR \"K40\" OR \"optical background\")"
+    },
+    {
+      "lens": "CONTROL",
+      "topic": "Independent public PMT calibration benchmark",
+      "terms": [
+        "KM3NeT",
+        "photomultiplier",
+        "time calibration",
+        "nanobeacon"
+      ],
+      "arxiv": "all:\"KM3NeT\" AND (all:\"photomultiplier\" OR all:\"nanobeacon\") AND all:\"calibration\"",
+      "zenodo": "\"KM3NeT\" AND (\"photomultiplier\" OR \"nanobeacon\" OR \"timing calibration\")"
+    }
+  ],
+  "gates": [
+    "pinned originals",
+    "four lanes attempted with errors recorded",
+    "candidate dedup and canonical content hash",
+    "native TOPA hypotheses only, no world truth implied",
+    "negative controls reject heuristic authority, missing falsification, false independent replication, hypothesis promotion",
+    "at least one genuine scout candidate for live connection pass"
+  ],
+  "scientific_admission": false,
+  "production": false,
+  "live_cortex_write": false,
+  "external_effect_authority_delta": 0,
+  "native_input_gates": {
+    "RETINA": {
+      "commit": "1215a48389dd7fb6c21be696501cf2a210b17459",
+      "source_blob": "8967f278c6b4d3c35709bacbdcb3b9212233b682",
+      "status": "HOLD_UNCALIBRATED_PMT",
+      "reason": "PMT time calibration graph failed: zero eligible pair edges under frozen thresholds"
+    },
+    "TACHYON": {
+      "commit": "b20c34ae955e9656e57a26082750a533b2059d97",
+      "source_blob": "8d679c2abf7f2f066a74129729b3906a4ea1739c",
+      "status": "HOLD_NO_METROLOGICAL_ADMISSION",
+      "reason": "Rank 5/7 with free intrinsic lags and clock; independent lag and clock constraints required. No tachyon detector response model."
+    },
+    "AUTODIDACT": {
+      "status": "HOLD_NO_VALIDATED_TRAINING_LABELS",
+      "reason": "No independently verified channel offsets; forbid training writes"
+    }
+  }
+}

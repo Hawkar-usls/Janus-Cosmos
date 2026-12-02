@@ -1,0 +1,23 @@
+{
+  "schema": "janus.orion.r127.anchor.recovery.contract.v1",
+  "parent": "aebfd7cebb43051a1d2dac88b105308f5ac1ab7b",
+  "source": {
+    "artifact": 15434383530,
+    "sha256": "2ba5595439ff21279064729d192b1964e858c8f7422bc5b0b4ed83fd3e3ff86a",
+    "files": [
+      4,
+      5
+    ],
+    "units": "conditional prior mapping at 10MHz, headerless series",
+    "alignment": "row index, no UTC"
+  },
+  "split": "same R1.26 first 43200 calibration, remaining 43199 test; independent nonoverlapping 600-row blocks (72 cal,71 test); no cross-block history; 599/600 per block exposure not hardware rate",
+  "methods": [
+    "adjacent 32-sample mean difference",
+    "second difference of three consecutive 32-sample means (linear drift invariant)"
+  ],
+  "scan": "causal score at every sample after 96 observations, both methods same endpoints; calibrate each link/method threshold as higher 95th percentile of calibration block maxima; strict exceedance; test fraction of unmodified blocks with any exceedance, not validated FAR",
+  "injection": "one step per block at random index 128..450 inclusive seed1272026; same index for all methods/signs/magnitudes; ±1,2,4ns; detection first exceedance in [injection index,injection index+63]; count preexisting baseline flags in same interval separately; latency samples; gate >=90% each magnitude and <=5% unmodified flagged blocks per link",
+  "drift": "add linear ramp with total excursion ±1,2,4ns across 600 samples; separately smooth sinusoidal drift period 600 samples amplitude ±1,2,4ns; report any flagged blocks; no post-test tuning",
+  "anchor": "WR2021 files not acquired; BIPM UTC(k) and independent optical clock comparisons candidates only; do not combine asynchronously with WR2024; no physical admission or training"
+}

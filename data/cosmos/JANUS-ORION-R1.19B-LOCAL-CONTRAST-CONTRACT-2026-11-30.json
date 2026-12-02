@@ -1,0 +1,8 @@
+{
+  "schema": "janus.orion.r119b.local.contrast.contract.v1",
+  "parent": "19d63382e68a37717a97e56dc5b23b4a388a3396",
+  "status": "exploratory post-primary repair; original FAIL unchanged",
+  "changes": "Use same fits and eligibility but per-DOM matched shift estimate on coarse 8ns grid [-2048,2048], refine +/-8ns at 1ns resolution, check bounds and report. For each window subtract median of four nearest outside DOM estimates by z on same DU (minimum four); compare q25, matched and matched+training-only memory identically. Injection shifts the already estimated DOM locations by integer delta under translation equivariance; verify actual re-estimation on all DOMs for +/-4ns and +/-128ns, fail if mismatch. Calibrate max across seven held-out calibration DUs, fixed split. Local contrast cannot detect a common entire DU shift.",
+  "criterion": ">=90% exact localization at 4ns with no unmodified test DU flags, both sizes; report all counts; repeated single-event scenarios not independent; no physical FAR",
+  "physical_admission": false
+}
