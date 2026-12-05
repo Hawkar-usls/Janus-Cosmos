@@ -21,7 +21,7 @@ def bind(shared):
 
 def gaia():
     from astropy.io.votable import parse_single_table
-    r,raw=fetch("vizier_gaia","https://vizier.cfa.harvard.edu/viz-bin/votable",{"-source":"I/355/gaiadr3","-c":f"{RA} {DEC}","-c.rd":.05,"-out.max":200,"-out":"Source,RA_ICRS,DE_ICRS,Gmag,pmRA,pmDE"})
+    r,raw=fetch("vizier_gaia","https://vizier.cfa.harvard.edu/viz-bin/votable",{"-source":"I/355/gaiadr3","-c":f"{RA} {DEC}","-c.rs":180,"-out.max":2000,"-out":"Source,RA_ICRS,DE_ICRS,Gmag,pmRA,pmDE"})
     if raw is None:return r,[]
     t=parse_single_table(BytesIO(raw)).to_table(use_names_over_ids=True)
     rows=[]
@@ -57,8 +57,9 @@ def injections(data,g):
     y,x=np.indices((33,33));grid=np.stack([(x-16)*g.ARCSEC,(y-16)*g.ARCSEC],axis=-1)
     point=np.exp(-((x-16)**2+(y-16)**2)/2)
     lens=g.render(grid,6*g.ARCSEC,[.5*g.ARCSEC,0],1.0*g.ARCSEC)
-    templates=[gaussian_filter(a,1.2) for a in (point,lens)]
-    templates=[(a-a.mean())/np.linalg.norm(a-a.mean()) for a in templates]
+    signals=[gaussian_filter(a,1.2) for a in (point,lens)]
+    signals=[a/np.linalg.norm(a-a.mean()) for a in signals]
+    templates=[a-a.mean() for a in signals]
     rng=np.random.default_rng(807)
     hidden=[];observations=[]
     for yy in range(0,data.shape[0]-32,33):
@@ -68,7 +69,7 @@ def injections(data,g):
             noise=float(1.4826*np.median(abs(bg-np.median(bg))))
             if noise<=0:continue
             label=int(rng.integers(0,2))
-            obs=bg+templates[label]*noise*12
+            obs=bg+signals[label]*noise*12
             hidden.append(label);observations.append(obs)
             if len(hidden)==24:break
         if len(hidden)==24:break
@@ -90,6 +91,6 @@ def main():
             result["bands"][band]={"source_sha256":row["sha256"],"metadata":meta,"stellar_moments":stamps(data,w,stars,g),"injections":injections(data,g)}
         except (ValueError,OSError,KeyError) as e:result["bands"][band]={"status":"UNKNOWN","error":str(e)[:200]}
     (root/"result.json").write_text(json.dumps(result,indent=2,allow_nan=False))
-    print(json.dumps({"catalog_rows":len(stars),"bands":{k:{"stars":len(v.get("stellar_moments",[])),"injections":v.get("injections",{})} for k,v in result["bands"].items()},"gravity":result["gravity"]}))
+    print(json.dumps({"catalog_rows":len(stars),"gaia_status":r.get("status"),"gaia_error":r.get("error"),"bands":{k:{"stars":len(v.get("stellar_moments",[])),"injections":v.get("injections",{})} for k,v in result["bands"].items()},"gravity":result["gravity"]}))
     return 0 if all("injections" in v for v in result["bands"].values()) else 1
 if __name__=="__main__":raise SystemExit(main())
