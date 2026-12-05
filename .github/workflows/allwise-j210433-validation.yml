@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 12
     steps:
       - name: Install open scientific libraries
-        run: python -m pip install astropy numpy matplotlib
+        run: python -m pip install astropy numpy matplotlib scipy s3fs
       - name: Query primary archives and validate images
         shell: bash
         run: |
@@ -46,6 +46,7 @@ jobs:
             '2mass.tbl':gator('fp_psc'),
             'sia.xml':url('https://irsa.ipac.caltech.edu/ibe/sia/wise/allwise/p3am_cdd',POS=f'{ra},{dec}',SIZE='0.0002777778',FORMAT='ALL'),
             'vizier_gaia.tsv':url('https://vizier.cfa.harvard.edu/viz-bin/asu-tsv',**{'-source':'I/355/gaiadr3','Source':'2165426750054773888','-out.all':'1'}),
+            'marton2019.tsv':url('https://vizier.cfa.harvard.edu/viz-bin/asu-tsv',**{'-source':'II/360','-c':f'{ra} +{dec}','-c.rs':'5','-out.all':'1'}),
             'vizier_ysos.tsv':url('https://vizier.cfa.harvard.edu/viz-bin/asu-tsv',**{'-source':'J/ApJS/235/8','-c':f'{ra} +{dec}','-c.rs':'30','-out.all':'1'})
           }
           def get(name,u):
@@ -68,16 +69,30 @@ jobs:
             rows=[dict(zip(fields,[el.text or '' for el in tr.findall('TD')])) for tr in root.findall('.//TABLEDATA/TR')]
             (p/'sia-metadata.json').write_text(json.dumps(rows,indent=2))
             choices={}
+            clouds={}
             for row in rows:
               band=row['sia_bp_id'].strip().upper()
               access=row['sia_url'].strip()
               if band in ('W1','W2','W3','W4') and access.startswith('https://irsa.ipac.caltech.edu/'):
                 choices.setdefault(band,[]).append(access)
+                clouds[access]=json.loads(row['cloud_access'])['aws']
             def image(band,access):
               name=band+'-'+access.split('/')[-1].split('-w')[0]+'.fits'
               cut=access+('&' if '?' in access else '?')+up.urlencode({'center':f'{ra},{dec}','size':'100pix'})
               r=get(name,cut)
-              if r['status']=='HOLD': return r
+              if r['status']=='HOLD':
+                try:
+                  c=clouds[access]; uri='s3://'+c['bucket_name']+'/'+c['key']
+                  from astropy.nddata.utils import overlap_slices
+                  with fits.open(uri,use_fsspec=True,fsspec_kwargs={'anon':True,'client_kwargs':{'region_name':c['region']},'config_kwargs':{'connect_timeout':8,'read_timeout':20,'retries':{'max_attempts':1}}}) as h:
+                    w=WCS(h[0].header).celestial; x,y=w.world_to_pixel(target)
+                    slices,_=overlap_slices((h[0].header['NAXIS2'],h[0].header['NAXIS1']),(101,101),(float(y),float(x)),mode='strict')
+                    data=np.asarray(h[0].section[slices]); cw=w.slice(slices)
+                    header=h[0].header.copy(); header.update(cw.to_header()); header['HISTORY']='Pixel subset from public IRSA S3 Atlas image; not resampled'
+                    fits.PrimaryHDU(data,header=header).writeto(p/name,overwrite=True)
+                  r['irsa_error']=r.pop('error',None); r.update(status='RETRIEVED_UNVALIDATED',cloud_uri=uri,bytes=(p/name).stat().st_size,sha256=hashlib.sha256((p/name).read_bytes()).hexdigest())
+                except Exception as e:
+                  r['cloud_error']=repr(e); return r
               try:
                 with fits.open(p/name) as h:
                   h.verify('exception')
