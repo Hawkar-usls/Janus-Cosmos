@@ -23,6 +23,49 @@ jobs:
           python-version: '3.12'
       - run: pip install --quiet astropy numpy
       - run: python workspace/janus_cat_log.py --self-test
+      - name: Check R2 verified pilot import
+        id: r2_bootstrap
+        run: |
+          if [ ! -f data/cat-log/receipts/2026-12-05-r2.json ]; then echo "needed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.r2_bootstrap.outputs.needed == 'true'
+        with:
+          name: janus-cat-log
+          run-id: 47583968005
+          github-token: ${{ github.token }}
+          path: /tmp/cat-log-r2-bootstrap
+      - name: Preserve verified R2 pilot without overwriting existing history
+        if: steps.r2_bootstrap.outputs.needed == 'true'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json, hashlib
+          src=Path('/tmp/cat-log-r2-bootstrap/data/cat-log')
+          dst=Path('data/cat-log')
+          assert (src/'receipts/2026-12-05-r2.json').is_file()
+          report=json.loads((src/'receipts/2026-12-05-r2.json').read_text())
+          assert report['queued']==5 and len(report['processed'])==4
+          for p in src.rglob('*'):
+              if not p.is_file(): continue
+              rel=p.relative_to(src)
+              if rel.parts[0] not in ('findings','queue','receipts','evidence'): continue
+              raw=p.read_bytes()
+              if rel.parts[0]=='evidence': assert hashlib.sha256(raw).hexdigest()==p.stem
+              else: json.loads(raw)
+              q=dst/rel
+              if q.exists(): assert q.read_bytes()==raw, str(q)
+              else:
+                  q.parent.mkdir(parents=True,exist_ok=True)
+                  q.write_bytes(raw)
+          for row in report['aladin']:
+              if row['status']=='FITS_WCS_PASS':
+                  member=Path(row['artifact_member'])
+                  raw=(Path('/tmp/cat-log-r2-bootstrap')/member).read_bytes()
+                  assert hashlib.sha256(raw).hexdigest()==row['sha256']
+                  member.parent.mkdir(exist_ok=True)
+                  member.write_bytes(raw)
+          print('R2_PILOT_IMPORT PASS')
+          PY
       - name: Collect bounded R2 sky fields, backlog and CDS images
         run: python workspace/janus_cat_log_r2.py
       - name: Independent ledger verification
