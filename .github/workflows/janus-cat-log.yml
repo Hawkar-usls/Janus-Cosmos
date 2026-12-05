@@ -31,7 +31,7 @@ jobs:
         if: steps.bootstrap.outputs.needed == 'true'
         with:
           name: janus-cat-log
-          run-id: 47582966864
+          run-id: 47583191330
           github-token: ${{ github.token }}
           path: /tmp/cat-log-bootstrap
       - name: Verify and preserve initial raw responses
@@ -43,15 +43,31 @@ jobs:
           src=Path('/tmp/cat-log-bootstrap/evidence')
           dest=Path('data/cat-log/evidence'); dest.mkdir(parents=True,exist_ok=True)
           paths=list(src.glob('*.txt'))
-          assert len(paths)==4
+          assert len(paths)==8
           for p in paths:
               b=p.read_bytes()
               assert hashlib.sha256(b).hexdigest()==p.stem
               (dest/p.name).write_bytes(b)
-          print('BOOTSTRAP_SHA 4/4 PASS')
+          root=Path('data/cat-log')
+          import json
+          for folder in ('findings','receipts'):
+              (root/folder).mkdir(exist_ok=True)
+              for p in (Path('/tmp/cat-log-bootstrap')/folder).glob('*.json'):
+                  json.loads(p.read_text())
+                  dst=root/folder/p.name
+                  if not dst.exists(): dst.write_bytes(p.read_bytes())
+          print('BOOTSTRAP_SHA 8/8 PASS; scan records preserved')
           PY
       - name: Collect real archive evidence
-        run: python workspace/janus_cat_log.py --scan
+        run: |
+          day=$(date -u +%F)
+          if [ -f "data/cat-log/receipts/$day-scan.json" ]; then
+            echo 'Daily scan already recorded; replay suppressed'
+          else
+            python workspace/janus_cat_log.py --scan
+          fi
+      - name: Independent ledger verification
+        run: python workspace/janus_cat_log_verify.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
