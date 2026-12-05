@@ -1,8 +1,8 @@
 name: Janus Cat-log
 on:
   push:
-    branches: [feature/janus-cat-log-r2, main]
-    paths: ['.github/workflows/janus-cat-log.yml','workspace/janus_cat_log.py','workspace/janus_cat_log_verify.py','workspace/janus_cat_log_r2.py']
+    branches: [feature/cat-log-capsule-auto, main]
+    paths: ['.github/workflows/janus-cat-log.yml','workspace/janus_cat_log.py','workspace/janus_cat_log_verify.py','workspace/janus_cat_log_r2.py','workspace/janus_cat_log_capsule_auto.py']
   schedule:
     - cron: '37 3 * * *'
   workflow_dispatch:
@@ -15,13 +15,13 @@ concurrency:
 jobs:
   catalog:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --quiet astropy numpy
+      - run: pip install --quiet astropy numpy scipy s3fs matplotlib
       - run: python workspace/janus_cat_log.py --self-test
       - name: Check R2 verified pilot import
         id: r2_bootstrap
@@ -68,6 +68,8 @@ jobs:
           PY
       - name: Collect bounded R2 sky fields, backlog and CDS images
         run: python workspace/janus_cat_log_r2.py
+      - name: Automatically calibrate one pending source against local empirical PSF
+        run: python workspace/janus_cat_log_capsule_auto.py
       - name: Independent ledger verification
         run: python workspace/janus_cat_log_verify.py
       - uses: actions/upload-artifact@v4
@@ -77,6 +79,7 @@ jobs:
           path: |
             data/cat-log/
             cat-log-r2-images/
+            cat-log-capsule-artifacts/
           retention-days: 30
       - name: Persist only Cat-log data on default branch
         if: github.ref == 'refs/heads/main'
