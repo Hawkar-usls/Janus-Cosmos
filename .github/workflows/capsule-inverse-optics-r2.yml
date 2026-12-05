@@ -1,0 +1,129 @@
+name: CAPSULE R2 inverse optical exam
+on:
+  push:
+    branches: [research/capsule-inverse-optics-r2]
+    paths: ['.github/workflows/capsule-inverse-optics-r2.yml']
+permissions:
+  contents: read
+jobs:
+  inverse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - run: python -m pip install --quiet numpy scipy astropy
+      - name: Forward optical model and held-out discrimination
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import numpy as np, scipy.ndimage as ndi, scipy.signal as sig, pathlib, json, hashlib, urllib.request as req, urllib.parse as up, io
+          from astropy.io import fits
+          from astropy.wcs import WCS
+          from astropy.coordinates import SkyCoord
+          import astropy.units as u
+          from scipy.optimize import nnls
+          p=pathlib.Path('evidence')
+          n=49
+          y,x=np.mgrid[:n,:n]-n//2
+          def norm(a):
+            a=np.maximum(a,0); return a/max(a.sum(),1e-15)
+          def point(dx=0,dy=0):
+            a=np.zeros((n,n)); a[n//2+dy,n//2+dx]=1; return a
+          def psf(s,spike,ang):
+            t=np.deg2rad(ang); a=x*np.cos(t)+y*np.sin(t); b=-x*np.sin(t)+y*np.cos(t)
+            core=np.exp(-(x*x+y*y)/(2*s*s))
+            arms=np.exp(-a*a/(2*9**2)-b*b/(2*.65**2))+np.exp(-b*b/(2*9**2)-a*a/(2*.65**2))
+            return norm(norm(core)*(1-spike)+norm(arms)*spike)
+          def intrinsic(kind,size,angle):
+            t=np.deg2rad(angle); a=x*np.cos(t)+y*np.sin(t); b=-x*np.sin(t)+y*np.cos(t)
+            if kind=='point': return point()
+            if kind=='binary': return norm(point(-size,0)+.65*point(size,0))
+            if kind=='galaxy': return norm(np.exp(-np.sqrt((a/size)**2+(b/(size*.55))**2)))
+            if kind=='ring': return norm(np.exp(-((np.hypot(a,b)-size)/1.2)**2/2))
+            if kind=='rectangle': return norm((np.abs(np.maximum(np.abs(a),np.abs(b)*1.35)-size)<.9).astype(float))
+            if kind=='modules':
+              v=np.zeros_like(a)
+              for dx in (-size,0,size):
+                for dy in (-size,size): v+=np.exp(-((a-dx)**2+(b-dy)**2)/(.8**2*2))
+              return norm(v)
+            raise ValueError(kind)
+          def conv(a,k): return sig.fftconvolve(a,k,mode='same')
+          def invert(obs,k,bg,alpha=.014):
+            # Wiener/Tikhonov inverse on zero-padded image; no claim of super-resolution.
+            z=np.pad(obs-bg,((n,n),(n,n))); h=np.zeros_like(z)
+            h[n:2*n,n:2*n]=k
+            H=np.fft.fft2(np.fft.ifftshift(h))
+            r=np.fft.ifft2(np.fft.fft2(z)*np.conj(H)/(np.abs(H)**2+alpha)).real
+            return r[n:2*n,n:2*n]
+          kinds=['point','binary','galaxy','ring','rectangle','modules']
+          models=[]
+          for kind in kinds:
+            for size in ([5] if kind=='point' else [4,6,8,10]):
+              for angle in ([0] if kind in ('point','binary','ring') else [0,30,60,90,120,150]):
+                models.append((kind,size,angle,intrinsic(kind,size,angle)))
+          # Fixed candidate library, no tuning on held-out labels.
+          def classify(images,kernels,noise):
+            # Fit each latent model to both observations, independent amplitudes and plane backgrounds.
+            scores=[]
+            for kind,size,angle,m in models:
+              total=0
+              for obs,k in zip(images,kernels):
+                f=conv(m,k).ravel(); B=np.stack([f,np.ones(n*n),x.ravel()/n,y.ravel()/n],axis=1)
+                beta=np.linalg.lstsq(B,obs.ravel(),rcond=None)[0]
+                if beta[0]<0: beta[0]=0; beta[1:]=np.linalg.lstsq(B[:,1:],obs.ravel(),rcond=None)[0]
+                total+=float(np.sum(((obs.ravel()-B@beta)/noise)**2))
+              scores.append((total,kind,size,angle))
+            scores.sort()
+            natural=min(s[0] for s in scores if s[1] in kinds[:4]); structured=min(s[0] for s in scores if s[1] in kinds[4:])
+            delta=natural-structured
+            # Conservative illustrative threshold, predeclared; no astrophysical false-positive rate implied.
+            return {'best':scores[0][1],'best_chi2':scores[0][0],'delta_chi2_natural_minus_structure':delta,'structure_preferred':bool(delta>40),'reduced_chi2':scores[0][0]/(2*n*n-8)}
+          rng=np.random.default_rng(6022026); cases=[]
+          for kind in kinds:
+            for i in range(12):
+              size=int(rng.integers(4,11)); ang=float(rng.uniform(0,180)); noise=float(rng.uniform(.7,1.5)); flux=float(rng.uniform(110,600))
+              true=intrinsic(kind,size,ang)
+              pars=[(rng.uniform(.9,2.5),rng.uniform(0,.36),rng.uniform(0,180)) for j in range(2)]
+              kernels=[psf(*a) for a in pars]
+              bg=[rng.uniform(2,8)+rng.uniform(-.04,.04)*x+rng.uniform(-.04,.04)*y for j in range(2)]
+              images=[flux*conv(true,k)+b+rng.normal(0,noise,(n,n)) for k,b in zip(kernels,bg)]
+              raw=classify(images,[psf(.7,0,0)]*2,noise)
+              informed=classify(images,kernels,noise)
+              wrong=classify(images,[psf(a[0]*1.2,a[1]*.5,a[2]+15) for a in pars],noise)
+              recon=[invert(obs,k,b) for obs,k,b in zip(images,kernels,bg)]
+              mse=float(np.mean((np.mean(recon,axis=0)/flux-true)**2))
+              cases.append({'truth':kind,'synthetic':True,'flux':flux,'noise':noise,'psf_parameters':pars,'raw':raw,'informed':informed,'perturbed_psf':wrong,'inverse_mse':mse})
+          def metrics(mode):
+            tp=fp=tn=fn=0
+            for c in cases:
+              actual=c['truth'] in kinds[4:]; pred=c[mode]['structure_preferred']
+              tp+=int(actual and pred); fp+=int(not actual and pred); tn+=int(not actual and not pred); fn+=int(actual and not pred)
+            return dict(tp=tp,fp=fp,tn=tn,fn=fn)
+          # Real public image: prior natural candidate, never treated as a known artificial positive.
+          sky=[]
+          ra,dec=316.1399779,47.8937395
+          for layer in ['ls-dr10','ps1']:
+            url='https://www.legacysurvey.org/viewer/fits-cutout?'+up.urlencode(dict(ra=ra,dec=dec,layer=layer,pixscale=.5,size=128,bands='grz'))
+            r={'layer':layer,'url':url}
+            try:
+              with req.urlopen(req.Request(url,headers={'User-Agent':'JANUS archive research'}),timeout=25) as res: b=res.read(4_000_001)
+              if len(b)>4_000_000: raise ValueError('cap')
+              with fits.open(io.BytesIO(b)) as h:
+                arr=np.asarray(h[0].data); w=WCS(h[0].header).celestial
+                if not w.has_celestial or arr.ndim!=3 or arr.shape[-2:]!=(128,128) or not np.isfinite(arr).any() or np.count_nonzero(np.nan_to_num(arr))==0: raise ValueError('no valid coverage')
+                c=w.pixel_to_world(63.5,63.5)
+                if c.separation(SkyCoord(ra,dec,unit='deg')).arcsec>3: raise ValueError('WCS mismatch')
+              (p/(layer+'.fits')).write_bytes(b)
+              r.update(status='FITS_WCS_PASS',shape=list(arr.shape),sha256=hashlib.sha256(b).hexdigest(),note='no measured PSF; no physical classification')
+            except Exception as e: r.update(status='HOLD',error=repr(e))
+            sky.append(r)
+          summary={'seed':6022026,'cases':len(cases),'metrics':{m:metrics(m) for m in ['raw','informed','perturbed_psf']},'real_controls':sky,'artificial_sky_admissions':0,'status':'SYNTHETIC_OPTICS_EXAM_ONLY__REAL_PSF_AND_INDEPENDENT_SURVEY_GATE_HOLD','limitations':['restricted toy morphology library; natural universe not represented','known true PSF is oracle condition; perturbed test is not empirical calibration','shared intrinsic template fitted to both simulated images','no empirical astrophysical false-positive rate','no confirmed artificial astronomical structures']}
+          (p/'cases.json').write_text(json.dumps(cases,indent=2))
+          (p/'summary.json').write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capsule-r2-inverse-exam
+          path: evidence/
+          retention-days: 14
