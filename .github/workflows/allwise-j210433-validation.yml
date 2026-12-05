@@ -44,7 +44,7 @@ jobs:
             'gaia_neighbors.csv':tap('https://gea.esac.esa.int/tap-server/tap/sync',gnear),
             'allwise_full.tbl':gator('allwise_p3as_psd'),
             '2mass.tbl':gator('fp_psc'),
-            'sia.xml':url('https://irsa.ipac.caltech.edu/ibe/sia/wise/allwise/p3am_cdd',POS=f'{ra},{dec}',SIZE='0.0002777778',FORMAT='image/fits'),
+            'sia.xml':url('https://irsa.ipac.caltech.edu/ibe/sia/wise/allwise/p3am_cdd',POS=f'{ra},{dec}',SIZE='0.0002777778',FORMAT='ALL'),
             'vizier_gaia.tsv':url('https://vizier.cfa.harvard.edu/viz-bin/asu-tsv',**{'-source':'I/355/gaiadr3','Source':'2165426750054773888','-out.all':'1'}),
             'vizier_ysos.tsv':url('https://vizier.cfa.harvard.edu/viz-bin/asu-tsv',**{'-source':'J/ApJS/235/8','-c':f'{ra} +{dec}','-c.rs':'30','-out.all':'1'})
           }
