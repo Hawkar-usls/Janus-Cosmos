@@ -1,0 +1,52 @@
+name: Cat-log mass67 verified admission
+on:
+  push:
+    branches: [research/cat-log-mass-67, main]
+    paths: ['.github/workflows/cat-log-mass67-admission.yml','workspace/janus_cat_log_mass67_admit.py']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: janus-cat-log-ledger
+  cancel-in-progress: false
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet astropy numpy scikit-learn joblib
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47585117695
+          github-token: ${{ github.token }}
+          name: cat-log-mass67
+          path: /tmp/mass67
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47585117695
+          github-token: ${{ github.token }}
+          name: cat-log-geometry-learning67
+          path: /tmp/geo67
+      - run: python workspace/janus_cat_log_mass67_admit.py
+      - run: python workspace/janus_cat_log_verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mass67-admission
+          path: |
+            data/cat-log/mass/batch67-20261206/
+            data/cat-log/queue/batch67-20261206-r2.json
+          retention-days: 30
+      - name: Permanent data writeback
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "janus-cat-log[bot]"
+          git config user.email "janus-cat-log@users.noreply.github.com"
+          git add -- data/cat-log/
+          if ! git diff --cached --quiet; then
+            git commit -m "Cat-log: preserve mass67 evidence and research models [skip ci]"
+            git push origin HEAD:main
+          fi
