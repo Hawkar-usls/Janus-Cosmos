@@ -1,0 +1,192 @@
+name: CAPSULE dual candidate inverse reality exam
+on:
+  push:
+    branches: [research/capsule-j203635-inverse-reality]
+    paths: ['.github/workflows/capsule-j203635-inverse-reality.yml']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - designation: J203635.31-395520.1
+            ra: 309.1471493
+            dec: -39.9222652
+          - designation: J203455.20-400618.6
+            ra: 308.7300101
+            dec: -40.1051902
+    env:
+      TARGET_RA: ${{ matrix.ra }}
+      TARGET_DEC: ${{ matrix.dec }}
+      TARGET_ID: ${{ matrix.designation }}
+    steps:
+      - name: Install open scientific libraries
+        run: python -m pip install astropy numpy matplotlib scipy s3fs
+      - name: Query primary archives and validate images
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import concurrent.futures as cf, urllib.request as req, urllib.parse as up, pathlib, json, hashlib, traceback, io
+          import numpy as np, os, csv
+          from scipy.optimize import least_squares
+          from astropy.io import ascii
+          from astropy.table import Table
+          from astropy.io import fits, votable
+          from astropy.wcs import WCS
+          from astropy.coordinates import SkyCoord
+          import astropy.units as u
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          p=pathlib.Path('evidence')
+          ra,dec=float(os.environ['TARGET_RA']),float(os.environ['TARGET_DEC'])
+          designation=os.environ['TARGET_ID']
+          target=SkyCoord(ra,dec,unit='deg')
+          def url(base,**params): return base+'?'+up.urlencode(params)
+          def tap(base,query): return url(base,REQUEST='doQuery',LANG='ADQL',FORMAT='csv',QUERY=query)
+          region=f"CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{dec},0.0083333333))=1"
+          sq=f"SELECT TOP 100 main_id,otype,ra,dec,nbref FROM basic WHERE {region}"
+          gq="SELECT source_id,ra,dec,parallax,parallax_error,pmra,pmdec,ruwe,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,astrometric_params_solved FROM gaiadr3.gaia_source WHERE "+region
+          gnear=f"SELECT TOP 200 source_id,ra,dec,parallax,pmra,pmdec,phot_g_mean_mag FROM gaiadr3.gaia_source WHERE {region}"
+          irsa='https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query'
+          def gator(cat): return url(irsa,catalog=cat,spatial='Cone',objstr=f'{ra} {dec:+}',radius=60,radunits='arcsec',outfmt=1,outrows=2000)
+          queries={
+            'simbad_harvard.csv':tap('https://simbad.cfa.harvard.edu/simbad/sim-tap/sync',sq),
+            'simbad_strasbourg.csv':tap('https://simbad.cds.unistra.fr/simbad/sim-tap/sync',sq),
+            'gaia_exact.csv':tap('https://gea.esac.esa.int/tap-server/tap/sync',gq),
+            'gaia_neighbors.csv':tap('https://gea.esac.esa.int/tap-server/tap/sync',gnear),
+            'allwise_full.tbl':gator('allwise_p3as_psd'),
+            '2mass.tbl':gator('fp_psc'),
+            'sia.xml':url('https://irsa.ipac.caltech.edu/ibe/sia/wise/allwise/p3am_cdd',POS=f'{ra},{dec}',SIZE='0.0002777778',FORMAT='ALL'),
+            'vizier_gaia.tsv':url('https://vizier.cfa.harvard.edu/viz-bin/asu-tsv',**{'-source':'I/355/gaiadr3','-c':f'{ra} {dec:+}','-c.rs':'30','-out.all':'1'}),
+            'marton2019.tsv':url('https://vizier.cfa.harvard.edu/viz-bin/asu-tsv',**{'-source':'II/360','-c':f'{ra} {dec:+}','-c.rs':'5','-out.all':'1'}),
+            'legacy_grz.fits':url('https://www.legacysurvey.org/viewer/fits-cutout',ra=ra,dec=dec,layer='ls-dr10',pixscale=.5,size=192,bands='grz'),
+            'vizier_ysos.tsv':url('https://vizier.cfa.harvard.edu/viz-bin/asu-tsv',**{'-source':'J/ApJS/235/8','-c':f'{ra} {dec:+}','-c.rs':'30','-out.all':'1'})
+          }
+          def get(name,u):
+            result={'name':name,'url':u}
+            try:
+              with req.urlopen(req.Request(u,headers={'User-Agent':'JANUS research archival verification'}),timeout=40) as response:
+                data=response.read(50_000_001); result['http']=response.status; result['content_type']=response.headers.get('Content-Type')
+              if len(data)>50_000_000: raise ValueError('response size limit')
+              (p/name).write_bytes(data)
+              result.update(bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),status='RETRIEVED_UNVALIDATED')
+            except Exception as e: result.update(status='HOLD',error=repr(e))
+            return result
+          with cf.ThreadPoolExecutor(max_workers=2) as pool: results=list(pool.map(lambda kv:get(*kv),queries.items()))
+          image_results=[]
+          try:
+            import xml.etree.ElementTree as ET
+            root=ET.parse(p/'sia.xml').getroot()
+            for el in root.iter(): el.tag=el.tag.split('}')[-1]
+            fields=[el.attrib['name'] for el in root.findall('.//TABLE/FIELD')]
+            rows=[dict(zip(fields,[el.text or '' for el in tr.findall('TD')])) for tr in root.findall('.//TABLEDATA/TR')]
+            (p/'sia-metadata.json').write_text(json.dumps(rows,indent=2))
+            choices={}
+            clouds={}
+            for row in rows:
+              band=row['sia_bp_id'].strip().upper()
+              access=row['sia_url'].strip()
+              if band in ('W1','W2','W3','W4') and access.startswith('https://irsa.ipac.caltech.edu/'):
+                choices.setdefault(band,[]).append(access)
+                clouds[access]=json.loads(row['cloud_access'])['aws']
+            def image(band,access):
+              name=band+'-'+access.split('/')[-1].split('-w')[0]+'.fits'
+              cut=access+('&' if '?' in access else '?')+up.urlencode({'center':f'{ra},{dec}','size':'100pix'})
+              r=get(name,cut)
+              if r['status']=='HOLD':
+                try:
+                  c=clouds[access]; uri='s3://'+c['bucket_name']+'/'+c['key']
+                  from astropy.nddata.utils import overlap_slices
+                  with fits.open(uri,use_fsspec=True,fsspec_kwargs={'anon':True,'client_kwargs':{'region_name':c['region']},'config_kwargs':{'connect_timeout':8,'read_timeout':20,'retries':{'max_attempts':1}}}) as h:
+                    w=WCS(h[0].header).celestial; x,y=w.world_to_pixel(target)
+                    slices,_=overlap_slices((h[0].header['NAXIS2'],h[0].header['NAXIS1']),(101,101),(float(y),float(x)),mode='strict')
+                    data=np.asarray(h[0].section[slices]); cw=w.slice(slices)
+                    header=h[0].header.copy(); header.update(cw.to_header()); header['HISTORY']='Pixel subset from public IRSA S3 Atlas image; not resampled'
+                    fits.PrimaryHDU(data,header=header).writeto(p/name,overwrite=True)
+                  r['irsa_error']=r.pop('error',None); r.update(status='RETRIEVED_UNVALIDATED',cloud_uri=uri,bytes=(p/name).stat().st_size,sha256=hashlib.sha256((p/name).read_bytes()).hexdigest())
+                except Exception as e:
+                  r['cloud_error']=repr(e); return r
+              try:
+                with fits.open(p/name) as h:
+                  h.verify('exception')
+                  data=np.squeeze(h[0].data).astype(float); w=WCS(h[0].header).celestial
+                  if data.ndim!=2: raise ValueError('not 2D')
+                  x,y=w.world_to_pixel(target); ny,nx=data.shape
+                  if not(0<=x<nx and 0<=y<ny): raise ValueError('target outside image')
+                  yy,xx=np.indices(data.shape)
+                  scales=np.abs(w.proj_plane_pixel_scales()[0].to_value(u.arcsec))
+                  rad=np.hypot(xx-x,yy-y)*scales
+                  ann=data[(rad>=25)&(rad<=50)&np.isfinite(data)]
+                  if len(ann)<10: raise ValueError('insufficient local background')
+                  bg=float(np.median(ann)); rms=float(1.4826*np.median(np.abs(ann-bg)))
+                  radius=8 if band!='W4' else 14
+                  mask=(rad<=radius)&np.isfinite(data)
+                  weights=np.where(mask,np.maximum(data-bg,0),0)
+                  if weights.sum()<=0: raise ValueError('no positive aperture weight')
+                  cx=float((weights*xx).sum()/weights.sum()); cy=float((weights*yy).sum()/weights.sum())
+                  centroid=w.pixel_to_world(cx,cy)
+                  r.update(status='FITS_WCS_PASS',shape=list(data.shape),target_pixel=[float(x),float(y)],pixel_scale_arcsec=float(scales),background=bg,background_mad_sigma=rms,centroid_offset_arcsec=float(centroid.separation(target).arcsec),centroid_ra=float(centroid.ra.deg),centroid_dec=float(centroid.dec.deg),centroid_method='positive background-subtracted aperture moment; diagnostic only, not deblended',bunit=str(h[0].header.get('BUNIT','')))
+                  # Nominal resolution forward-fit diagnostic, not an empirical instrument PSF.
+                  fwhm={'W1':6.1,'W2':6.4,'W3':6.5,'W4':12.0}[band]
+                  use=(rad<=max(12,1.8*fwhm))&np.isfinite(data)
+                  xx1=(xx[use]-x)*scales; yy1=(yy[use]-y)*scales; z=data[use]; noise=max(rms,1e-12)
+                  def model(a,extended):
+                    amp,dx,dy,b0,bx,by=a[:6]; width=fwhm/2.35482
+                    if extended: width=np.hypot(width,a[6])
+                    return amp*np.exp(-((xx1-dx)**2+(yy1-dy)**2)/(2*width**2))+b0+bx*xx1+by*yy1
+                  fitscores={}
+                  for extended in [False,True]:
+                    initial=[max(float(np.max(z)-bg),noise),0,0,bg,0,0]+([1.] if extended else [])
+                    low=[0,-fwhm,-fwhm,-np.inf,-np.inf,-np.inf]+([0.] if extended else [])
+                    high=[np.inf,fwhm,fwhm,np.inf,np.inf,np.inf]+([fwhm*2] if extended else [])
+                    fit=least_squares(lambda a:(z-model(a,extended))/noise,initial,bounds=(low,high),max_nfev=150)
+                    fitscores['extended' if extended else 'point']={'chi2_diagnostic':float(np.sum(fit.fun**2)),'n':len(z),'params':fit.x.tolist(),'success':bool(fit.success)}
+                  r['nominal_gaussian_diagnostic']=fitscores
+                  r['resolution_arcsec_nominal']=fwhm
+                  r['morphology_status']='HOLD_NO_EMPIRICAL_PSF_OR_CORRELATED_NOISE_MODEL'
+                  fig=plt.figure(figsize=(5,5)); ax=fig.add_subplot(111,projection=w); lo,hi=np.nanpercentile(data,[5,99.5]); ax.imshow(data,origin='lower',vmin=lo,vmax=hi,cmap='gray'); ax.scatter([x],[y],facecolors='none',edgecolors='red',s=130); ax.scatter([cx],[cy],marker='+',c='cyan'); ax.set_title(band+' target (red), aperture centroid (cyan)'); fig.savefig(p/(name+'.png'),dpi=160,bbox_inches='tight'); plt.close(fig)
+              except Exception as e: r.update(status='HOLD',error=repr(e))
+              return r
+            with cf.ThreadPoolExecutor(max_workers=1) as pool: image_results=list(pool.map(lambda ba:image(*ba),[(b,a) for b,aa in sorted(choices.items()) for a in aa]))
+          except Exception as e: image_results.append({'status':'HOLD','error':repr(e)})
+          matches={}
+          for name,fmt,cols in [('gaia_exact.csv','csv',('ra','dec')),('simbad_harvard.csv','csv',('ra','dec')),('simbad_strasbourg.csv','csv',('ra','dec')),('allwise_full.tbl','ipac',('ra','dec')),('2mass.tbl','ipac',('ra','dec'))]:
+            try:
+              t=ascii.read(p/name,format=fmt)
+              if not all(c in t.colnames for c in cols): raise ValueError('unexpected table schema')
+              co=SkyCoord(t[cols[0]],t[cols[1]],unit='deg')
+              sep=co.separation(target).arcsec
+              rows=[]
+              for i in np.argsort(sep)[:6]:
+                row={k:str(t[k][i]) for k in t.colnames if k in ['designation','source_id','main_id','otype','ra','dec','parallax','parallax_error','pmra','pmdec','phot_g_mean_mag','w1mpro','w2mpro','w3mpro','w4mpro','nb','na','w4nm','w4m','j_m','h_m','k_m','ph_qual','cc_flags']}
+                row['separation_arcsec']=float(sep[i]); rows.append(row)
+              matches[name]={'rows':len(t),'nearest':rows}
+            except Exception as e: matches[name]={'status':'HOLD','error':repr(e)}
+          for name in ['marton2019.tsv','vizier_gaia.tsv','vizier_ysos.tsv']:
+            try: matches[name]={'raw_excerpt':(p/name).read_text()[-3500:]}
+            except Exception as e: matches[name]={'status':'HOLD','error':repr(e)}
+          optical={'status':'HOLD'}
+          try:
+            with fits.open(p/'legacy_grz.fits') as h:
+              arr=np.asarray(h[0].data); w=WCS(h[0].header).celestial; x0,y0=w.world_to_pixel(target)
+              if arr.shape!=(3,192,192) or not (0<=x0<192 and 0<=y0<192) or not np.isfinite(arr).any(): raise ValueError('invalid coverage')
+              optical={'status':'FITS_WCS_PASS','shape':list(arr.shape),'target_pixel':[float(x0),float(y0)],'note':'not a photometric nondetection; no calibrated detection limit or local PSF'}
+          except Exception as e: optical['error']=repr(e)
+          summary={'target':{'designation':designation,'ra':ra,'dec':dec,'galactic_b':float(target.galactic.b.deg)},'catalog_queries':results,'catalog_matches':matches,'optical':optical,'images':image_results,'scientific_status':'HOLD_PENDING_EMPIRICAL_PSF_PROJECTION_MEDIUM_AND_INDEPENDENT_VALIDATION','note':'HTTP success alone does not establish a catalogue match. No claim of novelty or artificial origin.'}
+          (p/'summary.json').write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary,indent=2))
+          PY
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capsule-inverse-${{ matrix.designation }}
+          path: evidence/
+          retention-days: 30
