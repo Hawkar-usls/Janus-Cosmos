@@ -1,0 +1,86 @@
+name: Janus Cat-log
+on:
+  push:
+    branches: [feature/janus-cat-log-r1, main]
+    paths: ['.github/workflows/janus-cat-log.yml','workspace/janus_cat_log.py','workspace/janus_cat_log_verify.py']
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: janus-cat-log-ledger
+  cancel-in-progress: false
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet astropy
+      - run: python workspace/janus_cat_log.py --self-test
+      - name: Check whether initial raw evidence is present
+        id: bootstrap
+        run: |
+          if [ ! -f data/cat-log/evidence/46bbfd19401f87d5538b742afbc098b1197e25e3cab144c49847707e287eed0f.txt ]; then echo "needed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.bootstrap.outputs.needed == 'true'
+        with:
+          name: janus-cat-log
+          run-id: 47583191330
+          github-token: ${{ github.token }}
+          path: /tmp/cat-log-bootstrap
+      - name: Verify and preserve initial raw responses
+        if: steps.bootstrap.outputs.needed == 'true'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          src=Path('/tmp/cat-log-bootstrap/evidence')
+          dest=Path('data/cat-log/evidence'); dest.mkdir(parents=True,exist_ok=True)
+          paths=list(src.glob('*.txt'))
+          assert len(paths)==8
+          for p in paths:
+              b=p.read_bytes()
+              assert hashlib.sha256(b).hexdigest()==p.stem
+              (dest/p.name).write_bytes(b)
+          root=Path('data/cat-log')
+          import json
+          for folder in ('findings','receipts'):
+              (root/folder).mkdir(exist_ok=True)
+              for p in (Path('/tmp/cat-log-bootstrap')/folder).glob('*.json'):
+                  json.loads(p.read_text())
+                  dst=root/folder/p.name
+                  if not dst.exists(): dst.write_bytes(p.read_bytes())
+          print('BOOTSTRAP_SHA 8/8 PASS; scan records preserved')
+          PY
+      - name: Collect real archive evidence
+        run: |
+          day=$(date -u +%F)
+          if [ -f "data/cat-log/receipts/$day-scan.json" ]; then
+            echo 'Daily scan already recorded; replay suppressed'
+          else
+            python workspace/janus_cat_log.py --scan
+          fi
+      - name: Independent ledger verification
+        run: python workspace/janus_cat_log_verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: janus-cat-log
+          path: data/cat-log/
+          retention-days: 30
+      - name: Persist only Cat-log data on default branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "janus-cat-log[bot]"
+          git config user.email "janus-cat-log@users.noreply.github.com"
+          git add -- data/cat-log/
+          if ! git diff --cached --quiet; then
+            git commit -m "Cat-log: bounded archive evidence [skip ci]"
+            git push origin HEAD:main
+          fi
