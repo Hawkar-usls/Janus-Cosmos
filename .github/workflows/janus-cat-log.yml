@@ -1,0 +1,48 @@
+name: Janus Cat-log
+on:
+  push:
+    branches: [feature/janus-cat-log-r1]
+    paths: ['.github/workflows/janus-cat-log.yml','workspace/janus_cat_log.py']
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: janus-cat-log-ledger
+  cancel-in-progress: false
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet astropy
+      - run: python workspace/janus_cat_log.py --self-test
+      - name: Collect real archive evidence
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = push ]; then
+            python workspace/janus_cat_log.py --seed
+          else
+            python workspace/janus_cat_log.py --seed
+            python workspace/janus_cat_log.py --scan
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: janus-cat-log
+          path: data/cat-log/
+          retention-days: 30
+      - name: Persist only Cat-log data on default branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "janus-cat-log[bot]"
+          git config user.email "janus-cat-log@users.noreply.github.com"
+          git add -- data/cat-log/
+          if ! git diff --cached --quiet; then
+            git commit -m "Cat-log: bounded archive evidence [skip ci]"
+            git push origin HEAD:main
+          fi
