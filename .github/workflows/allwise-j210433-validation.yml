@@ -61,18 +61,21 @@ jobs:
           with cf.ThreadPoolExecutor(max_workers=5) as pool: results=list(pool.map(lambda kv:get(*kv),queries.items()))
           image_results=[]
           try:
-            table=votable.parse_single_table(str(p/'sia.xml')).to_table()
-            table.write(p/'sia.csv',format='ascii.csv',overwrite=True)
-            # The IRSA SIA metadata, not guessed tile names, determines access URLs.
+            import xml.etree.ElementTree as ET
+            root=ET.parse(p/'sia.xml').getroot()
+            for el in root.iter(): el.tag=el.tag.split('}')[-1]
+            fields=[el.attrib['name'] for el in root.findall('.//TABLE/FIELD')]
+            rows=[dict(zip(fields,[el.text or '' for el in tr.findall('TD')])) for tr in root.findall('.//TABLEDATA/TR')]
+            (p/'sia-metadata.json').write_text(json.dumps(rows,indent=2))
             choices={}
-            for row in table:
-              band=str(row['sia_bp_id']).upper()
-              access=str(row['sia_url'])
+            for row in rows:
+              band=row['sia_bp_id'].strip().upper()
+              access=row['sia_url'].strip()
               if band in ('W1','W2','W3','W4') and access.startswith('https://irsa.ipac.caltech.edu/'):
-                choices.setdefault(band,access)
+                choices.setdefault(band,[]).append(access)
             def image(band,access):
-              name=band+'.fits'
-              cut=access+('&' if '?' in access else '?')+up.urlencode({'center':f'{ra},{dec}','size':'120arcsec'})
+              name=band+'-'+access.split('/')[-1].split('-w')[0]+'.fits'
+              cut=access+('&' if '?' in access else '?')+up.urlencode({'center':f'{ra},{dec}','size':'100pix'})
               r=get(name,cut)
               if r['status']=='HOLD': return r
               try:
@@ -95,10 +98,10 @@ jobs:
                   cx=float((weights*xx).sum()/weights.sum()); cy=float((weights*yy).sum()/weights.sum())
                   centroid=w.pixel_to_world(cx,cy)
                   r.update(status='FITS_WCS_PASS',shape=list(data.shape),target_pixel=[float(x),float(y)],pixel_scale_arcsec=float(scales),background=bg,background_mad_sigma=rms,centroid_offset_arcsec=float(centroid.separation(target).arcsec),centroid_ra=float(centroid.ra.deg),centroid_dec=float(centroid.dec.deg),centroid_method='positive background-subtracted aperture moment; diagnostic only, not deblended',bunit=str(h[0].header.get('BUNIT','')))
-                  fig=plt.figure(figsize=(5,5)); ax=fig.add_subplot(111,projection=w); lo,hi=np.nanpercentile(data,[5,99.5]); ax.imshow(data,origin='lower',vmin=lo,vmax=hi,cmap='gray'); ax.scatter([x],[y],facecolors='none',edgecolors='red',s=130); ax.scatter([cx],[cy],marker='+',c='cyan'); ax.set_title(band+' target (red), aperture centroid (cyan)'); fig.savefig(p/(band+'.png'),dpi=160,bbox_inches='tight'); plt.close(fig)
+                  fig=plt.figure(figsize=(5,5)); ax=fig.add_subplot(111,projection=w); lo,hi=np.nanpercentile(data,[5,99.5]); ax.imshow(data,origin='lower',vmin=lo,vmax=hi,cmap='gray'); ax.scatter([x],[y],facecolors='none',edgecolors='red',s=130); ax.scatter([cx],[cy],marker='+',c='cyan'); ax.set_title(band+' target (red), aperture centroid (cyan)'); fig.savefig(p/(name+'.png'),dpi=160,bbox_inches='tight'); plt.close(fig)
               except Exception as e: r.update(status='HOLD',error=repr(e))
               return r
-            for b,a in sorted(choices.items()): image_results.append(image(b,a))
+            with cf.ThreadPoolExecutor(max_workers=4) as pool: image_results=list(pool.map(lambda ba:image(*ba),[(b,a) for b,aa in sorted(choices.items()) for a in aa]))
           except Exception as e: image_results.append({'status':'HOLD','error':repr(e)})
           summary={'target':{'designation':'J210433.59+475337.4','ra':ra,'dec':dec,'galactic_b':float(target.galactic.b.deg)},'catalog_queries':results,'images':image_results,'scientific_status':'HOLD_PENDING_CATALOG_INTERPRETATION_AND_DEBLENDING','note':'HTTP success alone does not establish a catalogue match. No claim of novelty or artificial origin.'}
           (p/'summary.json').write_text(json.dumps(summary,indent=2))
