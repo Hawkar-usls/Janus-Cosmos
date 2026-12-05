@@ -1,0 +1,30 @@
+name: COSMOS ALADIN R4 AUTODIDACT
+on:
+  pull_request:
+    paths:
+      - workspace/janus_cosmos_autodidact.py
+      - tests/test_aladin_r4.py
+      - .github/workflows/cosmos-aladin-r4.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 astropy==7.1.1
+      - run: python -m unittest discover -s tests -p test_aladin_r4.py -v
+      - run: python workspace/janus_cosmos_autodidact.py --out aladin-r4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aladin-r4-pilot
+          path: aladin-r4/
+          retention-days: 14
