@@ -9,6 +9,8 @@ class Curriculum(unittest.TestCase):
         self.assertEqual(p["total_cells"],768)
         self.assertEqual(set(x["npix"] for x in p["cells"]),set(range(768)))
         self.assertEqual(len(p["cells"]),768)
+        import json
+        self.assertEqual(json.loads(json.dumps(p))["total_cells"],768)
     def test_no_false_coverage(self):
         p=curriculum(1)
         self.assertEqual(p["coverage_fraction"],0)

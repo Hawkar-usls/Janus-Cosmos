@@ -15,7 +15,7 @@ def curriculum(order=3):
     from astropy_healpix import HEALPix
     from astropy.coordinates import ICRS
     h=HEALPix(nside=2**order,order="nested",frame=ICRS())
-    n=h.npix
+    n=int(h.npix)
     # Interleave faces rather than exhausting one hemisphere.
     per_face=4**order
     cells=[]
