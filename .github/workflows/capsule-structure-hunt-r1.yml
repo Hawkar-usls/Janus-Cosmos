@@ -1,0 +1,118 @@
+name: CAPSULE R1 resolved structure pilot
+on:
+  push:
+    branches: [research/capsule-structure-hunt-r1]
+    paths: ['.github/workflows/capsule-structure-hunt-r1.yml']
+permissions:
+  contents: read
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: python -m pip install --quiet astropy numpy scipy opencv-python-headless
+      - name: Frozen blind field selection and optical morphology search
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import io, json, hashlib, math, pathlib, concurrent.futures as cf, urllib.parse as up, urllib.request as req
+          import numpy as np, cv2
+          from scipy.ndimage import gaussian_filter
+          from astropy.io import fits
+          from astropy.wcs import WCS
+          from astropy.coordinates import SkyCoord
+          import astropy.units as u
+          p=pathlib.Path('evidence')
+          rng=np.random.default_rng(20261206)
+          # Fixed random directions in the northern/southern Legacy imaging footprint envelope.
+          fields=[]
+          while len(fields)<12:
+            ra=float(rng.uniform(0,360)); dec=float(rng.uniform(-12,25))
+            if abs(SkyCoord(ra,dec,unit='deg').galactic.b.deg)>25: fields.append([ra,dec])
+          config={'seed':20261206,'fields':fields,'size_px':768,'pixel_scale_arcsec':0.5,'bands':'grz','layer':'ls-dr10','purpose':'search for resolved geometry compatible with engineered structure; morphology is not proof of origin','status':'experimental CAPSULE adapter, not canonical RETINA'}
+          (p/'frozen_plan.json').write_text(json.dumps(config,indent=2))
+          def features(img):
+            x=np.asarray(img,dtype=float)
+            finite=np.isfinite(x)
+            if finite.mean()<.95 or np.nanstd(x)==0: raise ValueError('invalid image')
+            x=np.where(finite,x,np.nanmedian(x))
+            # Multiscale background removal; no shape is inferred from clipped display alone.
+            residual=gaussian_filter(x,0.8)-gaussian_filter(x,7)
+            sig=max(1.4826*np.median(np.abs(residual-np.median(residual))),1e-12)
+            z=(residual-np.median(residual))/sig
+            mask=(z>4).astype(np.uint8)
+            edges=cv2.Canny(mask*255,50,150)
+            lines=cv2.HoughLinesP(edges,1,np.pi/180,threshold=14,minLineLength=18,maxLineGap=3)
+            out=[]
+            if lines is not None:
+              for a,b,c,d in lines[:,0,:]:
+                l=float(np.hypot(c-a,d-b)); angle=float(np.degrees(np.arctan2(d-b,c-a))%180)
+                out.append({'xy':[int(a),int(b),int(c),int(d)],'length_px':l,'angle_deg':angle})
+            out.sort(key=lambda q:-q['length_px'])
+            return out[:100],mask
+          def match(a,b):
+            ax,ay,bx,by=a['xy']; cx,cy,dx,dy=b['xy']
+            ang=abs(a['angle_deg']-b['angle_deg']); ang=min(ang,180-ang)
+            mid=np.hypot((ax+bx-cx-dx)/2,(ay+by-cy-dy)/2)
+            return ang<=10 and mid<=10 and min(a['length_px'],b['length_px'])/max(a['length_px'],b['length_px'])>=.5
+          def screen(imgs):
+            bands=[features(i) for i in imgs]
+            lines=[x[0] for x in bands]
+            common=[a for a in lines[0] if all(any(match(a,b) for b in ll) for ll in lines[1:])]
+            # Require TWO distinct, nonparallel features in the same local neighborhood.
+            pairs=[]
+            for i,a in enumerate(common):
+              for b in common[i+1:]:
+                delta=abs(a['angle_deg']-b['angle_deg']); delta=min(delta,180-delta)
+                if not 60<=delta<=90: continue
+                aa=np.array(a['xy']).reshape(2,2); bb=np.array(b['xy']).reshape(2,2)
+                if np.min(np.linalg.norm(aa[:,None,:]-bb[None,:,:],axis=2))<=12:
+                  pairs.append({'a':a,'b':b,'angle_delta':delta})
+            return {'lines_per_band':[len(l) for l in lines],'common_lines':common,'right_angle_pairs':pairs[:50]}
+          # Synthetic controls are diagnostic, never counted as sky data.
+          controls=[]
+          yy,xx=np.indices((256,256))
+          for kind in ['noise','elliptical_galaxy','diffraction_cross','rectangle','parallel_streaks']:
+            base=np.zeros((256,256),np.float32)
+            if kind=='elliptical_galaxy': base=25*np.exp(-((xx-128)**2/350+(yy-128)**2/90))
+            if kind=='diffraction_cross': cv2.line(base,(75,128),(180,128),18,2); cv2.line(base,(128,75),(128,180),18,2)
+            if kind=='rectangle': cv2.rectangle(base,(96,100),(156,150),18,2)
+            if kind=='parallel_streaks':
+              for y in (100,130,160): cv2.line(base,(80,y),(180,y),18,2)
+            a=screen([base+rng.normal(0,1,base.shape) for _ in range(3)])
+            controls.append({'type':kind,'common':len(a['common_lines']),'pairs':len(a['right_angle_pairs'])})
+          def field(item):
+            idx,(ra,dec)=item
+            url='https://www.legacysurvey.org/viewer/fits-cutout?'+up.urlencode({'ra':ra,'dec':dec,'layer':'ls-dr10','pixscale':0.5,'size':768,'bands':'grz'})
+            result={'field':idx,'ra':ra,'dec':dec,'url':url}
+            try:
+              with req.urlopen(req.Request(url,headers={'User-Agent':'JANUS scientific archival pilot'}),timeout=45) as r: raw=r.read(20_000_001)
+              if len(raw)>20_000_000: raise ValueError('byte cap')
+              with fits.open(io.BytesIO(raw)) as h:
+                h.verify('exception')
+                arr=np.asarray(h[0].data)
+                w=WCS(h[0].header).celestial
+                if arr.shape!=(3,768,768) or not w.has_celestial: raise ValueError('expected 3-band WCS FITS cube')
+                center=w.pixel_to_world(383.5,383.5)
+                if center.separation(SkyCoord(ra,dec,unit='deg')).arcsec>3: raise ValueError('WCS mismatch')
+                if any(np.mean(np.isfinite(im)&(im!=0))<.9 for im in arr): raise ValueError('insufficient band coverage')
+                q=screen(arr)
+                for pair in q['right_angle_pairs']:
+                  a=np.array(pair['a']['xy']).reshape(2,2); b=np.array(pair['b']['xy']).reshape(2,2)
+                  x,y=np.vstack([a,b]).mean(axis=0); pos=w.pixel_to_world(x,y)
+                  pair.update(ra=float(pos.ra.deg),dec=float(pos.dec.deg),status='MORPHOLOGY_ONLY__NATURAL_AND_INSTRUMENTAL_ALTERNATIVES_UNTESTED')
+              (p/f'field_{idx:02d}.fits').write_bytes(raw)
+              result.update(status='SCREENED',sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),**q)
+            except Exception as e: result.update(status='NO_VALID_DATA',error=repr(e))
+            return result
+          with cf.ThreadPoolExecutor(max_workers=3) as ex: results=list(ex.map(field,enumerate(fields)))
+          summary={'configuration':config,'synthetic_controls':controls,'fields':results,'valid_fields':sum(r['status']=='SCREENED' for r in results),'geometry_pairs':sum(len(r.get('right_angle_pairs',[])) for r in results),'admitted_artificial_structures':0,'scientific_gate':'HOLD: need empirical natural controls, independent survey, PSF/diffraction/deblend and repeated geometry; same survey bands are not independent observations','limitations':'pilot sensitive only to resolved straight-line/corner morphology; not all artificial structures; natural objects and artifacts can match; no source probability'}
+          (p/'summary.json').write_text(json.dumps(summary,indent=2))
+          print(json.dumps({**summary,'fields':[{k:v for k,v in r.items() if k!='common_lines'} for r in results]},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capsule-structure-hunt-r1
+          path: evidence/
+          retention-days: 7
