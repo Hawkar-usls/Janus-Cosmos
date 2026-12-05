@@ -1,8 +1,8 @@
 name: Janus Cat-log
 on:
   push:
-    branches: [feature/janus-cat-log-r2, main]
-    paths: ['.github/workflows/janus-cat-log.yml','workspace/janus_cat_log.py','workspace/janus_cat_log_verify.py','workspace/janus_cat_log_r2.py']
+    branches: [feature/cat-log-capsule-auto, main]
+    paths: ['.github/workflows/janus-cat-log.yml','workspace/janus_cat_log.py','workspace/janus_cat_log_verify.py','workspace/janus_cat_log_r2.py','workspace/janus_cat_log_capsule_auto.py','workspace/janus_cat_log_key_relay.py']
   schedule:
     - cron: '37 3 * * *'
   workflow_dispatch:
@@ -15,13 +15,13 @@ concurrency:
 jobs:
   catalog:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --quiet astropy numpy
+      - run: pip install --quiet astropy numpy scipy s3fs matplotlib
       - run: python workspace/janus_cat_log.py --self-test
       - name: Check R2 verified pilot import
         id: r2_bootstrap
@@ -68,6 +68,48 @@ jobs:
           PY
       - name: Collect bounded R2 sky fields, backlog and CDS images
         run: python workspace/janus_cat_log_r2.py
+      - name: Import verified initial CAPSULE examination
+        id: capsule_bootstrap
+        run: |
+          if [ ! -f data/cat-log/capsule/auto-2026-12-05.json ]; then echo "needed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.capsule_bootstrap.outputs.needed == 'true'
+        with:
+          name: janus-cat-log
+          run-id: 47584601360
+          github-token: ${{ github.token }}
+          path: /tmp/cat-log-capsule-bootstrap
+      - name: Verify initial CAPSULE receipt and bind without replacing history
+        if: steps.capsule_bootstrap.outputs.needed == 'true'
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          src=Path('/tmp/cat-log-capsule-bootstrap')
+          dst=Path('data/cat-log')
+          rel=Path('capsule/auto-2026-12-05.json')
+          raw=(src/'data/cat-log'/rel).read_bytes()
+          r=json.loads(raw)
+          assert r['run_id']=='47584601360' and r['target']=='J012224.08-314131.3'
+          assert r['scientific_status']=='HOLD' and r['artificial_origin_claim'] is False
+          for a in r['artifact_members']:
+              p=Path(a['path'])
+              assert not p.is_absolute() and '..' not in p.parts and p.parts[0]=='cat-log-capsule-artifacts'
+              b=(src/p).read_bytes(); assert hashlib.sha256(b).hexdigest()==a['sha256']
+              p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
+          q=dst/'findings/allwise-J012224.08-314131.3.json'
+          obj=json.loads(q.read_text())
+          prior=json.loads((src/q).read_text())
+          assert obj['id']==prior['id'] and obj['coordinates']==prior['coordinates']
+          obj.setdefault('capsule',{})['auto_exam']=prior['capsule']['auto_exam']
+          q.write_text(json.dumps(obj,indent=2,ensure_ascii=False,allow_nan=False)+"\n")
+          (dst/rel).write_bytes(raw)
+          print('CAPSULE_BOOTSTRAP PASS')
+          PY
+      - name: Relay public daily KEY receipt
+        run: python workspace/janus_cat_log_key_relay.py
+      - name: Automatically calibrate one pending source against local empirical PSF
+        run: python workspace/janus_cat_log_capsule_auto.py
       - name: Independent ledger verification
         run: python workspace/janus_cat_log_verify.py
       - uses: actions/upload-artifact@v4
@@ -77,6 +119,7 @@ jobs:
           path: |
             data/cat-log/
             cat-log-r2-images/
+            cat-log-capsule-artifacts/
           retention-days: 30
       - name: Persist only Cat-log data on default branch
         if: github.ref == 'refs/heads/main'
