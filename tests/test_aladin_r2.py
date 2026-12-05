@@ -48,6 +48,13 @@ class TestAladinR2(unittest.TestCase):
         a,w,meta=m.load_image(b.getvalue())
         self.assertEqual(a.shape,(64,64))
         self.assertTrue(w.has_celestial)
+    def test_ir_only_seeding(self):
+        f={"ra_deg":10,"dec_deg":20}
+        c=m.screen_candidates({"DSS2_RED":[],"2MASS_K":[f],"ALLWISE_W1":[f]},[])
+        self.assertEqual(len(c),2)
+        self.assertEqual({x["seed_band"] for x in c},{"2MASS_K","ALLWISE_W1"})
+        self.assertTrue(all(x["coincidences_within_10_arcsec"]==1 for x in c))
+        self.assertTrue(all(x["scientific_verdict"]=="HOLD" and not x["technosignature"] for x in c))
     def test_hash_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)

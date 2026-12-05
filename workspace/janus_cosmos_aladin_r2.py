@@ -104,6 +104,19 @@ def catalog(raw):
         except (ValueError,KeyError,TypeError):continue
     return rows
 
+def screen_candidates(all_features,catalogs):
+    """Every band can seed a screening record. Records are not distinct physical objects."""
+    result=[]
+    for seed in BANDS:
+        for base in all_features[seed]:
+            matches={b:nearest(base,all_features[b]) for b in BANDS if b!=seed}
+            coincidences=sum(m is not None and m["separation_arcsec"]<=10 for m in matches.values())
+            result.append({"seed_band":seed,"reference":base,"other_bands_nearest":matches,
+                "coincidences_within_10_arcsec":coincidences,"nearest_simbad":nearest(base,catalogs),
+                "classification":"UNRESOLVED_SCREENING_FEATURE","natural_explanations_unexcluded":["stars_or_galaxy_structure","PSF_or_diffraction","resampling_or_background","catalog_incompleteness"],
+                "technosignature":False,"scientific_verdict":"HOLD"})
+    return result
+
 def analyze(root):
     np,*_=dependencies()
     root=Path(root)
@@ -142,14 +155,7 @@ def analyze(root):
         feats,status=features(a,ref)
         all_features[band]=feats
         packet["bands"][band].update({"status":status,"coverage":float(np.isfinite(a).mean()),"features":feats})
-    for base in all_features[BANDS[0]]:
-        matches={b:nearest(base,all_features[b]) for b in BANDS[1:]}
-        # 10 arcsec is a screening radius, not a calibrated cross-identification.
-        coincidences=sum(m is not None and m["separation_arcsec"]<=10 for m in matches.values())
-        packet["candidates"].append({"reference":base,"other_bands_nearest":matches,
-            "coincidences_within_10_arcsec":coincidences,"nearest_simbad":nearest(base,catalogs),
-            "classification":"UNRESOLVED_SCREENING_FEATURE","natural_explanations_unexcluded":["stars_or_galaxy_structure","PSF_or_diffraction","resampling_or_background","catalog_incompleteness"],
-            "technosignature":False,"scientific_verdict":"HOLD"})
+    packet["candidates"]=screen_candidates(all_features,catalogs)
     packet["status"]="SCREENING_ONLY" if all(x["status"] in ("SCREENED","CAPPED") for x in packet["bands"].values()) else "PARTIAL_SCREENING"
     return packet
 
