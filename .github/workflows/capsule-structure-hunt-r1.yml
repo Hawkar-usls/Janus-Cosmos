@@ -45,7 +45,7 @@ jobs:
             lines=cv2.HoughLinesP(edges,1,np.pi/180,threshold=14,minLineLength=18,maxLineGap=3)
             out=[]
             if lines is not None:
-              for a,b,c,d in lines[:,0,:]:
+              for a,b,c,d in np.asarray(lines).reshape(-1,4):
                 l=float(np.hypot(c-a,d-b)); angle=float(np.degrees(np.arctan2(d-b,c-a))%180)
                 out.append({'xy':[int(a),int(b),int(c),int(d)],'length_px':l,'angle_deg':angle})
             out.sort(key=lambda q:-q['length_px'])
