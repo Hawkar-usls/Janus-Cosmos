@@ -1,0 +1,93 @@
+{
+  "artificial_origin_claim": false,
+  "capsule": {
+    "dust": "NOT_EXCLUDED",
+    "gravity": "NOT_TESTED",
+    "independent_observation": "NOT_ESTABLISHED",
+    "status": "NOT_TESTED",
+    "w4_recovery": "PENDING"
+  },
+  "catalog_status": {
+    "2MASS": "NO_MATCH_WITHIN_RADIUS",
+    "Gaia_DR3": "UNKNOWN",
+    "SIMBAD": "NO_MATCH_WITHIN_RADIUS"
+  },
+  "coordinates": {
+    "dec_deg": -6.3910006,
+    "frame": "ICRS",
+    "ra_deg": 85.2853006
+  },
+  "designation": "J054108.47-062327.6",
+  "discovery_claim": false,
+  "history": [
+    {
+      "catalog_checks": [
+        {
+          "bytes": 15,
+          "catalog": "SIMBAD",
+          "caveat": "Position only; no completeness, proper-motion correction or physical association established.",
+          "match_radius_arcsec": 5,
+          "nearest": [],
+          "path": "data/cat-log/evidence/8169187f7760411cad49bb108445effd91b22bfa208eaba13c9cc294004bf5d7.txt",
+          "query_radius_arcsec": 30,
+          "returned_rows": 0,
+          "sha256": "8169187f7760411cad49bb108445effd91b22bfa208eaba13c9cc294004bf5d7",
+          "state": "NO_MATCH_WITHIN_RADIUS",
+          "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+main_id%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C85.2853006%2C-6.3910006%2C0.00833333333333%29%29%3D1"
+        },
+        {
+          "catalog": "Gaia_DR3",
+          "error": "HTTPError: HTTP Error 503: 503",
+          "state": "UNKNOWN",
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C85.2853006%2C-6.3910006%2C0.00833333333333%29%29%3D1"
+        },
+        {
+          "bytes": 2078,
+          "catalog": "2MASS",
+          "caveat": "Position only; no completeness, proper-motion correction or physical association established.",
+          "match_radius_arcsec": 5,
+          "nearest": [],
+          "path": "data/cat-log/evidence/6ef4e17c90b6793a561f20aadbd9eb94387cd82c7f57b321749513d7a0a0a182.txt",
+          "query_radius_arcsec": 30,
+          "returned_rows": 0,
+          "sha256": "6ef4e17c90b6793a561f20aadbd9eb94387cd82c7f57b321749513d7a0a0a182",
+          "state": "NO_MATCH_WITHIN_RADIUS",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=fp_psc&spatial=Cone&objstr=85.2853006+-6.3910006&radius=30&radunits=arcsec&outfmt=1&outrows=1000&selcols=designation%2Cra%2Cdec"
+        }
+      ],
+      "event_id": "f2ae459631d1144aaaa1a342b0ffcc4620dcad57d8fd0992f66faaf48145efe3",
+      "observed_photometry": {
+        "w1mpro": 16.09,
+        "w2mpro": 15.972,
+        "w2snr": 6.1,
+        "w3mpro": 9.076,
+        "w3snr": 13.2,
+        "w4m": 14.0,
+        "w4mpro": 6.25,
+        "w4nm": 14.0,
+        "w4snr": 16.6
+      },
+      "origin": {
+        "center": [
+          85.425,
+          -6.496000000000002
+        ],
+        "evidence": {
+          "bytes": 574641,
+          "path": "data/cat-log/evidence/41502486d7ae02f065a6c1e5b37b32b9449b383823b5b5f711e8d4d3780cd3b6.txt",
+          "sha256": "41502486d7ae02f065a6c1e5b37b32b9449b383823b5b5f711e8d4d3780cd3b6"
+        },
+        "kind": "IRSA_rotating_field",
+        "rows": 2576,
+        "selected": 156,
+        "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=allwise_p3as_psd&spatial=Cone&objstr=85.425+-6.496000000000002&radius=900&radunits=arcsec&outfmt=1&outrows=15000&selcols=designation%2Cra%2Cdec%2Cw1mpro%2Cw2mpro%2Cw3mpro%2Cw4mpro%2Cw2snr%2Cw3snr%2Cw4snr%2Ccc_flags%2Cext_flg%2Cnb%2Cna%2Cw4nm%2Cw4m"
+      },
+      "reason_for_interest": "Red W2-W4 color and quality-filtered W4; infrared triage only, not structural evidence.",
+      "utc": "2026-12-05T23:35:57.348614+00:00"
+    }
+  ],
+  "id": "allwise-J054108.47-062327.6",
+  "schema": "janus.cat-log.v1",
+  "scientific_status": "CROSS_IDENTIFICATION_PENDING",
+  "source_catalog": "AllWISE"
+}
