@@ -1,0 +1,113 @@
+name: AllWISE J210433 targeted evidence
+on:
+  push:
+    branches: [research/allwise-j210433-validation]
+    paths: ['.github/workflows/allwise-j210433-validation.yml']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install open scientific libraries
+        run: python -m pip install astropy numpy matplotlib
+      - name: Query primary archives and validate images
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python - <<'PY'
+          import concurrent.futures as cf, urllib.request as req, urllib.parse as up, pathlib, json, hashlib, traceback, io
+          import numpy as np
+          from astropy.io import fits, votable
+          from astropy.wcs import WCS
+          from astropy.coordinates import SkyCoord
+          import astropy.units as u
+          import matplotlib
+          matplotlib.use('Agg')
+          import matplotlib.pyplot as plt
+          p=pathlib.Path('evidence')
+          ra,dec=316.1399779,47.8937395
+          target=SkyCoord(ra,dec,unit='deg')
+          def url(base,**params): return base+'?'+up.urlencode(params)
+          def tap(base,query): return url(base,REQUEST='doQuery',LANG='ADQL',FORMAT='csv',QUERY=query)
+          region=f"CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra},{dec},0.0083333333))=1"
+          sq=f"SELECT TOP 100 main_id,otype,ra,dec,nbref FROM basic WHERE {region}"
+          gq="SELECT source_id,ra,dec,parallax,parallax_error,pmra,pmdec,ruwe,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,astrometric_params_solved FROM gaiadr3.gaia_source WHERE source_id=2165426750054773888"
+          gnear=f"SELECT TOP 200 source_id,ra,dec,parallax,pmra,pmdec,phot_g_mean_mag FROM gaiadr3.gaia_source WHERE {region}"
+          irsa='https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query'
+          def gator(cat): return url(irsa,catalog=cat,spatial='Cone',objstr=f'{ra} +{dec}',radius=60,radunits='arcsec',outfmt=1,outrows=2000)
+          queries={
+            'simbad_harvard.csv':tap('https://simbad.cfa.harvard.edu/simbad/sim-tap/sync',sq),
+            'simbad_strasbourg.csv':tap('https://simbad.cds.unistra.fr/simbad/sim-tap/sync',sq),
+            'gaia_exact.csv':tap('https://gea.esac.esa.int/tap-server/tap/sync',gq),
+            'gaia_neighbors.csv':tap('https://gea.esac.esa.int/tap-server/tap/sync',gnear),
+            'allwise_full.tbl':gator('allwise_p3as_psd'),
+            '2mass.tbl':gator('fp_psc'),
+            'sia.xml':url('https://irsa.ipac.caltech.edu/ibe/sia/wise/allwise/p3am_cdd',POS=f'{ra},{dec}',SIZE='0.0002777778',FORMAT='image/fits'),
+            'vizier_gaia.tsv':url('https://vizier.cfa.harvard.edu/viz-bin/asu-tsv',**{'-source':'I/355/gaiadr3','Source':'2165426750054773888','-out.all':'1'}),
+            'vizier_ysos.tsv':url('https://vizier.cfa.harvard.edu/viz-bin/asu-tsv',**{'-source':'J/ApJS/235/8','-c':f'{ra} +{dec}','-c.rs':'30','-out.all':'1'})
+          }
+          def get(name,u):
+            result={'name':name,'url':u}
+            try:
+              with req.urlopen(req.Request(u,headers={'User-Agent':'JANUS research archival verification'}),timeout=40) as response:
+                data=response.read(50_000_001); result['http']=response.status; result['content_type']=response.headers.get('Content-Type')
+              if len(data)>50_000_000: raise ValueError('response size limit')
+              (p/name).write_bytes(data)
+              result.update(bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),status='RETRIEVED_UNVALIDATED')
+            except Exception as e: result.update(status='HOLD',error=repr(e))
+            return result
+          with cf.ThreadPoolExecutor(max_workers=5) as pool: results=list(pool.map(lambda kv:get(*kv),queries.items()))
+          image_results=[]
+          try:
+            table=votable.parse_single_table(str(p/'sia.xml')).to_table()
+            table.write(p/'sia.csv',format='ascii.csv',overwrite=True)
+            # The IRSA SIA metadata, not guessed tile names, determines access URLs.
+            choices={}
+            for row in table:
+              band=str(row['sia_bp_id']).upper()
+              access=str(row['sia_url'])
+              if band in ('W1','W2','W3','W4') and access.startswith('https://irsa.ipac.caltech.edu/'):
+                choices.setdefault(band,access)
+            def image(band,access):
+              name=band+'.fits'
+              cut=access+('&' if '?' in access else '?')+up.urlencode({'center':f'{ra},{dec}','size':'120arcsec'})
+              r=get(name,cut)
+              if r['status']=='HOLD': return r
+              try:
+                with fits.open(p/name) as h:
+                  h.verify('exception')
+                  data=np.squeeze(h[0].data).astype(float); w=WCS(h[0].header).celestial
+                  if data.ndim!=2: raise ValueError('not 2D')
+                  x,y=w.world_to_pixel(target); ny,nx=data.shape
+                  if not(0<=x<nx and 0<=y<ny): raise ValueError('target outside image')
+                  yy,xx=np.indices(data.shape)
+                  scales=np.abs(w.proj_plane_pixel_scales()[0].to_value(u.arcsec))
+                  rad=np.hypot(xx-x,yy-y)*scales
+                  ann=data[(rad>=25)&(rad<=50)&np.isfinite(data)]
+                  if len(ann)<10: raise ValueError('insufficient local background')
+                  bg=float(np.median(ann)); rms=float(1.4826*np.median(np.abs(ann-bg)))
+                  radius=8 if band!='W4' else 14
+                  mask=(rad<=radius)&np.isfinite(data)
+                  weights=np.where(mask,np.maximum(data-bg,0),0)
+                  if weights.sum()<=0: raise ValueError('no positive aperture weight')
+                  cx=float((weights*xx).sum()/weights.sum()); cy=float((weights*yy).sum()/weights.sum())
+                  centroid=w.pixel_to_world(cx,cy)
+                  r.update(status='FITS_WCS_PASS',shape=list(data.shape),target_pixel=[float(x),float(y)],pixel_scale_arcsec=float(scales),background=bg,background_mad_sigma=rms,centroid_offset_arcsec=float(centroid.separation(target).arcsec),centroid_ra=float(centroid.ra.deg),centroid_dec=float(centroid.dec.deg),centroid_method='positive background-subtracted aperture moment; diagnostic only, not deblended',bunit=str(h[0].header.get('BUNIT','')))
+                  fig=plt.figure(figsize=(5,5)); ax=fig.add_subplot(111,projection=w); lo,hi=np.nanpercentile(data,[5,99.5]); ax.imshow(data,origin='lower',vmin=lo,vmax=hi,cmap='gray'); ax.scatter([x],[y],facecolors='none',edgecolors='red',s=130); ax.scatter([cx],[cy],marker='+',c='cyan'); ax.set_title(band+' target (red), aperture centroid (cyan)'); fig.savefig(p/(band+'.png'),dpi=160,bbox_inches='tight'); plt.close(fig)
+              except Exception as e: r.update(status='HOLD',error=repr(e))
+              return r
+            for b,a in sorted(choices.items()): image_results.append(image(b,a))
+          except Exception as e: image_results.append({'status':'HOLD','error':repr(e)})
+          summary={'target':{'designation':'J210433.59+475337.4','ra':ra,'dec':dec,'galactic_b':float(target.galactic.b.deg)},'catalog_queries':results,'images':image_results,'scientific_status':'HOLD_PENDING_CATALOG_INTERPRETATION_AND_DEBLENDING','note':'HTTP success alone does not establish a catalogue match. No claim of novelty or artificial origin.'}
+          (p/'summary.json').write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary,indent=2))
+          PY
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allwise-j210433-validation
+          path: evidence/
+          retention-days: 30
