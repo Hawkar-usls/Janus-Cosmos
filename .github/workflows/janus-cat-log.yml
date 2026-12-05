@@ -1,7 +1,7 @@
 name: Janus Cat-log
 on:
   push:
-    branches: [feature/janus-cat-log-r1]
+    branches: [feature/janus-cat-log-r1, main]
     paths: ['.github/workflows/janus-cat-log.yml','workspace/janus_cat_log.py']
   schedule:
     - cron: '37 3 * * *'
@@ -22,14 +22,35 @@ jobs:
           python-version: '3.12'
       - run: pip install --quiet astropy
       - run: python workspace/janus_cat_log.py --self-test
-      - name: Collect real archive evidence
+      - name: Check whether initial raw evidence is present
+        id: bootstrap
         run: |
-          if [ "${GITHUB_EVENT_NAME}" = push ]; then
-            python workspace/janus_cat_log.py --seed
-          else
-            python workspace/janus_cat_log.py --seed
-            python workspace/janus_cat_log.py --scan
-          fi
+          if [ ! -f data/cat-log/evidence/46bbfd19401f87d5538b742afbc098b1197e25e3cab144c49847707e287eed0f.txt ]; then echo "needed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.bootstrap.outputs.needed == 'true'
+        with:
+          name: janus-cat-log
+          run-id: 47582966864
+          github-token: ${{ github.token }}
+          path: /tmp/cat-log-bootstrap
+      - name: Verify and preserve initial raw responses
+        if: steps.bootstrap.outputs.needed == 'true'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          src=Path('/tmp/cat-log-bootstrap/evidence')
+          dest=Path('data/cat-log/evidence'); dest.mkdir(parents=True,exist_ok=True)
+          paths=list(src.glob('*.txt'))
+          assert len(paths)==4
+          for p in paths:
+              b=p.read_bytes()
+              assert hashlib.sha256(b).hexdigest()==p.stem
+              (dest/p.name).write_bytes(b)
+          print('BOOTSTRAP_SHA 4/4 PASS')
+          PY
+      - name: Collect real archive evidence
+        run: python workspace/janus_cat_log.py --scan
       - uses: actions/upload-artifact@v4
         if: always()
         with:
