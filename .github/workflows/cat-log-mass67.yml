@@ -1,0 +1,57 @@
+name: Cat-log mass discovery and learning exam
+on:
+  push:
+    branches: [research/cat-log-mass-67]
+    paths: ['.github/workflows/cat-log-mass67.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mass:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet astropy numpy scikit-learn joblib
+      - run: python workspace/janus_cat_log_mass67.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cat-log-mass67
+          path: |
+            data/cat-log/
+            mass67-models/
+          retention-days: 30
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet numpy scipy scikit-learn joblib
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47582298762
+          github-token: ${{ github.token }}
+          name: empirical-psf-J203455.20-400618.6
+          path: /tmp/geometry/train
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47582298762
+          github-token: ${{ github.token }}
+          name: empirical-psf-J203635.31-395520.1
+          path: /tmp/geometry/test
+      - run: python workspace/janus_cat_log_geometry_learning.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cat-log-geometry-learning67
+          path: |
+            data/cat-log/mass/batch67-20261206/geometry-learning.json
+            mass67-models/
+          retention-days: 30
