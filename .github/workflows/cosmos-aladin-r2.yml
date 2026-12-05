@@ -1,0 +1,33 @@
+name: COSMOS ALADIN R2
+on:
+  pull_request:
+    paths:
+      - workspace/janus_cosmos_aladin*.py
+      - tests/test_aladin_r2.py
+      - .github/workflows/cosmos-aladin-r2.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  multispectral:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 astropy==7.1.1
+      - run: python -m unittest discover -s tests -p test_aladin_r2.py -v
+      - run: python workspace/janus_cosmos_aladin.py --ra 10.684 --dec 41.269 --radius 0.05 --out aladin-r2-input
+      - run: python workspace/janus_cosmos_aladin_r2.py --input aladin-r2-input --out aladin-r2-screen.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aladin-r2-screen
+          path: |
+            aladin-r2-screen.json
+            aladin-r2-input/receipt.json
+          retention-days: 14
