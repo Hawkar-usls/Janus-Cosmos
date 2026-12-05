@@ -1,0 +1,45 @@
+{
+  "id": "ALADIN_R1",
+  "title": "COSMIC VISION",
+  "date": "2026-12-05",
+  "status": "IMPLEMENTED_CANDIDATE__LIVE_AND_ORGAN_ADMISSION_PENDING",
+  "source": "CDS Strasbourg",
+  "sources": [
+    "https://cds-astro.github.io/aladin-lite/",
+    "https://alasky.cds.unistra.fr/hips-image-services/hips2fits",
+    "https://alasky.cds.unistra.fr/MocServer/query",
+    "https://simbad.cfa.harvard.edu/simbad/sim-tap/",
+    "https://vizier.cfa.harvard.edu/"
+  ],
+  "entrypoint": "workspace/janus_cosmos_aladin.py",
+  "receipt_schema": "JANUS.COSMOS.CDS.R1",
+  "guardrails": {
+    "requests_per_run": 6,
+    "max_bytes_per_request": 4194304,
+    "paid_provider": false,
+    "network_redirects": false,
+    "scientific_verdict": "HOLD",
+    "learning_authorized": false
+  },
+  "planned_consumers": {
+    "KEY": "source inventory and credit policy",
+    "BEETLE": "bounded acquisition receipt",
+    "RETINA": "FITS/WCS validation and independent image analysis",
+    "TACHYON": "epoch metadata and pre-registered comparisons",
+    "SAMURAI": "negative controls and artifact rejection",
+    "NIMB": "retain UNKNOWN and alternatives",
+    "MEMORY_CORTEX": "immutable verified receipt ingestion",
+    "ROWAN": "no-credit gate",
+    "SNAP": "independent transport/science exam",
+    "AURA": "hypothesis evidence binding",
+    "RUBICON": "admission only after verification"
+  },
+  "consumer_binding": "NOT_YET_CONNECTED",
+  "attribution": "CDS and original survey teams; check each dataset's reuse conditions. Raw artifacts not auto-published to repository.",
+  "control": {
+    "ra": 10.684,
+    "dec": 41.269,
+    "radius": 0.05,
+    "label": "M31 known-object transport control, not anomaly"
+  }
+}
