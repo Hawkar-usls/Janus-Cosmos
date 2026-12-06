@@ -1,0 +1,90 @@
+{
+  "schema": "janus.capsule.geometry.learning.v1",
+  "train_synthetic": 690,
+  "test_synthetic": 1080,
+  "train_sky_group": "J203455",
+  "heldout_sky_group": "J203635",
+  "classes": [
+    "point",
+    "binary",
+    "diffuse",
+    "rectangle_injection",
+    "lattice_injection"
+  ],
+  "balanced_accuracy": 0.8925925925925926,
+  "confusion": [
+    [
+      205,
+      0,
+      11,
+      0,
+      0
+    ],
+    [
+      19,
+      196,
+      1,
+      0,
+      0
+    ],
+    [
+      11,
+      14,
+      191,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      184,
+      32
+    ],
+    [
+      2,
+      0,
+      1,
+      25,
+      188
+    ]
+  ],
+  "heldout_real_controls": 36,
+  "heldout_real_controls_flagged_structured": 3,
+  "train_sources": [
+    {
+      "path": "/tmp/geometry/train/W1_profiles.npz",
+      "sha256": "e6b5ecbf290024f1ff57158a1cdb3433e8c1f7051ad483456774a8fa6ee3756b",
+      "controls": 9
+    },
+    {
+      "path": "/tmp/geometry/train/W2_profiles.npz",
+      "sha256": "1879238736eeed2717ae9c6cca2428a3bd748a3dfbfc1bc034338d2b5cdaee64",
+      "controls": 8
+    },
+    {
+      "path": "/tmp/geometry/train/W3_profiles.npz",
+      "sha256": "ca2caf2051d7ab0011c3250298f43a5ff17210d879d76fd421f7167b43252ce2",
+      "controls": 6
+    }
+  ],
+  "test_sources": [
+    {
+      "path": "/tmp/geometry/test/W1_profiles.npz",
+      "sha256": "c428ae42526e07df4b14ee8a02f6203dc1b90d1657316ca1fbe9d6594d02af5d",
+      "controls": 12
+    },
+    {
+      "path": "/tmp/geometry/test/W2_profiles.npz",
+      "sha256": "0df5cd2ab1233a60c5fc763f77bb782e8088feea0083b28f690aeab710d1ab67",
+      "controls": 12
+    },
+    {
+      "path": "/tmp/geometry/test/W3_profiles.npz",
+      "sha256": "513d64de297d6ec67f3f38b2eafa38d136969a8d2e6f6d61fe9e14cfa9f9135c",
+      "controls": 12
+    }
+  ],
+  "limitations": "Injected geometries on real residual background proxies, not independent observations of artificial structures. Real controls are catalog-selected compact proxies, not known class labels. No production promotion.",
+  "model_sha256": "c6ef4981432402677b1d557d830e28db9fb7aad6a9fe131fbf4f43569e059b43"
+}
