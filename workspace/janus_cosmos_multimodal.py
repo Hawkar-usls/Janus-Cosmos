@@ -8,7 +8,7 @@ from janus_cosmos_aladin import NoRedirect
 from janus_cosmos_source_identity import SOURCES as BASE
 SOURCES={**BASE,"DES0408":"https://www.epfl.ch/labs/lastro/wp-content/uploads/2019/08/DESJ0408_Courbin2017.rdb_-1.txt"}
 Z={"RXJ1131":.654,"HE0435":1.693,"J1001":1.839,"J1206":1.789,"HS2209":1.07,"DES0408":2.375}
-ZREF={"RXJ1131":"https://doi.org/10.1093/mnras/stz3094","HE0435":"https://doi.org/10.1093/mnras/stz3094","J1001":"https://doi.org/10.1093/mnras/stw313","J1206":"https://doi.org/10.1093/mnras/stz3094","HS2209":"https://doi.org/10.1051/0004-6361/201321140","DES0408":"https://doi.org/10.1093/mnras/sty3397"}
+ZREF={"RXJ1131":"https://doi.org/10.1093/mnras/stz3094","HE0435":"https://doi.org/10.1093/mnras/stz3094","J1001":"https://doi.org/10.1093/mnras/stw092","J1206":"https://doi.org/10.1093/mnras/stz3094","HS2209":"https://doi.org/10.1051/0004-6361/201321140","DES0408":"https://doi.org/10.1093/mnras/sty3397"}
 REV="a2590ac16f49015c17b01182ec28446b1ff8248f"
 PIN="cefc3a51022b4de93d26fa3519e7e9c94ee8e133"
 CAL=("RXJ1131","HE0435","J1001")
@@ -47,12 +47,25 @@ def spectral_archive(root):
         raw=get(url);(root/"spectral_manifest.tsv").write_bytes(raw)
         names=sorted(set(re.findall(r"\b[A-Za-z0-9][A-Za-z0-9_.+\-]*\.(?:dat|txt|fits)\b",raw.decode("utf-8","replace"),re.I)))
         records=[];errors=[]
-        for name in names[:4]:
-            u="https://cdsarc.cds.unistra.fr/ftp/J/A+A/616/A118/sp/"+name
-            try:
-                b=get(u);(root/("spectrum_"+name)).write_bytes(b)
-                records.append({"url":u,"sha256":sha(b),"bytes":len(b)})
-            except Exception as e:errors.append({"name":name,"error":str(e)})
+        chosen=[n for n in names if n.startswith(("table13","table14"))][:4]
+        for name in chosen:
+            routes=["https://cdsarc.cds.unistra.fr/ftp/J/A+A/616/A118/"+name,
+                    "https://cdsarc.cds.unistra.fr/ftp/J/A+A/616/A118/sp/"+name,
+                    "https://vizier.cfa.harvard.edu/ftp/J/A+A/616/A118/sp/"+name,
+                    "https://vizier.cfa.harvard.edu/ftp/J/A+A/616/A118/"+name]
+            for u in routes:
+                try:
+                    b=get(u)
+                    rows=[]
+                    for line in b.decode("ascii").splitlines():
+                        if not line.strip() or line.startswith("#"):continue
+                        rows.append([float(v) for v in line.split()])
+                    a=np.array(rows,float)
+                    if a.ndim!=2 or len(a)<100 or a.shape[1]<2 or not np.isfinite(a).all() or np.any(np.diff(a[:,0])<=0):raise ValueError("spectrum format")
+                    (root/("spectrum_"+name)).write_bytes(b)
+                    records.append({"url":u,"sha256":sha(b),"bytes":len(b),"rows":len(a),"columns":a.shape[1]})
+                    break
+                except Exception as e:errors.append({"url":u,"error":str(e)})
         return {"catalog_url":url,"manifest_sha256":sha(raw),"candidate_filenames":names,"downloaded":records,"errors":errors,"scope":"archive transport only, no independent image spectral match or identity evidence"}
     except Exception as e:return {"catalog_url":url,"status":"UNKNOWN","error":str(e),"downloaded":[]}
 def main():
