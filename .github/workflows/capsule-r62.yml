@@ -1,0 +1,24 @@
+name: CAPSULE R6.2 optical transfer exam
+on:
+  push:
+    branches: [research/capsule-r62-optical-transfer]
+    paths: ['.github/workflows/capsule-r62.yml','workspace/capsule_r62_optical_transfer.py']
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet numpy scipy astropy scikit-learn
+      - run: python workspace/capsule_r62_optical_transfer.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capsule-r62-optical-transfer
+          path: r62-evidence/
+          retention-days: 30
