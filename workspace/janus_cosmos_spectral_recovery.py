@@ -10,7 +10,7 @@ from janus_cosmos_aladin_r2 import read_bound,load_image,BANDS
 REV="ebbaca393e24960720ce420bc624e89e9c459d27"
 PIN="a0ea80f0fc4f4cc6855b74bd4aff7bc4d86571c6"
 IDS=("3586-55181-0016","3609-55201-0646","3661-55614-0020")
-BASES=("https://data.sdss3.org/sas/dr12/boss/spectro/redux/v5_7_0/spectra/lite/","https://mirror.sdss3.org/sas/dr12/boss/spectro/redux/v5_7_0/spectra/lite/","https://dr17.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/")
+BASES=("https://dr17.sdss.org/sas/dr17/eboss/spectro/redux/v5_13_2/spectra/lite/","https://data.sdss3.org/sas/dr12/boss/spectro/redux/v5_7_0/spectra/lite/")
 def sha(b):return hashlib.sha256(b).hexdigest()
 def bind(shared):
     p=Path(shared).resolve()/"topa_capsule_spectral.py";b=p.read_bytes()
@@ -32,10 +32,15 @@ def spectrum(sid,m,root):
                 if "and_mask" in d.names:iv=np.where(d["and_mask"]==0,iv,0.)
                 peaks=m.spectral_peaks(w,f,iv);pred=m.redshift(peaks)
                 # Pipeline labels accessed only after spectral candidate computation.
-                row=h["SPECOBJ"].data[0];z=float(row["Z"]);zw=int(row["ZWARNING"]);kind=str(row["CLASS"]).strip()
+                ref=next((e for e in h if hasattr(e,"columns") and {"Z","ZWARNING","CLASS"}.issubset({n.upper() for n in e.columns.names}) and len(e.data)==1),None)
+                if ref is not None:
+                    row=ref.data[0];z=float(row["Z"]);zw=int(row["ZWARNING"]);kind=str(row["CLASS"]).strip()
+                    if not np.isfinite(z):z=None
+                else:z=zw=kind=None
+                hdus=[e.name for e in h]
             best=pred["alternatives"][0]["z"] if pred["alternatives"] else None
             (root/("spec-"+sid+".fits")).write_bytes(raw)
-            return {"id":sid,"status":"RETRIEVED","url":url,"sha256":sha(raw),"bytes":len(raw),"samples":len(w),"peaks":peaks,"prediction":pred,"pipeline_reference":{"z":z,"zwarning":zw,"class":kind},"absolute_z_error":abs(best-z) if best is not None and np.isfinite(z) and zw==0 else None,"previous_errors":errors}
+            return {"id":sid,"status":"RETRIEVED","url":url,"sha256":sha(raw),"bytes":len(raw),"samples":len(w),"peaks":peaks,"prediction":pred,"pipeline_reference":{"z":z,"zwarning":zw,"class":kind,"hdus":hdus},"absolute_z_error":abs(best-z) if best is not None and z is not None and zw==0 else None,"previous_errors":errors}
         except Exception as e:errors.append({"url":url,"error":str(e)[:250]})
     return {"id":sid,"status":"HOLD_TRANSPORT","errors":errors}
 def image_trial(a,m):
