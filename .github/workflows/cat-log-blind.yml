@@ -1,0 +1,135 @@
+name: Cat-log blind image discoveries
+on:
+  push:
+    branches: [feature/cat-log-blind-optical, main]
+    paths: ['workspace/janus_cat_log_blind.py','.github/workflows/cat-log-blind.yml']
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: janus-cat-log-ledger
+  cancel-in-progress: false
+jobs:
+  blind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet numpy scipy astropy
+      - name: Check verified pilot archive import
+        id: bootstrap
+        run: |
+          if [ ! -f data/cat-log/image-discoveries/runs/2026-12-06.json ]; then echo "needed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.bootstrap.outputs.needed == 'true'
+        with:
+          run-id: 47585996180
+          github-token: ${{ github.token }}
+          name: cat-log-blind-images
+          path: /tmp/blind-verified
+      - uses: actions/download-artifact@v4
+        if: steps.bootstrap.outputs.needed == 'true'
+        with:
+          run-id: 47585859060
+          github-token: ${{ github.token }}
+          name: cat-log-blind-images
+          path: /tmp/blind-earlier
+      - name: Preserve both conflicting observations without overwriting history
+        if: steps.bootstrap.outputs.needed == 'true'
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          root=Path('data/cat-log')
+          def copy(a,b):
+              raw=a.read_bytes()
+              if b.exists():
+                  assert b.read_bytes()==raw, str(b)
+              else:
+                  b.parent.mkdir(parents=True,exist_ok=True);b.write_bytes(raw)
+          src=Path('/tmp/blind-verified')
+          old=Path('/tmp/blind-earlier')
+          rel=Path('image-discoveries')
+          r=json.loads((src/root/rel/'runs/2026-12-06.json').read_text())
+          assert r['run_id']=='47585996180' and r['unknown_catalog_status']==35
+          for p in (src/root/'evidence').glob('*.txt'):
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==p.stem
+              copy(p,root/'evidence'/p.name)
+          for p in (src/root/rel).rglob('*.json'):
+              json.loads(p.read_text())
+              copy(p,root/rel/p.relative_to(src/root/rel))
+          previous=json.loads((old/root/rel/'runs/2026-12-06.json').read_text())
+          assert previous['run_id']=='47585859060' and previous['no_match_all_four']==2
+          for p in (old/root/rel).rglob('*.json'):
+              json.loads(p.read_text())
+              copy(p,root/rel/'historical-passes/47585859060'/p.relative_to(old/root/rel))
+          for field in r['fields']:
+              for i in field['images']:
+                  if 'original_fits_member' not in i: continue
+                  p=Path(i['original_fits_member'])
+                  assert p.parts[0]=='blind-optical-fits' and '..' not in p.parts
+                  assert hashlib.sha256((src/p).read_bytes()).hexdigest()==i['sha256']
+                  copy(src/p,p)
+          print('BLIND_BOOTSTRAP PASS')
+          PY
+      - run: python workspace/janus_cat_log_blind.py
+      - name: Verify image discovery receipts and upsampling control
+        run: |
+          python - <<'PY'
+          import json,hashlib,math,datetime
+          from pathlib import Path
+          from collections import defaultdict
+          import numpy as np
+          root=Path('data/cat-log/image-discoveries')
+          day=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          r=json.loads((root/'runs'/(day+'.json')).read_text())
+          h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert r['scientific_status']=='HOLD' and not r['upscaler_evidence_allowed']
+          n=0; m=defaultdict(list)
+          for p in (root/'findings').glob('*.json'):
+              d=json.loads(p.read_text()); c=d['coordinates']
+              assert d['id']==p.stem and 0<=c['ra_deg']<360 and -90<=c['dec_deg']<=90
+              assert d['discovery_claim'] is False and d['artificial_origin_claim'] is False
+              states=[x['state'] for x in d['catalog_checks']]
+              assert len(states)==4 and 'POSITIONAL_MATCH' not in states
+              assert (d['catalog_status']=='NO_MATCH_IN_FOUR_TESTED_CATALOGS')==all(x=='NO_MATCH_WITHIN_RADIUS' for x in states)
+              for x in d['catalog_checks']:
+                  q=x['query']
+                  if 'sha256' in q:assert h(Path(q['path']))==q['sha256']
+              if d['origin']['run']==r['run_id']:n+=1
+          assert n==r['no_match_all_four']+r['unknown_catalog_status']
+          for field in r['fields']:
+              for i in field['images']:
+                  if 'original_fits_member' in i and Path(i['original_fits_member']).exists():
+                      assert h(Path(i['original_fits_member']))==i['sha256']
+              for x in field.get('upsampling_control',[]):
+                  for v in x['results']:
+                      m[v['method']].append([v['normalized_native_rmse'],v['normalized_rebin_rmse']])
+          print('BLIND_VERIFY '+json.dumps({'validated_new_records':n,'upsampling_mean_errors':{k:np.mean(v,axis=0).tolist() for k,v in m.items()}}))
+          PY
+      - run: python workspace/janus_cat_log_verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cat-log-blind-images
+          path: |
+            data/cat-log/image-discoveries/
+            data/cat-log/evidence/
+            blind-optical-fits/
+          retention-days: 30
+      - name: Permanent JSON and catalog evidence writeback
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "janus-cat-log[bot]"
+          git config user.email "janus-cat-log@users.noreply.github.com"
+          git add -- data/cat-log/
+          if ! git diff --cached --quiet; then
+            git commit -m "Cat-log: blind image discoveries [skip ci]"
+            git push origin HEAD:main
+          fi
