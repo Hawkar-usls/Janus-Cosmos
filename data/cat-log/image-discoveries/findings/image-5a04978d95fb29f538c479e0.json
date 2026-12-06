@@ -1,0 +1,105 @@
+{
+  "artificial_origin_claim": false,
+  "catalog_checks": [
+    {
+      "catalog": "SIMBAD",
+      "match_radius_arcsec": 5.0,
+      "nearest": {
+        "id": "UCAC4 313-003100",
+        "separation_arcsec": 107.14878202480752
+      },
+      "query": {
+        "bytes": 69,
+        "catalog": "SIMBAD",
+        "path": "data/cat-log/evidence/726a7d45d77a2d2a9ac35be2c7f29d52550dcb85968822a25f34c70b5457193e.txt",
+        "radius_deg": 0.05,
+        "rows": 1,
+        "sha256": "726a7d45d77a2d2a9ac35be2c7f29d52550dcb85968822a25f34c70b5457193e",
+        "status": "VALIDATED_CONE",
+        "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+10001+main_id%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C45.324%2C-27.435%2C0.05%29%29%3D1"
+      },
+      "state": "NO_MATCH_WITHIN_RADIUS"
+    },
+    {
+      "catalog": "Gaia_DR3",
+      "match_radius_arcsec": 5.0,
+      "query": {
+        "catalog": "Gaia_DR3",
+        "error": "<HTTPError 503: '503'>",
+        "radius_deg": 0.05,
+        "status": "UNKNOWN",
+        "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+10001+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C45.324%2C-27.435%2C0.05%29%29%3D1"
+      },
+      "state": "UNKNOWN"
+    },
+    {
+      "catalog": "2MASS",
+      "match_radius_arcsec": 5.0,
+      "nearest": {
+        "id": "03012131-2726007",
+        "separation_arcsec": 59.79032907748187
+      },
+      "query": {
+        "bytes": 4240,
+        "catalog": "2MASS",
+        "path": "data/cat-log/evidence/2e4390c7aa77ac068d073aca6f18e08d32a85bedc06676faa4eac38cfb45620c.txt",
+        "radius_deg": 0.05,
+        "rows": 13,
+        "sha256": "2e4390c7aa77ac068d073aca6f18e08d32a85bedc06676faa4eac38cfb45620c",
+        "status": "VALIDATED_CONE",
+        "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=fp_psc&spatial=Cone&objstr=45.324+-27.435&radius=180.0&radunits=arcsec&outfmt=1&outrows=10001&selcols=designation%2Cra%2Cdec"
+      },
+      "state": "NO_MATCH_WITHIN_RADIUS"
+    },
+    {
+      "catalog": "AllWISE",
+      "match_radius_arcsec": 5.0,
+      "nearest": {
+        "id": "J030116.46-272640.0",
+        "separation_arcsec": 18.47080209245139
+      },
+      "query": {
+        "bytes": 13909,
+        "catalog": "AllWISE",
+        "path": "data/cat-log/evidence/88bb7df236a443a0a1a361827e47232d7b51cef953615e1c4d5213e475ce2403.txt",
+        "radius_deg": 0.05,
+        "rows": 115,
+        "sha256": "88bb7df236a443a0a1a361827e47232d7b51cef953615e1c4d5213e475ce2403",
+        "status": "VALIDATED_CONE",
+        "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=allwise_p3as_psd&spatial=Cone&objstr=45.324+-27.435&radius=180.0&radunits=arcsec&outfmt=1&outrows=10001&selcols=designation%2Cra%2Cdec"
+      },
+      "state": "NO_MATCH_WITHIN_RADIUS"
+    }
+  ],
+  "catalog_status": "CROSSMATCH_UNKNOWN",
+  "coordinates": {
+    "dec_deg": -27.440089994586256,
+    "frame": "ICRS",
+    "ra_deg": 45.32161453683042
+  },
+  "detection_status": "SINGLE_OR_AMBIGUOUS_SURVEY_CANDIDATE",
+  "detections": [
+    {
+      "image_sha256": "b5a3297b97bf70f7e89dee5c6462cd1c465893762b8e8ee53ea8a69246398dea",
+      "point": {
+        "dec": -27.440089994586256,
+        "peak_local_mad": 8.173280708588319,
+        "ra": 45.32161453683042,
+        "x": 137.8394605212139,
+        "y": 100.93912532121881
+      },
+      "survey": "CDS/P/DSS2/blue"
+    }
+  ],
+  "discovery_claim": false,
+  "id": "image-5a04978d95fb29f538c479e0",
+  "limitations": "Resampled HiPS, approximate local MAD and positional crossmatch. No calibrated flux significance, catalog completeness, epoch/proper motion correction or independent physical classification.",
+  "origin": {
+    "day": "2026-12-06",
+    "field": 1,
+    "run": "47585996180"
+  },
+  "reason": "Positive compact peak in survey data without a positional match in successful field catalog queries.",
+  "schema": "janus.cat-log.image-discovery.v1",
+  "scientific_status": "HOLD"
+}
