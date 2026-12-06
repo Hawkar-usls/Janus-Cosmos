@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: janus-cat-log-ledger
   cancel-in-progress: false
@@ -21,6 +22,62 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install --quiet numpy scipy astropy
+      - name: Check verified pilot archive import
+        id: bootstrap
+        run: |
+          if [ ! -f data/cat-log/image-discoveries/runs/2026-12-06.json ]; then echo "needed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.bootstrap.outputs.needed == 'true'
+        with:
+          run-id: 47585996180
+          github-token: ${{ github.token }}
+          name: cat-log-blind-images
+          path: /tmp/blind-verified
+      - uses: actions/download-artifact@v4
+        if: steps.bootstrap.outputs.needed == 'true'
+        with:
+          run-id: 47585859060
+          github-token: ${{ github.token }}
+          name: cat-log-blind-images
+          path: /tmp/blind-earlier
+      - name: Preserve both conflicting observations without overwriting history
+        if: steps.bootstrap.outputs.needed == 'true'
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          root=Path('data/cat-log')
+          def copy(a,b):
+              raw=a.read_bytes()
+              if b.exists():
+                  assert b.read_bytes()==raw, str(b)
+              else:
+                  b.parent.mkdir(parents=True,exist_ok=True);b.write_bytes(raw)
+          src=Path('/tmp/blind-verified')
+          old=Path('/tmp/blind-earlier')
+          rel=Path('image-discoveries')
+          r=json.loads((src/root/rel/'runs/2026-12-06.json').read_text())
+          assert r['run_id']=='47585996180' and r['unknown_catalog_status']==35
+          for p in (src/root/'evidence').glob('*.txt'):
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==p.stem
+              copy(p,root/'evidence'/p.name)
+          for p in (src/root/rel).rglob('*.json'):
+              json.loads(p.read_text())
+              copy(p,root/rel/p.relative_to(src/root/rel))
+          previous=json.loads((old/root/rel/'runs/2026-12-06.json').read_text())
+          assert previous['run_id']=='47585859060' and previous['no_match_all_four']==2
+          for p in (old/root/rel).rglob('*.json'):
+              json.loads(p.read_text())
+              copy(p,root/rel/'historical-passes/47585859060'/p.relative_to(old/root/rel))
+          for field in r['fields']:
+              for i in field['images']:
+                  if 'original_fits_member' not in i: continue
+                  p=Path(i['original_fits_member'])
+                  assert p.parts[0]=='blind-optical-fits' and '..' not in p.parts
+                  assert hashlib.sha256((src/p).read_bytes()).hexdigest()==i['sha256']
+                  copy(src/p,p)
+          print('BLIND_BOOTSTRAP PASS')
+          PY
       - run: python workspace/janus_cat_log_blind.py
       - name: Verify image discovery receipts and upsampling control
         run: |
