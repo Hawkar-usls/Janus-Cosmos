@@ -1,0 +1,31 @@
+name: CAPSULE R6 spectral reconstruction exam
+on:
+  push:
+    branches: [research/capsule-r6-spectral-super-resolution]
+    paths: ['.github/workflows/capsule-r6-spectral.yml','workspace/capsule_r6_spectral.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  spectral:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet numpy scipy astropy scikit-learn
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47585996180
+          github-token: ${{ github.token }}
+          name: cat-log-blind-images
+          path: /tmp/r6
+      - run: python workspace/capsule_r6_spectral.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capsule-r6-spectral
+          path: r6-evidence/
+          retention-days: 30

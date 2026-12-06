@@ -1,0 +1,52 @@
+name: CAPSULE R6 research archive admission
+on:
+  push:
+    branches: [research/capsule-r6-spectral-super-resolution, main]
+    paths: ['.github/workflows/capsule-r6-admission.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: janus-cat-log-ledger
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 47619311100
+          github-token: ${{ github.token }}
+          name: capsule-r6-spectral
+          path: /tmp/r6-models
+      - name: Verify and preserve research weights
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          src=Path('/tmp/r6-models')
+          dst=Path('data/cat-log/capsule/r6-research')
+          dst.mkdir(parents=True,exist_ok=True)
+          r=json.loads((src/'summary.json').read_text())
+          assert r['run_id']=='47619311100' and r['images']==9 and len(r['models'])==9
+          assert r['scientific_status']=='HOLD' and not r['upscaled_detection_allowed']
+          assert {x['band']:x['shadow_gate'] for x in r['gates']}=={'red':'PASS','blue':'PASS','K':'HOLD'}
+          for m in r['models']:
+              p=src/m['path'];assert p.parent==src
+              raw=p.read_bytes();assert hashlib.sha256(raw).hexdigest()==m['sha256']
+              (dst/p.name).write_bytes(raw)
+          (dst/'summary.json').write_bytes((src/'summary.json').read_bytes())
+          print('R6_ARCHIVE 9/9 weights verified; red/blue shadow only; K retains R5')
+          PY
+      - name: Persist research evidence
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "janus-capsule[bot]"
+          git config user.email "janus-capsule@users.noreply.github.com"
+          git add -- data/cat-log/capsule/r6-research/
+          if ! git diff --cached --quiet; then
+            git commit -m "CAPSULE R6: preserve research weights and evidence [skip ci]"
+            git push origin HEAD:main
+          fi
