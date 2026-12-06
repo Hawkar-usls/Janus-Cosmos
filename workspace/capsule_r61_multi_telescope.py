@@ -84,7 +84,12 @@ def main():
             r2,table=get(PS1+"ps1filenames.py",dict(ra=ra,dec=dec,filters="r",type="stack"),f"{i}-ps1-list.txt");f["ps1_list"]=r2
             if table is None:raise ValueError("PS1 list unavailable")
             t=ascii.read(table.decode());names=[str(x["filename"]) for x in t if str(x["filter"])=="r"]
-            assert names and names[0].startswith(("/data/","/ps1/","rings.")) and ".." not in names[0]
+            # PS1 accepts a file identifier from its own filename service, not an arbitrary URL.
+            import re
+            if not names:raise ValueError("PS1 r stack missing; columns "+str(t.colnames))
+            name=names[0]
+            if not re.fullmatch(r"[A-Za-z0-9_./+-]{1,512}",name) or ".." in name.split("/") or not name.lower().endswith((".fits",".fits.fz")):raise ValueError("unexpected PS1 filename "+repr(name))
+            f["ps1_filename"]=name
             r3,raw=get(PS1+"fitscut.cgi",dict(ra=ra,dec=dec,size=256,format="fits",red=names[0]),f"{i}-ps1-r.fits");f["ps1"]=r3
             if raw is None:raise ValueError("PS1 image unavailable")
             high,hw=parse(raw,c,256)
@@ -92,10 +97,10 @@ def main():
             y,x=np.indices((256,256));sky=lw.pixel_to_world((x+.5)/2-.5,(y+.5)/2-.5)
             hx,hy=hw.world_to_pixel(sky)
             valid=(hx>=0)&(hx<=255)&(hy>=0)&(hy<=255)
-            assert valid.mean()>.95
+            assert valid.mean()>.95, ("overlap",float(valid.mean()))
             ref=map_coordinates(high,[hy,hx],order=1,mode="nearest")
             # Fixed interior crop excludes overlap edges; same angular field.
-            assert valid[8:-8,8:-8].all()
+            assert valid[8:-8,8:-8].all(), "interior overlap"
             l=norm(lo[4:-4,4:-4]);h=norm(ref[8:-8,8:-8])
             data[i]=(l,h)
             f.update(status="REAL_PAIR_PASS",common_grid_coverage=float(valid.mean()),dss_pixel_arcsec=float(abs(lw.proj_plane_pixel_scales()[0].to_value("arcsec"))),ps1_pixel_arcsec=float(abs(hw.proj_plane_pixel_scales()[0].to_value("arcsec"))),psf=get_psf(i,c,lo,lw,high,hw))
