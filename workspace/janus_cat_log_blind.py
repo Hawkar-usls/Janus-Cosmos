@@ -18,7 +18,7 @@ FOV=.05; RADIUS=.05; MATCH=5.
 def fetch_image(a,b,survey):
     q=dict(hips=survey,ra=a,dec=b,fov=FOV,width=256,height=256,projection="TAN",coordsys="icrs",format="fits")
     r,raw=aladin.fetch("hips_blind",aladin.FITS,q)
-    if raw is None: return r,None,None
+    if raw is None: return r,None,None,None
     try:
         with fits.open(io.BytesIO(raw)) as h:
             h.verify("exception"); z=np.squeeze(h[0].data).astype(float); w=WCS(h[0].header).celestial
@@ -26,7 +26,7 @@ def fetch_image(a,b,survey):
         offset=w.pixel_to_world(127.5,127.5).separation(SkyCoord(a,b,unit="deg")).arcsec
         assert offset<3 and np.nanstd(z)>0
         r.update(status="FITS_WCS_PASS",survey=survey,center_offset_arcsec=float(offset))
-        return r,z,w
+        return r,z,w,raw
     except Exception as e:r.update(status="UNKNOWN",error=repr(e));return r,None,None
 
 def detect(z,w):
@@ -68,7 +68,7 @@ def catalog_field(a,b,name):
             t=ascii.read(raw.decode(),format="ipac")
             assert {key,"ra","dec"}<=set(t.colnames)
             rows=[(str(v[key]),float(v["ra"]),float(v["dec"])) for v in t]
-        assert len(rows)<10001
+        assert len(rows)<1000  # conservative: do not infer absence from a possibly capped response
         center=SkyCoord(a,b,unit="deg")
         cc=SkyCoord([v[1] for v in rows],[v[2] for v in rows],unit="deg")
         assert np.all(cc.separation(center).deg<=RADIUS+1e-4)
@@ -96,12 +96,15 @@ def upscaler_exam(z):
     low=a.reshape(128,2,128,2).mean(axis=(1,3))
     scale=max(float(np.percentile(a,99)-np.percentile(a,1)),1e-9)
     out=[]
-    for order in (0,1,3):
-        b=zoom(low,2,order=order,grid_mode=True,mode="grid-constant",cval=float(np.median(low)),prefilter=order>1)
+    for order in (0,1,3,4):
+        if order==4:
+            b=zoom(low,2,order=3,grid_mode=True,mode="grid-constant",cval=float(np.median(low)),prefilter=True)
+            b+=np.repeat(np.repeat(low-b.reshape(128,2,128,2).mean(axis=(1,3)),2,axis=0),2,axis=1)
+        else:b=zoom(low,2,order=order,grid_mode=True,mode="grid-constant",cval=float(np.median(low)),prefilter=order>1)
         pred=b.reshape(128,2,128,2).mean(axis=(1,3))
         err=float(np.sqrt(np.mean((b-a)**2))/scale)
         reb=float(np.sqrt(np.mean((pred-low)**2))/scale)
-        out.append({"method":["nearest","linear","quadratic","cubic"][order],"normalized_native_rmse":err,"normalized_rebin_rmse":reb,"output_shape":list(b.shape)})
+        out.append({"method":["nearest","linear","quadratic","cubic","cubic_rebin_consistent"][order],"normalized_native_rmse":err,"normalized_rebin_rmse":reb,"output_shape":list(b.shape)})
     return out
 
 def main():
@@ -122,9 +125,11 @@ def main():
         field={"index":i,"center":[a,b],"images":[],"detections":{},"status":"HOLD"}
         fields.append(field);images=[]
         for survey in SURVEYS:
-            r,z,w=fetch_image(a,b,survey);field["images"].append(r)
+            r,z,w,raw=fetch_image(a,b,survey);field["images"].append(r)
             if z is None:continue
-            # Aladin.fetch retains hash of original bytes; original data available on request.
+            original=artifacts/f'field-{i}-{survey.split("/")[-1]}-original.fits'
+            assert hashlib.sha256(raw).hexdigest()==r['sha256']
+            original.write_bytes(raw);r['original_fits_member']=str(original)
             try:
                 pts=detect(z,w);field["detections"][survey]=len(pts)
                 images.append((survey,pts,r))
