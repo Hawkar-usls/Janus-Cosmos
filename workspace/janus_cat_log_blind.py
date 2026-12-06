@@ -140,33 +140,44 @@ def main():
                 r["derived_fits_member"]=str(fp);r["derived_fits_sha256"]=hashlib.sha256(fp.read_bytes()).hexdigest()
             except Exception as e:r["detection_error"]=repr(e)
             time.sleep(1)
-        if len(images)<2:continue
-        ref=images[0]; confirmed=[]
-        for pt in ref[1]:
-            co=SkyCoord(pt["ra"],pt["dec"],unit="deg")
-            detections=[{"survey":ref[0],"point":pt,"image_sha256":ref[2]["sha256"]}]
-            for survey,pts,ir in images[1:]:
-                if not pts:continue
-                cc=SkyCoord([p["ra"] for p in pts],[p["dec"] for p in pts],unit="deg")
-                sep=cc.separation(co).arcsec;j=int(np.argmin(sep))
-                if sep[j]<=3.:detections.append({"survey":survey,"point":pts[j],"image_sha256":ir["sha256"],"separation_arcsec":float(sep[j])})
-            if len(detections)>=2:confirmed.append(dict(pt,detections=detections))
-        field["two_survey_matches"]=len(confirmed)
-        if not confirmed:field["status"]="NO_CROSS_SURVEY_PEAKS";continue
+        # Union of all bands: retain isolated single-band detections, not only
+        # sources present in the first band. Match to a unique existing group.
+        if not images:continue
+        confirmed=[]
+        for survey,pts,ir in images:
+            for pt in pts:
+                co=SkyCoord(pt["ra"],pt["dec"],unit="deg")
+                d={"survey":survey,"point":pt,"image_sha256":ir["sha256"]}
+                if confirmed:
+                    cc=SkyCoord([x["ra"] for x in confirmed],[x["dec"] for x in confirmed],unit="deg")
+                    sep=cc.separation(co).arcsec
+                    near=[j for j in np.flatnonzero(sep<=3.) if all(x["survey"]!=survey for x in confirmed[j]["detections"])]
+                else:near=[]
+                if len(near)==1:
+                    d["separation_arcsec"]=float(sep[near[0]])
+                    confirmed[near[0]]["detections"].append(d)
+                else:
+                    confirmed.append(dict(pt,detections=[d],association_ambiguous=len(near)>1))
+        field["groups"]=confirmed
+        field["two_survey_matches"]=sum(len(x["detections"])>=2 for x in confirmed)
+        field["single_survey_peaks"]=sum(len(x["detections"])==1 for x in confirmed)
+        if not confirmed:field["status"]="NO_IMAGE_PEAKS";continue
         catalogs=[catalog_field(a,b,c) for c in CATS];field["catalog_queries"]=[c[0] for c in catalogs]
         for pt in confirmed:
             checks=get_checks(pt,catalogs)
             if any(c["state"]=="POSITIONAL_MATCH" for c in checks):matched+=1;continue
             state="NO_MATCH_IN_FOUR_TESTED_CATALOGS" if all(c["state"]=="NO_MATCH_WITHIN_RADIUS" for c in checks) else "CROSSMATCH_UNKNOWN"
             co=SkyCoord(pt["ra"],pt["dec"],unit="deg")
-            if any(co.separation(prev).arcsec<=3 for _,prev in historical):duplicates+=1;continue
+            if any(co.separation(prev).arcsec<=3 for _,prev in historical):
+                duplicates+=1
+                continue # all raw group observations remain in the immutable field report
             ident="image-"+cat.sha(cat.canonical([round(pt["ra"],7),round(pt["dec"],7)]))[:24]
-            obj={"schema":"janus.cat-log.image-discovery.v1","id":ident,"coordinates":{"frame":"ICRS","ra_deg":pt["ra"],"dec_deg":pt["dec"]},"origin":{"run":run,"field":i,"day":day},"detections":pt["detections"],"catalog_checks":checks,"catalog_status":state,"reason":"Positive compact peak in two survey images without a positional match in successful field catalog queries.","scientific_status":"HOLD","discovery_claim":False,"artificial_origin_claim":False,"limitations":"Resampled HiPS, approximate local MAD and positional crossmatch. No calibrated flux significance, catalog completeness, epoch/proper motion correction or independent physical classification."}
+            obj={"schema":"janus.cat-log.image-discovery.v1","id":ident,"coordinates":{"frame":"ICRS","ra_deg":pt["ra"],"dec_deg":pt["dec"]},"origin":{"run":run,"field":i,"day":day},"detections":pt["detections"],"catalog_checks":checks,"catalog_status":state,"reason":"Positive compact peak in survey data without a positional match in successful field catalog queries.","detection_status":"MULTI_SURVEY_CANDIDATE" if len(pt["detections"])>=2 and not pt["association_ambiguous"] else "SINGLE_OR_AMBIGUOUS_SURVEY_CANDIDATE","scientific_status":"HOLD","discovery_claim":False,"artificial_origin_claim":False,"limitations":"Resampled HiPS, approximate local MAD and positional crossmatch. No calibrated flux significance, catalog completeness, epoch/proper motion correction or independent physical classification."}
             cat.write(root/"findings"/(ident+".json"),obj);historical.append((ident,co))
             if state=="NO_MATCH_IN_FOUR_TESTED_CATALOGS":new+=1
             else:uncertain+=1
         field["status"]="SCREENED"
-        print("BLIND_FIELD "+json.dumps({k:v for k,v in field.items() if k in ("index","center","detections","two_survey_matches","status")}),flush=True)
+        print("BLIND_FIELD "+json.dumps({k:v for k,v in field.items() if k in ("index","center","detections","two_survey_matches","single_survey_peaks","status")}),flush=True)
     report={"schema":"janus.cat-log.blind.v1","day":day,"run_id":run,"fields":fields,"no_match_all_four":new,"unknown_catalog_status":uncertain,"matched_known":matched,"duplicates":duplicates,"scientific_status":"HOLD","upscaler_evidence_allowed":False}
     cat.write(out,report)
     print("BLIND_SUMMARY "+json.dumps({k:v for k,v in report.items() if k!="fields"}))
