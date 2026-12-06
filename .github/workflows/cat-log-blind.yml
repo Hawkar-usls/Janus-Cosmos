@@ -1,0 +1,43 @@
+name: Cat-log blind image discoveries
+on:
+  push:
+    branches: [feature/cat-log-blind-optical, main]
+    paths: ['workspace/janus_cat_log_blind.py','.github/workflows/cat-log-blind.yml']
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: janus-cat-log-ledger
+  cancel-in-progress: false
+jobs:
+  blind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet numpy scipy astropy
+      - run: python workspace/janus_cat_log_blind.py
+      - run: python workspace/janus_cat_log_verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cat-log-blind-images
+          path: |
+            data/cat-log/image-discoveries/
+            blind-optical-fits/
+          retention-days: 30
+      - name: Permanent JSON and catalog evidence writeback
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "janus-cat-log[bot]"
+          git config user.email "janus-cat-log@users.noreply.github.com"
+          git add -- data/cat-log/
+          if ! git diff --cached --quiet; then
+            git commit -m "Cat-log: blind image discoveries [skip ci]"
+            git push origin HEAD:main
+          fi
