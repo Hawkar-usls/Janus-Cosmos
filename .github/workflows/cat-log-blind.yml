@@ -22,6 +22,40 @@ jobs:
           python-version: '3.12'
       - run: pip install --quiet numpy scipy astropy
       - run: python workspace/janus_cat_log_blind.py
+      - name: Verify image discovery receipts and upsampling control
+        run: |
+          python - <<'PY'
+          import json,hashlib,math,datetime
+          from pathlib import Path
+          from collections import defaultdict
+          import numpy as np
+          root=Path('data/cat-log/image-discoveries')
+          day=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+          r=json.loads((root/'runs'/(day+'.json')).read_text())
+          h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          assert r['scientific_status']=='HOLD' and not r['upscaler_evidence_allowed']
+          n=0; m=defaultdict(list)
+          for p in (root/'findings').glob('*.json'):
+              d=json.loads(p.read_text()); c=d['coordinates']
+              assert d['id']==p.stem and 0<=c['ra_deg']<360 and -90<=c['dec_deg']<=90
+              assert d['discovery_claim'] is False and d['artificial_origin_claim'] is False
+              states=[x['state'] for x in d['catalog_checks']]
+              assert len(states)==4 and 'POSITIONAL_MATCH' not in states
+              assert (d['catalog_status']=='NO_MATCH_IN_FOUR_TESTED_CATALOGS')==all(x=='NO_MATCH_WITHIN_RADIUS' for x in states)
+              for x in d['catalog_checks']:
+                  q=x['query']
+                  if 'sha256' in q:assert h(Path(q['path']))==q['sha256']
+              if d['origin']['run']==r['run_id']:n+=1
+          assert n==r['no_match_all_four']+r['unknown_catalog_status']
+          for field in r['fields']:
+              for i in field['images']:
+                  if 'original_fits_member' in i and Path(i['original_fits_member']).exists():
+                      assert h(Path(i['original_fits_member']))==i['sha256']
+              for x in field.get('upsampling_control',[]):
+                  for v in x['results']:
+                      m[v['method']].append([v['normalized_native_rmse'],v['normalized_rebin_rmse']])
+          print('BLIND_VERIFY '+json.dumps({'validated_new_records':n,'upsampling_mean_errors':{k:np.mean(v,axis=0).tolist() for k,v in m.items()}}))
+          PY
       - run: python workspace/janus_cat_log_verify.py
       - uses: actions/upload-artifact@v4
         if: always()
@@ -29,6 +63,7 @@ jobs:
           name: cat-log-blind-images
           path: |
             data/cat-log/image-discoveries/
+            data/cat-log/evidence/
             blind-optical-fits/
           retention-days: 30
       - name: Permanent JSON and catalog evidence writeback
