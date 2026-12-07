@@ -1,0 +1,100 @@
+{
+  "artificial_origin_claim": false,
+  "capsule": {
+    "dust": "NOT_EXCLUDED",
+    "gravity": "NOT_TESTED",
+    "independent_observation": "NOT_ESTABLISHED",
+    "status": "NOT_TESTED",
+    "w4_recovery": "PENDING"
+  },
+  "catalog_status": {
+    "2MASS": "POSITIONAL_MATCH",
+    "Gaia_DR3": "UNKNOWN",
+    "SIMBAD": "NO_MATCH_WITHIN_RADIUS"
+  },
+  "coordinates": {
+    "dec_deg": 25.725358,
+    "frame": "ICRS",
+    "ra_deg": 320.2735486
+  },
+  "designation": "J212105.65+254331.2",
+  "discovery_claim": false,
+  "history": [
+    {
+      "catalog_checks": [
+        {
+          "bytes": 15,
+          "catalog": "SIMBAD",
+          "caveat": "Position only; no completeness, proper-motion correction or physical association established.",
+          "match_radius_arcsec": 5,
+          "nearest": [],
+          "path": "data/cat-log/evidence/8169187f7760411cad49bb108445effd91b22bfa208eaba13c9cc294004bf5d7.txt",
+          "query_radius_arcsec": 30,
+          "returned_rows": 0,
+          "sha256": "8169187f7760411cad49bb108445effd91b22bfa208eaba13c9cc294004bf5d7",
+          "state": "NO_MATCH_WITHIN_RADIUS",
+          "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+main_id%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C320.2735486%2C25.725358%2C0.00833333333333%29%29%3D1"
+        },
+        {
+          "catalog": "Gaia_DR3",
+          "error": "HTTPError: HTTP Error 503: 503",
+          "state": "UNKNOWN",
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C320.2735486%2C25.725358%2C0.00833333333333%29%29%3D1"
+        },
+        {
+          "bytes": 2246,
+          "catalog": "2MASS",
+          "caveat": "Position only; no completeness, proper-motion correction or physical association established.",
+          "match_radius_arcsec": 5,
+          "nearest": [
+            {
+              "dec": 25.725332,
+              "id": "21210564+2543311",
+              "ra": 320.273531,
+              "separation_arcsec": 0.10963163574283846
+            }
+          ],
+          "path": "data/cat-log/evidence/3d1837b47fd11aba6f9c9980f1bb1a5ca57dd4d040b27e20633af421af9c6a48.txt",
+          "query_radius_arcsec": 30,
+          "returned_rows": 1,
+          "sha256": "3d1837b47fd11aba6f9c9980f1bb1a5ca57dd4d040b27e20633af421af9c6a48",
+          "state": "POSITIONAL_MATCH",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=fp_psc&spatial=Cone&objstr=320.2735486+%2B25.725358&radius=30&radunits=arcsec&outfmt=1&outrows=1000&selcols=designation%2Cra%2Cdec"
+        }
+      ],
+      "event_id": "adf2fc63df7bdb7da0de4d45bffbc036ec1065462c7806a8d7dde427a499db0d",
+      "observed_photometry": {
+        "w1mpro": 13.221,
+        "w2mpro": 12.585,
+        "w2snr": 44.9,
+        "w3mpro": 9.273,
+        "w3snr": 31.4,
+        "w4m": 12.0,
+        "w4mpro": 7.098,
+        "w4nm": 11.0,
+        "w4snr": 12.0
+      },
+      "origin": {
+        "center": [
+          320.446,
+          25.661
+        ],
+        "evidence": {
+          "bytes": 857915,
+          "path": "data/cat-log/evidence/c6e066d98452fb8ed8323a6bb899715d16119307e736bd1f8c0638736aa09191.txt",
+          "sha256": "c6e066d98452fb8ed8323a6bb899715d16119307e736bd1f8c0638736aa09191"
+        },
+        "kind": "IRSA_rotating_field_r2",
+        "rows": 3852,
+        "selected": 1,
+        "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=allwise_p3as_psd&spatial=Cone&objstr=320.446+%2B25.661&radius=900&radunits=arcsec&outfmt=1&outrows=15000&selcols=designation%2Cra%2Cdec%2Cw1mpro%2Cw2mpro%2Cw3mpro%2Cw4mpro%2Cw2snr%2Cw3snr%2Cw4snr%2Ccc_flags%2Cext_flg%2Cnb%2Cna%2Cw4nm%2Cw4m"
+      },
+      "reason_for_interest": "Red W2-W4 color and quality-filtered W4; infrared triage only, not structural evidence.",
+      "utc": "2026-12-07T14:04:19.937789+00:00"
+    }
+  ],
+  "id": "allwise-J212105.65+254331.2",
+  "schema": "janus.cat-log.v1",
+  "scientific_status": "CROSS_IDENTIFICATION_PENDING",
+  "source_catalog": "AllWISE"
+}
