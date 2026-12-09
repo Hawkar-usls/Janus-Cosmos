@@ -1,0 +1,79 @@
+{
+  "schema": "janus.orion.r125.external.metrological.witness.contract.v1",
+  "date": "2026-12-01",
+  "parent": "d31eb6e31116fe8c54e166f6268d56ea80f89161",
+  "scope": "external timing-method validation, not transfer of offsets to ARCA267",
+  "sources": [
+    {
+      "id": "WR2021",
+      "doi": "10.17632/cbncxcynv6.1",
+      "article": "10.1029/2020RS007232",
+      "landing": "https://data.mendeley.com/datasets/cbncxcynv6/1",
+      "license": "CC BY 4.0",
+      "state": "PUBLIC_RECORD_VERIFIED_BYTES_NOT_ACQUIRED",
+      "method": "atomic reference plus time interval counter; White Rabbit fibre link",
+      "reported": {
+        "initial_lock_offset_range_ns": [
+          1,
+          100
+        ],
+        "node2_node3_difference_ns": 1.4,
+        "reported_plus_minus_ns": 0.05,
+        "compensated_reference_uncertainty_3sigma_ps": 130
+      }
+    },
+    {
+      "id": "WR2024",
+      "doi": "10.17632/9bssd95tn2.1",
+      "article": "10.3390/s24020381",
+      "landing": "https://data.mendeley.com/datasets/9bssd95tn2/1",
+      "license": "CC BY 4.0",
+      "state": "PUBLIC_RECORD_VERIFIED_BYTES_NOT_ACQUIRED",
+      "method": "phase noise, temporal correlation, White Rabbit links",
+      "independence": "related CSIR-NPL research lineage, not two proven independent instruments"
+    },
+    {
+      "id": "KM3NET",
+      "doi": "10.1140/epjc/s10052-015-3868-9",
+      "request_route": "https://www.km3net.org/about-km3net/publications/open-access/",
+      "email": "spokesperson@km3net.de",
+      "state": "REQUEST_NOT_SENT",
+      "requirements": [
+        "detector 267 run 25291 L0/L1 or longer matched run; seek 60s or more with acquisition metadata and unselected L0 if available",
+        "run-valid DETX and active PMT map",
+        "JCalibrateK40 pair histograms and constants with uncertainties",
+        "Nanobeacon emission times and geometry, muon independent validation",
+        "WR clock relock, offset and calibration traceability records"
+      ]
+    },
+    {
+      "id": "ANTARES",
+      "source": "https://antares.in2p3.fr/science/detector-modeling/calibration/",
+      "state": "METHOD_DOCUMENTED_RAW_NOT_ACQUIRED"
+    },
+    {
+      "id": "ICECUBE",
+      "source": "https://tc.copernicus.org/articles/18/75/2024/",
+      "state": "RAW_LED_CALIBRATION_NOT_PUBLIC"
+    }
+  ],
+  "admission": {
+    "record_verified_is_not_bytes_verified": true,
+    "required": [
+      "source artifact checksum and units",
+      "instrument, clock domain, acquisition intervals, calibration validity",
+      "traceability and covariance/shared reference assessment",
+      "held-out independently referenced samples",
+      "separate accuracy from precision",
+      "reject missing reference, stale reference, shared unbounded bias"
+    ],
+    "strict_20_5_unchanged": true,
+    "autodidact_training": false,
+    "physical_admission": false
+  },
+  "acquisition": {
+    "public_api": "https://data.mendeley.com/public-api/datasets/{id}/files?version=1",
+    "bounded": "HTTPS public files only; no credential or private access; record metadata, file checksum, failures; no automatic unit inference or extraction of unsupported formats",
+    "state": "NOT_EXECUTED"
+  }
+}

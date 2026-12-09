@@ -1,0 +1,33 @@
+{
+  "schema": "janus.orion.r121.natural.calibration.contract.v1",
+  "date": "2026-12-01",
+  "parent": "a9c5e5848573bf4c29d40bf0d900fd20dda369b0",
+  "source": {
+    "artifact": 15431006802,
+    "archive_sha256": "842dd3605235a6ac98f05d84e7e93605a78799bc53708252131be98f5612b454",
+    "file": "KM3NeT_00000267_00025291_L1.root",
+    "sha256": "8cb79892eedc6d01aec743272ec7d8e47e880a8f9114508f7f307a03088a5718",
+    "expected_hits": 503333,
+    "timeslices": 3,
+    "detector": 267,
+    "run": 25291
+  },
+  "geometry": {
+    "provided_detx_detector": 44,
+    "admission": false,
+    "reason": "wrong detector; never transfer offsets or geometry"
+  },
+  "pair_scan": {
+    "scope": "within each individual DOM and timeslice; no cross-slice pairing",
+    "selection": "channels 0..30, ToT >=4ns; use raw TDC in ns, integer signed difference t_j-t_i for i<j; all distinct-channel pairs |dt|<=20ns; not official JCalibrate preprocessing, raw TDC includes PMT and electronics offsets",
+    "bins": "integer -20..20 inclusive",
+    "signal": "descriptive central |dt|<=5; sideband 15<=|dt|<=20; compare count/bin; not pure K40 or calibrated absolute accidentals",
+    "control": "direct brute force on small fixed samples; independent per-timeslice counts; check decoded total exactly 503333; no L1 time scrambling for background"
+  },
+  "offset_graph": {
+    "fit": "train 2 slices, test 1, all 3 rotations. For each DOM independently, pair needs >=20 train and >=5 test entries within |dt|<=10; train pair mean and count, weighted least squares of channel offset differences on connected components with >=3 nodes; predict holdout pair means, report weighted RMS before/after and residual graph rank; no across-DOM pooling for individual offsets",
+    "gate": "at least 90% of modules have connected graph of all 31 channels and holdout weighted RMS improves in all folds; no true fault labels, calibration not operational; no inference if zero eligible edges"
+  },
+  "scope": "three time slices (0.3 s nominal, not verified continuous uptime), selected L1 events, no per-PMT run-matched geometry, rates or calibration. No pure K40 identification, no physics admission.",
+  "physical_admission": false
+}

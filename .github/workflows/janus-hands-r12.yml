@@ -1,0 +1,274 @@
+name: HANDS R1.2 radiation contrast
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contrast:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: R1.16 replay calibrated sensitivity on immutable reference artifact
+        timeout-minutes: 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/orion-r116
+          gh api repos/Hawkar-usls/Janus-Cosmos/actions/artifacts/15404685828/zip > /tmp/orion-r116-reference.zip
+          python -m venv /tmp/orion-r116-venv
+          /tmp/orion-r116-venv/bin/python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+          /tmp/orion-r116-venv/bin/python workspace/janus_orion_r116_calibrated.py --archive /tmp/orion-r116-reference.zip --out /tmp/orion-r116/calibrated.json
+          /tmp/orion-r116-venv/bin/python workspace/janus_orion_r116b_retina.py --archive /tmp/orion-r116-reference.zip --out /tmp/orion-r116/retina.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r116-calibrated-replay
+          path: /tmp/orion-r116/
+          retention-days: 30
+      - name: R1.16 native time-dependent TXS likelihood
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          python -m venv /tmp/orion-r116-skyllh
+          /tmp/orion-r116-skyllh/bin/python -m pip install 'git+https://github.com/icecube/skyllh.git@fc5ee7b485bd5b036cba23d91080ab2606f8a942'
+          /tmp/orion-r116-skyllh/bin/python workspace/janus_orion_r116_skyllh_txs.py --out /tmp/orion-r116-txs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r116-native-txs
+          path: /tmp/orion-r116-txs/
+          retention-days: 30
+      - name: R1.15 official TXS and KM3NeT reference acquisition
+        timeout-minutes: 5
+        run: python scripts/fetch_orion_r115_reference.py --out /tmp/orion-r115-reference
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r115-reference
+          path: /tmp/orion-r115-reference/
+          retention-days: 30
+      - name: R1.12 ANTARES expanded independent-date witness
+        timeout-minutes: 5
+        run: |
+          python -m venv /tmp/orion-r112-venv
+          /tmp/orion-r112-venv/bin/python -m pip install --only-binary=:all: numpy==2.2.6
+          /tmp/orion-r112-venv/bin/python workspace/janus_orion_r112_antares_expanded.py --out /tmp/orion-r112-expanded
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r112-expanded-antares
+          path: /tmp/orion-r112-expanded/
+          retention-days: 30
+      - name: R1.11 recover fixed independent ANTARES witness
+        timeout-minutes: 5
+        run: |
+          python -m venv /tmp/orion-r111-venv
+          /tmp/orion-r111-venv/bin/python -m pip install --only-binary=:all: numpy==2.2.6 scipy==1.15.3
+          /tmp/orion-r111-venv/bin/python workspace/janus_orion_r111_antares.py --out /tmp/orion-r111
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r111-antares-fixed
+          path: /tmp/orion-r111/
+          retention-days: 30
+      - name: R1.10 independent public witness acquisition
+        id: witness
+        timeout-minutes: 9
+        run: |
+          python -m venv /tmp/orion-r110-venv
+          /tmp/orion-r110-venv/bin/python -m pip install --only-binary=:all: numpy==2.2.6 astropy==7.1.0
+          /tmp/orion-r110-venv/bin/python workspace/janus_orion_r110_witness.py --out /tmp/orion-r110-witness
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r110-independent-witness
+          path: /tmp/orion-r110-witness/
+          retention-days: 30
+      - name: R1.10 native SkyLLH pilot
+        id: skyllh
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          python -m venv /tmp/orion-r110-skyllh
+          /tmp/orion-r110-skyllh/bin/python -m pip install 'git+https://github.com/icecube/skyllh.git@fc5ee7b485bd5b036cba23d91080ab2606f8a942'
+          /tmp/orion-r110-skyllh/bin/python workspace/janus_orion_r110_skyllh.py --out /tmp/orion-r110-fit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r110-native-skyllh
+          path: /tmp/orion-r110-fit/
+          retention-days: 30
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Hawkar-usls/janus-lapis
+          ref: f6a30b41fca4ce1dc636909e2c4c14b29891cbaf
+          path: native-lapis
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Hawkar-usls/TOPA
+          ref: 98a92e8abb4f05c41aae2921f0d956a210a74429
+          path: native-topa
+          persist-credentials: false
+      - name: R1.14 blind all-sky native witness discovery
+        continue-on-error: true
+        run: |
+          python -m venv /tmp/orion-r114-scout-venv
+          /tmp/orion-r114-scout-venv/bin/python -m pip install --only-binary=:all: -r native-lapis/requirements-ocean-beetle.txt
+          /tmp/orion-r114-scout-venv/bin/python workspace/janus_orion_r114_discovery.py native-lapis native-topa /tmp/orion-r114-discovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r114-blind-native-discovery
+          path: /tmp/orion-r114-discovery/
+          retention-days: 30
+      - name: R1.9 cell 202 targeted native discovery
+        id: cell202
+        run: |
+          python -m venv /tmp/orion-r19-scout-venv
+          /tmp/orion-r19-scout-venv/bin/python -m pip install --only-binary=:all: -r native-lapis/requirements-ocean-beetle.txt
+          /tmp/orion-r19-scout-venv/bin/python workspace/janus_orion_r19_discovery.py native-lapis native-topa /tmp/orion-r19-discovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r19-cell202-native-discovery
+          path: /tmp/orion-r19-discovery/
+          retention-days: 30
+      - name: Run contrast controls
+        run: python -m unittest discover -s tests -p 'test_hands_r12.py' -v
+      - name: Retrieve immutable R1.1 archive
+        uses: actions/download-artifact@v4
+        with:
+          name: hands-r11-acquisition
+          run-id: '46411535837'
+          github-token: ${{ github.token }}
+          path: /tmp/hands-r11-pinned
+      - name: Verify primary file and run contrast
+        run: python workspace/janus_hands_r12.py --archive /tmp/hands-r11-pinned/summary.zip --output /tmp/hands-r12/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-r12-contrast
+          path: /tmp/hands-r12/
+          retention-days: 30
+      - name: R1.3 durable memory controls and replay
+        run: |
+          python -m unittest discover -s tests -p 'test_hands_r13.py' -v
+          python workspace/janus_hands_r13.py --out /tmp/hands-memory
+      - name: R1.4 annual exposure controls and replay
+        run: |
+          python -m unittest discover -s tests -p 'test_hands_r14.py' -v
+          python workspace/janus_hands_r14.py --summary /tmp/hands-r11-pinned/summary.zip --aux /tmp/hands-r11-pinned/auxiliary.zip --out /tmp/hands-r14/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-r14-motion
+          path: /tmp/hands-r14/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-r13-memory-replay
+          path: /tmp/hands-memory/
+          retention-days: 30
+      - name: R1.5 tomography and ORION controls
+        run: |
+          python -m unittest discover -s tests -p 'test_hands_r15.py' -v
+          python workspace/janus_hands_r15.py --summary /tmp/hands-r11-pinned/summary.zip --out /tmp/hands-r15
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-r15-tomography-orion
+          path: /tmp/hands-r15/
+          retention-days: 30
+      - name: ORION R1.1 topology and bidirectional exam
+        run: |
+          python -m unittest discover -s tests -p 'test_janus_orion_r11.py' -v
+          python workspace/janus_orion_r11.py --out /tmp/orion-r11/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r11-adaptive-crawling
+          path: /tmp/orion-r11/
+          retention-days: 30
+      - name: ORION R1.2 adaptive adhesion and marching controls
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6 scipy==1.15.3 scikit-image==0.25.2
+          python -m unittest discover -s tests -p 'test_janus_orion_r12.py' -v
+          python workspace/janus_orion_r12.py --out /tmp/orion-r12/adhesion.json
+          python workspace/janus_orion_r12_marching.py --out /tmp/orion-r12/marching.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r12-adaptive-adhesion
+          path: /tmp/orion-r12/
+          retention-days: 30
+      - name: ORION R1.3 surface homeostasis and curvature convergence
+        run: |
+          python -m unittest discover -s tests -p 'test_janus_orion_r13.py' -v
+          python workspace/janus_orion_r13.py --out /tmp/orion-r13/homeostasis.json
+          python workspace/janus_orion_r13_curvature.py --out /tmp/orion-r13/curvature.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r13-surface-homeostasis
+          path: /tmp/orion-r13/
+          retention-days: 30
+      - name: ORION R1.4 Physarum Physarius and protected AMR
+        run: |
+          python -m unittest discover -s tests -p 'test_janus_orion_r14.py' -v
+          python workspace/janus_orion_r14_physarum.py --out /tmp/orion-r14/surface.json
+          python workspace/janus_orion_r14_amr.py --out /tmp/orion-r14/amr.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r14-physarius-spacetime
+          path: /tmp/orion-r14/
+          retention-days: 30
+      - name: R1.6 and R1.7 exact and dynamic routing controls
+        run: |
+          python -m pip install --only-binary=:all: astropy==7.1.0 h5py==3.13.0
+          python -m unittest discover -s tests -p 'test_janus_orion_r16.py' -v
+          python -m unittest discover -s tests -p 'test_janus_orion_r17.py' -v
+          python workspace/janus_orion_r16_routing.py --out /tmp/orion-r17/routing.json
+          python workspace/janus_orion_r17_dynamic.py --out /tmp/orion-r17/dynamic.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r17-routing
+          path: /tmp/orion-r17/
+          retention-days: 30
+      - name: Public corpus bounded acquisition
+        run: python scripts/fetch_orion_open_r15.py --out /tmp/orion-open-raw
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r17-source-acquisition
+          path: /tmp/orion-open-raw/
+          retention-days: 30
+      - name: Real data grid coverage exam
+        run: python workspace/janus_orion_r15_open.py --pinned /tmp/hands-r11-pinned --raw /tmp/orion-open-raw --out /tmp/orion-r17/open
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r17-open-grid-results
+          path: /tmp/orion-r17/open/
+          retention-days: 30
+      - name: Adaptive fusion on observed public fields
+        run: python workspace/janus_orion_r17_discovery.py --fields /tmp/orion-r17/open/fields.npz --out /tmp/orion-r17/discovery.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r17-open-traversal
+          path: /tmp/orion-r17/discovery.json
+          retention-days: 30

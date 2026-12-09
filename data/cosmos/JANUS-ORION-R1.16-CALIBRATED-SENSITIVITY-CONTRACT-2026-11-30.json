@@ -1,0 +1,53 @@
+{
+  "schema": "janus.orion.r116.contract.v1",
+  "parent": "97366174d2c3f6ec705815e78633a629fa3663b1",
+  "artifact": {
+    "id": 15404685828,
+    "sha256": "820d43d0b4e6ace4ad4b1df5853453dbfb24c5c73dd2f6668af0fa1b845910d9"
+  },
+  "txs": {
+    "source": "https://doi.org/10.21234/B4QG92",
+    "sample": "IC86b",
+    "center": [
+      77.3582,
+      5.69315
+    ],
+    "window_mjd": [
+      56949,
+      57059
+    ],
+    "stats": [
+      "hard 1deg and uncertainty <=1deg",
+      "PSF weighted sum log1p(9*exp(-d^2/(2*sigma^2))/sigma^2)",
+      "same PSF times empirical within-sample energy midrank"
+    ],
+    "null": "19999 random assignments of fixed window labels conditional on number in window, plus observed; max standardized statistic across three; same events as release; retrospective not independent; not official likelihood",
+    "seed": 1162026
+  },
+  "km3": {
+    "published_md5": "2f0ca07c01f15413e17a2540db5538a2",
+    "source": "https://zenodo.org/records/14860165",
+    "test": "execute provided Cherenkov and readhits source on archive; reproduce Figure7 counts, compare vectorized formula for all merged hits; no fit of speed. RETINA event adapter: first triggered hit per PMT, distance <=100m, split by channel parity, report median per DU where both groups have >=20; no native RETINA classifier or real timing calibration"
+  },
+  "timing": {
+    "reference": "https://white-rabbit-collaboration-website.web.cern.ch/ieee1588-standard/",
+    "replicates_per_case": 20000,
+    "seed": 1162027,
+    "units": "ns; illustrative independent Gaussian noise 1 ns on physics and each reference observation",
+    "measurement": "3 sensor observations y=signal+offset+noise; two independent reference families A and B observe clock offsets with separate pre/post measurements; correct by mean of four observations per sensor; veto reference-family disagreement, pre/post drift, corrected sensor inconsistency at 4 sigma per contrast; then require corrected mean significance >3.5 sigma one-sided; compare uncorrected 3 sensor mean with identical threshold",
+    "cases": [
+      "null",
+      "one_sensor_step",
+      "all_sensor_step",
+      "drift",
+      "reference_A_bias",
+      "both_reference_families_shared_bias",
+      "missing_B",
+      "signal_2",
+      "signal_4",
+      "signal_6"
+    ],
+    "note": "labels only for scoring, no oracle flags; missing reference measured structurally; shared corruption can remain unidentifiable. fixed thresholds not tuned; independent reference observations synthetic, no hardware"
+  },
+  "physical_admission": false
+}

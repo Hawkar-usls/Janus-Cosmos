@@ -1,0 +1,105 @@
+{
+  "schema": "janus.orion.r122.corpus.expansion.receipt.v1",
+  "date": "2026-12-01",
+  "parent": "350ce0c56f57b06a75003b5d478aeddccf2a450e",
+  "contracts": [
+    "1e38e4a1fe12beff06d74c5030cee6aaa6714259",
+    "c1cb57e72701fc38bdda3bbf89f68562786c198d"
+  ],
+  "verified_input": {
+    "artifact": 15432549651,
+    "sha256": "1beef5c3bdcf5a1df6d852a5694158d4015809c0ef1f69dd3a566e275cf311a1",
+    "sha256_verified": true,
+    "individual_histograms": 1359
+  },
+  "observed": {
+    "doms": 453,
+    "possible_edges": 210645,
+    "pairs_abs_le10": 116460,
+    "zero_edges": 135410,
+    "nonzero_edges": 75235,
+    "max_train_pair_count": 9,
+    "connected_with_any_observed_edge": 376,
+    "eligible_edges_by_fold": [
+      0,
+      0,
+      0
+    ],
+    "required_connected_doms": 408
+  },
+  "projection": {
+    "method": "plug-in stationary independent Poisson counts estimated from 0.3 s; 2/3 train 1/3 heldout, 64 conditional graph simulations per duration; zero-observed edges assigned zero rate",
+    "seconds": [
+      0.3,
+      3,
+      9,
+      30,
+      60
+    ],
+    "mean_full_graphs": [
+      0,
+      0,
+      355.484375,
+      376,
+      376
+    ],
+    "min_max": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        343,
+        363
+      ],
+      [
+        376,
+        376
+      ],
+      [
+        376,
+        376
+      ]
+    ],
+    "scope": "planning sensitivity only; no future exposure guarantee, not metrological validation; zero counts do not imply zero true rate; correlation and drift omitted"
+  },
+  "local_files_sha256": {
+    "orion_r122_exposure.py": "cd6e0bd97cb0827c89b8acc3061d9738ce68109084db57fcd4996e9606031191",
+    "JANUS_ORION_R122_EXPOSURE.json": "04ff9328ac209785e565ee0e1b124a6b3ccf8a3d652138aead385392e3e58dbe"
+  },
+  "source_audit": {
+    "official_JCalibrateK40": "https://sftp.km3net.de/documentation/Jpp/v17.3.0/JCalibrateK40_8cc.html",
+    "standard_SN_L2_rejected": true,
+    "matched_267_geometry": "NOT_FOUND",
+    "longer_L0_L1_267": "NOT_FOUND",
+    "original_JCalibrateK40_raw_outputs": "NOT_FOUND",
+    "reference44": {
+      "artifact": 15431006802,
+      "root_sha256": "5bd261b2463f1f1c3c52bfd23dd8f2334db2b12a96fee0f30a967897ba391b68",
+      "detx_sha256": "af3b814cf6937fe6223641f993457bf000d642b652d008392f6ed377ce5d607f",
+      "documented_hits": 147463,
+      "documented_run": 6633,
+      "raw_file_present": true,
+      "reference_scope": "same detector historical constants; run-specific validity/DOM overlap and decoding to be checked by CI; not long exposure"
+    }
+  },
+  "native_jobs": {
+    "workflow_commit": "04be40deefaf9d9e7da71ebcbb1c048871c20b8d",
+    "run": 46535189046,
+    "status_at_receipt": "QUEUED",
+    "scout": "pinned Beetle TOPA metadata only",
+    "reference44": "native Julia decoding and graph exam pending"
+  },
+  "autodidact": {
+    "admission": false,
+    "training_executed": false,
+    "reason": "no independently validated timing labels"
+  },
+  "native_orion_executed": false,
+  "physical_admission": false,
+  "decision": "VERIFIED_GRAPH_COVERAGE_BOTTLENECK__CORPUS_DISCOVERY_AND_REFERENCE_EXAM_QUEUED__CALIBRATION_HOLD"
+}

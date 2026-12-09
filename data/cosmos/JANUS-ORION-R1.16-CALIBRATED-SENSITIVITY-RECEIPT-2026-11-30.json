@@ -1,0 +1,161 @@
+{
+  "schema": "janus.orion.r116.verified.local.receipt.v1",
+  "date": "2026-11-30",
+  "contracts": [
+    "72135d4be836ef91633edbc41de71201b57e84f6",
+    "ceba7f8634ba0ec943040619b4700bb64c6856e8"
+  ],
+  "source": {
+    "artifact": 15404685828,
+    "sha256": "820d43d0b4e6ace4ad4b1df5853453dbfb24c5c73dd2f6668af0fa1b845910d9",
+    "archive_verified": true,
+    "txs_sha256": "579fa4b694340fba49357b3b966e20c5833fe658078863a13179daea9a4eb0e3",
+    "km3_sha256": "841be515a748231ff7b6537cd2609bc126e28a3c30acebe2c52a8cd99fe2d895",
+    "km3_publisher_md5_verified": true
+  },
+  "local_environment": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "txs": {
+    "n": 320,
+    "window_n": 43,
+    "permutations": 19999,
+    "local_p": [
+      0.8055,
+      0.157,
+      0.1153
+    ],
+    "global_p": 0.2038,
+    "decision": "FAIL_RECOVERY"
+  },
+  "km3": {
+    "raw_hits": 28086,
+    "merged_hits": 26886,
+    "triggered_raw_hits": 24893,
+    "detector_units": 21,
+    "n_first_pmts": 739,
+    "scalar_vector_max_difference_ns": 4.718003765447065e-12,
+    "scope": "published fitted-track reconstruction; not clock accuracy"
+  },
+  "retina": {
+    "eligible_pmts": 708,
+    "eligible_units": 6,
+    "threshold_ns": 42.017605314774414,
+    "calibration_n": 2000,
+    "exam_n": 2000,
+    "shift_ns": [
+      0,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "detections": [
+      23,
+      24,
+      25,
+      29,
+      44,
+      155
+    ],
+    "correct_localization": [
+      3,
+      4,
+      5,
+      9,
+      24,
+      135
+    ],
+    "decision": "FAIL_SENSITIVITY",
+    "native_retina_executed": false
+  },
+  "timing": {
+    "n_per_case": 20000,
+    "columns": [
+      "case",
+      "naive",
+      "corrected",
+      "veto"
+    ],
+    "rows": [
+      [
+        "null",
+        2,
+        5,
+        12
+      ],
+      [
+        "one_sensor_step",
+        17354,
+        9,
+        17
+      ],
+      [
+        "all_sensor_step",
+        20000,
+        3,
+        11
+      ],
+      [
+        "drift",
+        19993,
+        0,
+        20000
+      ],
+      [
+        "reference_A_bias",
+        5,
+        0,
+        20000
+      ],
+      [
+        "both_reference_families_shared_bias",
+        3,
+        19986,
+        14
+      ],
+      [
+        "missing_B",
+        9,
+        0,
+        20000
+      ],
+      [
+        "signal_2",
+        9630,
+        6746,
+        12
+      ],
+      [
+        "signal_4",
+        19995,
+        19901,
+        19
+      ],
+      [
+        "signal_6",
+        20000,
+        19991,
+        9
+      ]
+    ],
+    "decision": "FAIL_COMMON_REFERENCE_BIAS",
+    "native_tachyon_executed": false
+  },
+  "files_sha256": {
+    "orion_r116_calibrated.py": "6945fe4770b33b1884e70397e439979306ebe17b22cb0e978c2ede80e40d5367",
+    "JANUS_ORION_R116_CALIBRATED.json": "f28e58d1ca6267e49402f0d87658b0a618cca4e1f45f2dffb890720b5237152b",
+    "orion_r116b_retina.py": "7873701e133f4643e4c1ba8665f482847f8cd98c59c548cb5feb4e11fe3e13b9",
+    "JANUS_ORION_R116B_RETINA.json": "e3fa9764bb7603cb1529cda8c30c354d5ac781ae08ab4a344650a4dbaad680e4"
+  },
+  "limits": [
+    "local execution, not independent CI yet",
+    "TXS conditional diagnostic not full likelihood",
+    "KM3 fitted track no independent emission or velocity measurement",
+    "one event resampling; repeated splits are dependent",
+    "Gaussian clock test synthetic and common-reference bias not identified"
+  ],
+  "physical_admission": false
+}

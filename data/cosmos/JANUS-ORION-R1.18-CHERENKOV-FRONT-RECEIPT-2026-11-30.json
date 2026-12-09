@@ -1,0 +1,170 @@
+{
+  "schema": "janus.orion.r118.front.receipt.v1",
+  "date": "2026-11-30",
+  "contracts": [
+    "95818f33f4875c8021add02ffdfeb92728b4b657",
+    "da80b2959504003aac6261a2261ba3cd90d35f57"
+  ],
+  "input": {
+    "artifact": 15404685828,
+    "sha256": "820d43d0b4e6ace4ad4b1df5853453dbfb24c5c73dd2f6668af0fa1b845910d9",
+    "tracking_sha256": "b61afd60b193be38c6f2fe0cf7e4babe9ed6929d5cd6549c40fcbe77b024ff48"
+  },
+  "calibration_du": [
+    15,
+    19,
+    21,
+    24,
+    26,
+    28,
+    32
+  ],
+  "test_du": [
+    16,
+    20,
+    22,
+    25,
+    27,
+    30
+  ],
+  "primary": {
+    "doms": 171,
+    "thresholds_ns": {
+      "single": [
+        408.57273426483124,
+        402.00514974930877,
+        400.0387520612875
+      ],
+      "triple": [
+        295.98130224001517,
+        289.25700938213436,
+        276.0307892701657
+      ],
+      "line": [
+        27.634034781757464,
+        33.057350501083704,
+        33.057350501083704
+      ]
+    },
+    "method_order": [
+      "physics",
+      "memory",
+      "contrast"
+    ],
+    "line_injection": {
+      "shifts_ns": [
+        0,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "n_per_shift": 12,
+      "physics": [
+        2,
+        2,
+        2,
+        3,
+        7,
+        11,
+        12
+      ],
+      "memory": [
+        0,
+        1,
+        1,
+        1,
+        5,
+        11,
+        12
+      ]
+    },
+    "common_shift_128ns_residual_max_change_ns": 5.684341886080802e-14
+  },
+  "secondary": {
+    "doms": 145,
+    "pmts": 3424,
+    "method_order": [
+      "min",
+      "q25",
+      "median",
+      "q25_memory"
+    ],
+    "triple_thresholds_ns": [
+      236.61532319232782,
+      105.18815607006277,
+      327.72932810530153,
+      94.2989139029589
+    ],
+    "triple_n_per_shift": 92,
+    "triple_128ns_detected": [
+      18,
+      85,
+      25,
+      85
+    ],
+    "triple_128ns_exact_localized": [
+      2,
+      43,
+      4,
+      45
+    ],
+    "triple_unmodified_flagged_lines": [
+      [
+        27
+      ],
+      [
+        22,
+        27
+      ],
+      [
+        22
+      ],
+      [
+        22
+      ]
+    ],
+    "triple_32ns_exact_localized": [
+      3,
+      3,
+      1,
+      4
+    ],
+    "single_128ns_exact_localized": [
+      2,
+      3,
+      0,
+      5
+    ],
+    "single_n_per_shift": 140,
+    "line_64ns_detected": [
+      11,
+      6,
+      6,
+      4
+    ],
+    "line_n_per_shift": 12,
+    "decision": "improvement for strong local triple shifts, not small shifts or whole lines"
+  },
+  "files_sha256": {
+    "orion_r118_front.py": "531969d76447969e8452e823175badf66e5d6b2e4cecd679d468863809b8e841",
+    "JANUS_ORION_R118_FRONT.json": "15270fd8cb6bc26a29ee1f4ac3e9ab2809e4799e7224f1f7cf35c773f7ccc02f",
+    "orion_r118b_multipmt.py": "9401305b0a1b3f47fab08f797b77a00c90503483e44e828ff6c2e5c2d4b68dcf",
+    "JANUS_ORION_R118B_MULTIPMT.json": "99c3c086e11cd1b6878772637559756beb0dfe595d6a3bb663b89c16788851a5"
+  },
+  "limitations": [
+    "same known event; calibration and test predictions share training data",
+    "no independent event or fault truth",
+    "threshold max of seven lines; no measured false alarm probability",
+    "zero-shift exact localization in primary JSON is arbitrary and must not be interpreted",
+    "injection into held-out residual only; no contaminated refit",
+    "common offset algebraically absorbed by track time intercept",
+    "sampled residual map not measured continuous front",
+    "ORION-inspired adapter not native",
+    "local scripts delivered separately, no CI replay"
+  ],
+  "decision": "PARTIAL_LOCAL_TOMOGRAPHY_GAIN__SMALL_SHIFT_SENSITIVITY_FAIL__PHYSICAL_HOLD",
+  "physical_admission": false
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "janus.orion.r121.natural.calibration.receipt.v1",
+  "date": "2026-12-01",
+  "contract": "6060614df9bae5812342d7724cce172257526626",
+  "input": {
+    "run": 46528674101,
+    "artifact": 15431006802,
+    "sha256": "842dd3605235a6ac98f05d84e7e93605a78799bc53708252131be98f5612b454",
+    "sha256_verified": true,
+    "l1": {
+      "file": "KM3NeT_00000267_00025291_L1.root",
+      "bytes": 2268903,
+      "sha256": "8cb79892eedc6d01aec743272ec7d8e47e880a8f9114508f7f307a03088a5718",
+      "root_entries": 3,
+      "documented_hits": 503333,
+      "decoded_hits": null
+    },
+    "sn": {
+      "file": "KM3NeT_00000267_00025291_SN.root",
+      "bytes": 681503,
+      "root_entries": 100,
+      "independent_of_L1": false
+    }
+  },
+  "detx_audit": {
+    "detector_id": 44,
+    "arca_detector_id": 267,
+    "geometry_transfer": false,
+    "detx_sha256": "af3b814cf6937fe6223641f993457bf000d642b652d008392f6ed377ce5d607f",
+    "modules": 90,
+    "pmts": 2790,
+    "relative_t0_std_ns": 1.5868288453217574,
+    "within_dom_range_ns": {
+      "min": 3.7930000000051223,
+      "median": 6.361999999993714,
+      "max": 10.01600000000326
+    },
+    "abs_centered_t0_ge_ns": {
+      "1": 1506,
+      "2": 608,
+      "4": 20
+    },
+    "local_result_sha256": "81a0574e068237eb89e3d31e2f50cfc93ce952d12bb60bad2c9cc456166884cb",
+    "local_script_sha256": "5ceb2ddddc06e66779b9c66853416831de4a2d9c49f7c3708816cd88d60e7fde",
+    "scope": "archived final calibration constants, not residual uncertainty or independent raw K40 events"
+  },
+  "decode": {
+    "first_run": 46533550769,
+    "job": 142253461907,
+    "step": "FAIL",
+    "error": "legacy uproot3 missing vector<KM3NETDAQ::JDAQSuperFrame>.buffer",
+    "second_run": 46533789539,
+    "commit": "8e6f8616e2d062ca2d3dcc09917d8e0b45913f9a",
+    "native_julia_pin": "b701bd50bebbd3da286b754e8a8bda19a17aa082",
+    "status_at_receipt": "IN_PROGRESS_NO_DECODED_RESULT"
+  },
+  "references": [
+    "https://doi.org/10.1140/epjc/s10052-015-3868-9",
+    "https://sftp.km3net.de/documentation/Jpp/v17.3.0/JCalibrateK40_8cc.html",
+    "https://common.pages.km3net.de/KM3io.jl/stable/examples/online_data/"
+  ],
+  "decision": "ACQUISITION_PASS__FOREIGN_DETX_AUDIT_PASS__NATURAL_CALIBRATION_HOLD",
+  "physical_admission": false,
+  "production": false
+}

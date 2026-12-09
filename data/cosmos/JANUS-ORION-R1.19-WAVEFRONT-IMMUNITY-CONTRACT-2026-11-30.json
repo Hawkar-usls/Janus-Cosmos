@@ -1,0 +1,17 @@
+{
+  "schema": "janus.orion.r119.wavefront.contract.v1",
+  "parent": "1e1ce6474288b0a219aa53423019298a98252db6",
+  "artifact": 15404685828,
+  "sha256": "820d43d0b4e6ace4ad4b1df5853453dbfb24c5c73dd2f6668af0fa1b845910d9",
+  "split": "R1.18 calibration DUs 15,19,21,24,26,28,32; test 16,20,22,25,27,30; fit track and response on calibration DUs only, no test times used for training",
+  "selection": "first triggered hit per PMT; >=8 PMTs per DOM; fixed 1 DOM and 3 connected DOM windows with <=60m neighbor spacing",
+  "methods": [
+    "q25 residual minus training median",
+    "empirical Gaussian core plus delayed exponential tail likelihood with broad uniform contamination; train orientation and distance strata via soft geometry weights and mixture EM; shift location estimated on fixed grid -128..128 ns, no test calibration",
+    "same matched model with calibration-only spatial memory"
+  ],
+  "calibration": "leave-one-calibration-DU-out threshold max absolute window statistic across calibration DUs; full-calibration fit for test; diagnostic threshold only, no validated FAR",
+  "injections": "all eligible windows, both signs, 0,1,2,4,8,16,32,64,128 ns applied to PMT timestamps in held-out DOMs; same window family; exact localization; count unmodified DU flags separately",
+  "gate": "at 4ns >=90% exact localization and 0 unmodified test DU flags; insufficient sample for reliable false-positive rate; common offset algebraic degeneracy; no physical admission",
+  "limitations": "one event; empirical residual model, not true direct/scattered photon labels; optical medium constants from published code; no measured absorption/scattering or electronics response; native ORION/RETINA not claimed"
+}
