@@ -1,6 +1,8 @@
 name: JANUS Conductor repository node
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '22 * * * *'
   pull_request:
     branches: [main]
     paths: ['.github/workflows/conductor-repository-node.yml']
@@ -15,5 +17,63 @@ concurrency:
   cancel-in-progress: false
 jobs:
   node:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name != 'schedule' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     uses: Hawkar-usls/Janus-Demiurge/.github/workflows/conductor-repository-node-r23.yml@992c55e013d3763cc4ca93ab9f79b938e1f1b0fd
+  bell-witness:
+    if: github.repository == 'Hawkar-usls/Janus-Cosmos' && github.event.repository.private == false && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/Janus-Demiurge
+          ref: bb7f07d254a2f6da4418cca0b2a016633bc8d448
+          persist-credentials: false
+      - name: Read exact remote CONDUCTOR receipt as an assigned peer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PEER_KEY: observatory
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'bb7f07d254a2f6da4418cca0b2a016633bc8d448'
+          python3 - <<'PY'
+          import base64, json, os, pathlib, re
+          from tools.conductor_bell_r1 import ring
+          from tools.conductor_bell_r12 import ROOT, STATE, CYCLE, observe_cycle
+          from tools.conductor_organism_observation import gh_read, read_manifest
+          def file(repo, path, sha):
+              item=gh_read(f"repos/{repo}/contents/{path}?ref={sha}")
+              assert isinstance(item,dict) and item.get("encoding")=="base64"
+              return json.loads(base64.b64decode("".join(item["content"].split()),validate=True))
+          manifest, manifest_sha, manifest_hash=read_manifest()
+          nodes=ring(manifest["members"])
+          peer=os.environ["PEER_KEY"]
+          repo=os.environ["GITHUB_REPOSITORY"]
+          assert nodes[peer]["repository"].lower()==repo.lower()
+          target=next(k for k,v in nodes.items() if v["repository"].lower()==ROOT.lower())
+          assert target in nodes[peer]["watch"] and peer in nodes[target]["watched_by"]
+          head=gh_read(f"repos/{ROOT}/commits/main")
+          assert isinstance(head,dict) and re.fullmatch("[a-f0-9]{40}",head["sha"])
+          state=file(ROOT,STATE,head["sha"])
+          cid=state.get("last_cycle_id")
+          assert CYCLE.fullmatch(str(cid))
+          receipt=file(ROOT,f"demiurge/conductor/runs/{cid}.json",head["sha"])
+          evidence=observe_cycle(state,receipt)
+          report={"schema":"janus.bell.r13.independent_peer_observation.v1","peer":peer,
+                  "peer_repository":repo,"peer_run_id":int(os.environ["GITHUB_RUN_ID"]),
+                  "peer_run_attempt":int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                  "event":os.environ["GITHUB_EVENT_NAME"],"execution_sha":os.environ["GITHUB_SHA"],
+                  "manifest_sha":manifest_sha,"manifest_sha256":manifest_hash,
+                  "target":target,"target_repository":ROOT,"target_read_sha":head["sha"],
+                  "evidence":evidence,"wake_authorized":False,"dispatch_count":0,
+                  "authority_delta":0,"paid_allowed":False}
+          pathlib.Path("bell-peer-observation.json").write_text(json.dumps(report,sort_keys=True)+"\n")
+          print("BELL_R13_PEER_OBSERVATION",json.dumps(report,sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bell-r13-peer-${{ github.run_id }}-${{ github.run_attempt }}
+          path: bell-peer-observation.json
+          retention-days: 14
+          if-no-files-found: error
