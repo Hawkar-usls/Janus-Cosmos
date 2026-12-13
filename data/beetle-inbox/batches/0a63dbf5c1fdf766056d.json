@@ -1,0 +1,1840 @@
+{
+  "batch_id": "0a63dbf5c1fdf766056d",
+  "claim_ceiling": "DISCOVERY_MEMORY_ONLY__TARGET_REPO_MUST_VERIFY_INDEPENDENTLY",
+  "fragment_count": 1,
+  "fragment_index": 1,
+  "items": [
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "46c08d962b7e0c6d7e26f9b7",
+      "context_id": "9e1f8d7c34c59c9a3c55dd15",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inverse problem",
+        "reconstruction",
+        "reverse"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 14.7917,
+      "source": "arxiv",
+      "source_context_sha256": "0fe6556ed28bee0aff0bda6de1edc98715a5c7ae79b2c475fcc00cf4c0fcbc56",
+      "source_published": "2026-12-10T14:48:13Z",
+      "source_updated": "2026-12-10T14:48:13Z",
+      "summary": "While diffusion priors have achieved strong performance in imaging inverse problems, timestep scheduling becomes increasingly consequential under a limited reverse step budget. Existing diffusion inverse solvers generally use a schedule shared across images, either predefined or optimized for a specific setting. To assess whether such a shared schedule is sufficient, we optimize the schedule separately for each instance using ground truth reconstruction quality and find that suitable schedules differ across images and initial noise realizations. However, we find that direct regression from reconstruction features produces nearly identical schedules across images, suggesting that the available features and reconstruction objective provide insufficient pressure for instance-dependent scheduling. Motivated by these findings, we introduce LIST, an instance-specific timestep scheduler for existing diffusion inverse solvers. At the first reverse step, LIST employs the initial reconstruction estimate and its measurement-corrected counterpart to predict the complete schedule. Rather than predicting raw timestep values directly, LIST represents the schedule as a mixture of fixed valid templates. This structured parameterization allows the predictor to model how the limited sampling budget is allocated over the entire trajectory. A diversity regularizer on the mixture weights further discourages collapse to a shared schedule. Without modifying the underlying solver or adding diffusion NFEs, LIST can be shared across multiple degradation operators. Experimental results suggest that instance-specific timestep allocation improves reconstruction quality over shared schedules in few-step diffusion inverse problems.",
+      "tags": [
+        "cs.LG"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Learning Instance-Specific Timestep Schedules for Few-Step Diffusion Inverse Problems",
+      "url": "https://arxiv.org/abs/2612.16859v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "4e6392a710daf03abd7a7344",
+      "context_id": "0508a2a285fe663be9f09b5f",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inversion",
+        "reverse"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 12.9583,
+      "source": "zenodo",
+      "source_context_sha256": "1ad7f28562e614bbab463ecac27c16d593425bfec2fef7a67a9989be0580d5b5",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "Kang–Kim–Kim–Seo, Remark 4.4, pp. 11–12 asks for bijective proofs of its length-refined Theorem 4.1 and Corollary 4.3. Both formulas are recovered by a reversible path-to-tree encoding followed by a signed cycle-lemma count. The published formulas themselves retain their attribution; the contribution is a construction preserving all requested gradings. Let \\(e\\) be an ordinary inversion sequence, \\(0\\le e_i&lt;i\\), avoiding the classical patterns \\(102\\) and \\(000\\). Write \\(n\\) for length, \\(m\\) for its number of distinct values, and \\(t=\\operatorname{fdes}(e)-\\max(e)-1\\), where \\(\\operatorname{fdes}(e)\\) is the position of the first descent after appending a sentinel \\(-1\\). The domain is \\(m\\le n\\le2m\\), \\(0\\le t\\le n-m\\); the empty sequence has all three statistics zero. The established H-path bijection gives a path of \\(n\\) steps, \\(m\\) nonvertical steps and final height \\(t\\), staying at nonnegative height \\(y-x\\). Its initial step is \\((1,1)\\), subsequent nonvertical steps have horizontal displacement at least one and vertical displacement at most one, and each vertical step is north \\((0,1)\\) or a step \\((0,v)\\) with \\(v&lt;0\\). Consecutive vertical steps are forbidden. If \\(D_t\\) denotes the resulting class, \\(B\\) consists of the empty path and paths ending with a north step, and \\(P\\subset B\\) has height one, cuts at the last north crossing of each level give \\[ D_t\\simeq P^tD_0,\\qquad \\bigsqcup_{t\\ge0}D_t\\simeq BD_0 . \\] These are bijections preserving both path length and nonvertical-step count. The existing four-part decomposition of \\(B\\) and map \\(f:D_0\\to B\\) become a two-cost ordered-tree code. Each node represents one nonvertical step. When the individual third component \\(Q_3=f(D)\\), \\(D\\in D_0\\), has exactly one \\(P\\)-factor, the node costs one unit of length. Otherwise it costs two. Two optional child slots encode the first two old components, and zero, one or two additional nonempty slots encode the remaining \\(P\\)-factors and last component. Cutting at the first \\(P\\)-factor reverses the construction. This distinction is essential: forgetting the two costs would reproduce only the previously known unrefined cycle-lemma argument. Here is a common finite formula for the two requested counts. Put \\[ L=m+1,\\qquad s=2m-n,\\qquad q=n-m+1, \\] and define \\[ \\begin{aligned} \\mathcal F(a,b)=\\frac1L\\binom Ls \\sum_{j=0}^{q}\\binom qj\\bigg[ &amp;a\\binom{2L-b-1+q-j}{q-a-2j}\\\\ &amp;+(a-b)\\binom{2L-b-1+q-j}{q-a-2j-1} \\bigg]. \\end{aligned} \\] Binomial coefficients with an invalid lower index are zero. For \\(m\\ge2\\), the number with rank \\(t\\) is \\(\\mathcal F(t+1,t+3)\\), and the number summed over ranks is \\(\\mathcal F(1,2)\\). The small cases are explicit: \\(m=0\\) gives only the empty sequence, while \\(m=1\\) gives \\(0\\) and \\(00\\), at \\((n,t)=(1,0)\\) and \\((2,1)\\). To count the code, interpret inverse powers of \\(B=1+C\\) as alternating signed lists of nonempty components. Moving the first list component to an optional child slot gives a sign-reversing cancellation. The auxiliary marker \\(R\\) contributes \\((2,1)\\) to the path grade, so the full signed forest has length \\(n+2\\) and \\(L=m+1\\) nodes. These nodes are already the \\(s\\) cost-one nodes and the \\(q\\) cost-two nodes. Mark a cyclic position in the reversed preorder code and record the returning positive cut as a distinguished root role. This preserves the factor \\(1/L\\) for periodic words. The two possible distinguished-root locations supply the coefficients \\(a\\) and \\(a-b\\). The source H-path correspondence and decomposition, and the classical marked cycle lemma, are inputs. The graded recoding and explicit cancellation connect them to the exact length-and-distinct-value formulas. A simpler formula after summing away the distinct-value statistic answers a different sentence of the same remark and does not replace this grading obligation.",
+      "tags": [
+        "inversion sequences",
+        "pattern avoidance",
+        "graded lattice paths",
+        "plane trees",
+        "cycle lemma"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Length-preserving path and cycle-lemma proofs for restricted inversion sequences",
+      "url": "https://zenodo.org/records/25122476"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "dd0a3edce79dabba02a1a61c",
+      "context_id": "f151b548b1c767024d3c131a",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inverse problem",
+        "reconstruction"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 10.5,
+      "source": "arxiv",
+      "source_context_sha256": "676a3530a44af2609d2f2df4673b0ca662a397cea9eac33eba662e776974a66d",
+      "source_published": "2026-12-10T17:00:18Z",
+      "source_updated": "2026-12-10T17:00:18Z",
+      "summary": "Data assimilation (DA) seeks to interpret sparse observations of a turbulent flow to estimate all the spatio-temporal scales of motion. However, not all flow structures are observable from limited measurements, so this inverse problem can be ill-posed and may admit non-unique solutions. To identify these unobservable flow structures, we formulate a novel Navier-Stokes-guided generative diffusion model. The diffusion model samples flow states from a learned prior of the turbulent attractor, conditioned on the available spatio-temporal observations. The conditioning strongly enforces the Navier-Stokes equations to guide the sampling process towards flow states consistent with the observations and the dynamics. We analyse an ensemble of these sampled flow states to identify the unobservable flow structures from coarse-grained measurements of two-dimensional Kolmogorov flow at a moderately high Reynolds number of $Re = 400$. The unobservability of these flow structures is explained by their correlation with regions of strong vorticity-gradient production or slow strain-dominated flow, their lack of influence on the sensors, and their orthogonality to the leading observability and the linear instability modes of the system. We also present the first set of non-unique solutions on the turbulent attractor that are consistent with a single set of available observations. The results demonstrate the potential of learned turbulent priors to design novel measurement strategies informed by flow structure observability, improve reconstruction accuracy and enable uncertainty quantification in high-consequence data assimilation problems.",
+      "tags": [
+        "physics.flu-dyn",
+        "cs.LG"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Non-unique interpretations of turbulence measurements using dynamics-guided diffusion",
+      "url": "https://arxiv.org/abs/2612.17101v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "8e2580bb0ddf66fe12bbed58",
+      "context_id": "bd6b50358b574a1d08eb8904",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inverse problem",
+        "reconstruction"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 10.5,
+      "source": "arxiv",
+      "source_context_sha256": "fab02776d949093cfad04edf4c8c6324aaa8f41c7dd5b3b82a744d7ab4563cc0",
+      "source_published": "2026-12-09T13:54:29Z",
+      "source_updated": "2026-12-09T13:54:29Z",
+      "summary": "Hyperparameter selection for variational inverse problems can be formulated as a bilevel optimization problem in which each evaluation of the outer objective requires solving one or several lower-level reconstruction problems. In large-scale inverse problems, solving these problems to high accuracy can be computationally expensive, while derivatives of the upper-level objective may be unavailable. We propose a bias-aware Bayesian optimization framework that explicitly accounts for the error introduced by inexact lower-level solves. The outer objective is modeled by a Gaussian process, while computable error bounds for the approximate inner solutions yield bounds on the resulting observation bias. We incorporate these bias bounds into Gaussian process confidence intervals and derive a corresponding bias-aware acquisition rule. We establish high-probability regret bounds and characterize accuracy schedules that preserve sublinear cumulative regret. We further adapt a confidence-gap optimality certificate to biased evaluations and establish sufficient conditions for finite termination with a prescribed accuracy guarantee. Numerical experiments on signal denoising and computed tomography demonstrate that adapting the accuracy of the inner solves can substantially reduce computational effort compared to fixed high-accuracy evaluations, while retaining accurate hyperparameter selection and informative optimality certificates.",
+      "tags": [
+        "math.OC"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Bias-aware Bayesian Optimization for Bilevel Learning in Inverse Problems",
+      "url": "https://arxiv.org/abs/2612.15004v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "d4733637786a111fc5aa5315",
+      "context_id": "da18ebf492272bdb01e66aaa",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inverse problem",
+        "reverse"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 10.2083,
+      "source": "arxiv",
+      "source_context_sha256": "665d12864412b55fe08aef9ecffbc0ccf79d86cc9c8f4bfb5f55217581201c45",
+      "source_published": "2026-12-10T18:56:30Z",
+      "source_updated": "2026-12-10T18:56:30Z",
+      "summary": "Backward-differentiable beam dynamics simulations compute gradients with respect to many beam and lattice parameters at a computational cost that does not grow with the number of parameters, which makes them attractive for inverse problems and digital twins of particle accelerators. Today's implementations store all intermediate simulation states on a so-called tape, whose memory grows linearly with the number of tracking steps and limits the length and fidelity of simulated beamlines. This work introduces a tape-free adjoint method for particle tracking. With reversible maps, the backward pass recovers each simulation state from the next one by tracking each element in reverse, and the required memory stays constant in the number of tracking steps. Maps that are also symplectic bound the round-off error that each backward step adds. The method extends the beam dynamics code ImpactX, with element-wise vector-Jacobian products derived symbolically from its existing high-performance implementation, which supports distributed-memory parallelism on many CPUs and GPUs. The additional memory does not depend on the lattice length and amounts to six adjoint values per particle, plus temporary values for the parameters of the current element. In a test on a FODO lattice, the memory stays constant beyond the lattice length at which a tape-based code runs out of memory, and with 200 parameters, the forward and backward pass together take only 3.6 times as long as a gradient-free simulation. Benchmarked on the Integrable Optics Test Accelerator ring, the implementation tunes 39 quadrupoles for the conservation of both invariants of the nonlinear insert over 1,000 turns with 1M particles in 6.7s per gradient evaluation on four GPUs, where a tape would need about 37TiB of memory. This work also describes how to extend the method to collective effects with well-known particle-in-cell primitives.",
+      "tags": [
+        "physics.acc-ph",
+        "cs.LG",
+        "physics.comp-ph"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Scaling Backward-Differentiable Beam Dynamics Simulations with the Adjoint Method: Reversibility Is All You Need",
+      "url": "https://arxiv.org/abs/2612.17314v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "ac9b4e3580ef3a3bfcff84c4",
+      "context_id": "31f3625eb187f4fbd9fc1439",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "identifiability",
+        "inverse",
+        "reverse"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 10.2083,
+      "source": "arxiv",
+      "source_context_sha256": "bba2ac4c6d4be86569c519156a22226ac9d87486fd26210a63c35cc39c45533c",
+      "source_published": "2026-12-10T17:57:42Z",
+      "source_updated": "2026-12-10T17:57:42Z",
+      "summary": "Kinetic models are central to understanding mechanisms in heterogeneous catalysis, but a model that fits measured data well can still return the wrong barriers. With a real catalyst this cannot be checked, because the true values are unknown. Here, we generate noisy synthetic data typical of kinetic experiments (outlet gas composition, infrared bands and isotope-switch transients) from two mechanisms with known kinetics and DFT-derived energetics: three-step CO oxidation on Pt and seven-step reverse water-gas shift (RWGS) on Rh(211). A traceable pipeline regenerates every result from public notebooks and can create new synthetic experiments. Comparing fits with the truth shows which barriers each setup recovers. Steady-state gas composition determines only the barrier of the rate-controlling step: the RWGS CO$_2^*$ dissociation barrier is recovered to within 0.003 eV, while the water and hydroxyl dissociation barriers end up to 0.6 eV below their true values at an equally good fit. Where the data are collected matters: catalyst loadings concentrated near the CO depletion front carry 3.48-6.77 times more information about the O$_2$ dissociation barrier than the same number spread over the bed. Infrared bands help only where coverage is not saturated. An isotope switch reports surface kinetics only if the labeled surface pool is large and exchanges slowly relative to gas washout; otherwise it measures the residence time of the cell. When the switch does report the kinetics, moving four spectra from the plateau to the rise of the label reduces the error in the desorption rate constant by 43-53%. From these results we derive a checklist for choosing conditions and sampling times and a simple test of whether a reported barrier is determined by the data. The results illustrate that synthetic experiments and identifiability analysis can show what a measurement will reveal before it is made.",
+      "tags": [
+        "physics.chem-ph",
+        "physics.data-an"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Parameter identifiability in inverse microkinetic modeling: a synthetic multimodal benchmark",
+      "url": "https://arxiv.org/abs/2612.17205v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "9a2c1e53e4da719c67ee0224",
+      "context_id": "9f72d43aeb6a779aad16cea4",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "reconstruction"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.875,
+      "source": "zenodo",
+      "source_context_sha256": "0dbcf3675e7b8bcc04cb3bf4b90386ad4893c018eead18aad8ccd44131daf32e",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "The published power-graph reconstruction routine has mixed behaviour on inputs outside its promise: some non-power graphs are reconstructed, while others are not. This answers Cameron's March 2026 question under \"Reconstructing directions\" . Reconstruction means that the returned digraph has the supplied undirected graph as its shadow; it does not require a group realising that digraph. For every \\(n\\ge3\\), the routine of Bubboloni–Pinzauti, Algorithms 1, 3 and 4 succeeds on the star \\(K_{1,n-1}\\). Each leaf is a singleton closed-neighbourhood class, and the algorithm outputs exactly the arcs from leaves to the universal centre. A star is a finite-group power graph precisely when its order is a power of two: every nonidentity group element must be an involution, so the group is elementary Abelian. Thus every other star order supplies a successful non-power input, beginning with \\(P_3\\). In contrast, for \\[ \\Gamma_n=K_2\\vee\\overline{K_{n-2}},\\qquad n\\ge5, \\] there are exactly two universal vertices. The routine selects its generalised-quaternion branch. If \\(n\\) is not a power of two, that group does not exist. If \\(n=2^k\\ge8\\), the quaternion power graph contains adjacent non-universal inverse elements, whereas the non-universal part of \\(\\Gamma_n\\) is independent. Hence the returned shadow is wrong in every remaining case. These inputs are themselves non-power graphs. The behaviour can also depend on traversal order. For the cone \\(K_1\\vee P_4\\), label the path vertices \\(a,b,d,e\\) in path order. Traversals \\((a,b,d,e)\\) and \\((a,d,b,e)\\) yield respectively a nontransitive and a transitive orientation, both with the correct shadow. Each path edge points from its earlier to its later vertex, and every path vertex points to the cone vertex. The two outputs cannot be isomorphic. The statements use the intended, type-correct partition update in Algorithm 4: adjoining a block \\(C\\) means taking the union with \\(\\{C\\}\\), not with the elements of \\(C\\). The separate within-block accumulator issue is immaterial to the singleton-block witnesses. The pseudocode is in the arXiv supplement, not a journal appendix. No new recognition test is inserted into the algorithm, and its correctness on genuine power graphs is unaffected.",
+      "tags": [
+        "power graph",
+        "graph reconstruction",
+        "promise problem",
+        "directed graph",
+        "counterexample"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Power-graph reconstruction outside its input promise",
+      "url": "https://zenodo.org/records/25141341"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "13e66f16534a403346a0de27",
+      "context_id": "7b5159c6450b11918d042e9c",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "reconstruction",
+        "reverse"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.875,
+      "source": "arxiv",
+      "source_context_sha256": "524557253f9ffbf41dc47371977a1c6bc14cb73915cab54ddd8201d732368c33",
+      "source_published": "2026-12-09T17:04:53Z",
+      "source_updated": "2026-12-09T17:04:53Z",
+      "summary": "Many model-analysis workloads require evaluating thousands of vector-Jacobian products (VJPs) on a single forward execution. Standard reverse-mode automatic differentiation scales poorly in this regime; for instance, fitting the Jacobian lens on a 27B recurrent language model takes 336 seconds per prompt due to the redundant reconstruction of recurrent backward states. To resolve this bottleneck, we propose CotCache, an execution engine that explicitly materializes and reuses the fixed-primal pullbacks of low-rank-update recurrent layers. By compiling each recurrent core into a structured operator applied via batched GEMMs, CotCache employs a graph-free, layer-major sweep to propagate 512 cotangents simultaneously, keeping only one block boundary live. Empirically, CotCache completes a 5,120-cotangent extraction in 83.6 seconds per prompt on an H200 GPU, achieving a 4.0x speedup over the reference implementation and outperforming the strongest estimator-preserving replay by 1.25x. Our cost model confirms that these gains scale favorably with recurrent state size and memory pressure, and identifies the regime where caching does not pay. Finally, through a multi-tiered validation protocol - spanning bitwise equality to downstream readout integrity - we demonstrate that CotCache preserves the published estimator, in stark contrast to heavily fused training kernels that inadvertently distort layer-wise rankings.",
+      "tags": [
+        "cs.LG"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Cotangent Caching: Fast and Certified Many-Cotangent Differentiation for Recurrent Language Models",
+      "url": "https://arxiv.org/abs/2612.15311v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "681cfd905fd29ddbd02ad135",
+      "context_id": "d70d6cf0c1b581497f937f77",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inversion"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.6667,
+      "source": "zenodo",
+      "source_context_sha256": "eaa7fc46145e09fb99d0522ca337dcf202103a13260818f694e71cd8b400922b",
+      "source_published": "2026-12-10",
+      "source_updated": "",
+      "summary": "What does a hyperbolic wall add to the width? The lowest vibration of a large hyperbolic ball has a known starting point: the spectral floor of the ambient space, plus a term that falls like the inverse square of the radius. The first correction can be read as a shift in that radius. The question here is what happens after the shift. Instead of finding one correction at a time, I derive one rule that generates all of them. One phase, two effects For real hyperbolic space of curvature &minus;1, set &alpha; = ( n &minus; 1)/2 and write the eigenvalue as &alpha; 2 + k 2 . The regular radial solution gives an exact Dirichlet phase equation in the region where its hypergeometric factor stays near one. The phase separates into the distance travelled, a Gamma-ratio phase, and a finite-wall term that is exponentially small at large radius. The linear part of the Gamma phase gives the effective width W = R + &psi;(1) &minus; &psi;(&alpha;), where &psi; is the digamma function. Remove the exponentially small term for the inverse-width calculation and the first root solves Wk &minus; g &alpha; ( k ) = &pi;. Lagrange inversion turns this one equation into a convergent series in 1/ W , with an explicit sufficient convergence bound. The power series does not absorb the finite-wall term: that term is bounded separately. What the coefficients reveal A new odd phase coefficient first enters linearly at an odd inverse-width order. Even orders only combine earlier coefficients. For the disk the inputs are odd zeta values; in odd dimensions the inputs reduce to rational sums. The first correction beyond the shifted-width law has opposite signs for dimensions two and four. In dimension three the wall term vanishes and the first eigenvalue is exactly 1 + &pi; 2 / R 2 . What is enclosed, and what is not In dimensions 2 through 10 the first level has an explicit enclosure for every radius past its stated starting radius. Interval cells cover the finite range and an analytic bound handles the rest. For the disk at R = 20, the enclosure is centred at 0.27167883870900010748 with half-width 2.4 &times; 10 &minus;19 . The printed bounds include the series tail, finite-wall term and rounding of the displayed centre. High-precision root computations are separate checks, not the source of the bounds. The expansion extends to each fixed radial and angular index at large radius. The standard dimension shift and the known degree-one characterization of the second eigenvalue give the fundamental gap of the ball. Pairing the first-level certificates gives gap enclosures in dimensions 2 through 8 where both radius conditions hold. Neither the estimates nor the mode expansion claim uniformity as the dimension or mode indices grow. This is a Dirichlet Laplacian result for geodesic balls, not a result for arbitrary domains or a Yang&ndash;Mills mass gap. Prior work and the separate companion paper The manuscript credits the large-radius terms and shifted-radius asymptotics to the prior spectral literature, including Savo, Artamoshin, and Krist&aacute;ly . It credits Benguria and Linde for the second-eigenvalue identification and Park and Dai, Ennis, Nguyen, and Wei for related leading gap asymptotics. The contribution here is the all-orders coefficient rule, the separately controlled finite-wall term and the explicit enclosures. This is a separate follow-up to By the Length of Its Ends , v1.0 . It develops that paper's hyperbolic-ball calculation only. The earlier deposit is unchanged. Files and reproduction paper.pdf : the manuscript. hyperbolic-balls-all-orders-v1.0-source-and-code.zip : LaTeX and style, figures and tables with their generators, numerical inputs and outputs, and the checks and replay instructions. MANIFEST.txt : payload sizes and SHA-256 hashes. The archive includes its own per-file hash list and the base source revision. The manuscript and original figures are designated CC BY 4.0. Accompanying GIGI programs retain the PolyForm Noncommercial Licen",
+      "tags": [
+        "Dirichlet eigenvalues",
+        "hyperbolic space",
+        "spectral geometry",
+        "Lagrange inversion",
+        "fundamental gap",
+        "interval arithmetic"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "The First Dirichlet Eigenvalue of Hyperbolic Balls at All Orders",
+      "url": "https://zenodo.org/records/25069954"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "64e6137b9b01301eae7554ac",
+      "context_id": "3a8c0504bca4a796c05b79eb",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "reverse"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.5833,
+      "source": "zenodo",
+      "source_context_sha256": "5fa717fbf46a81aa499c5074266f7b7ab2cf56ef4b889d74045a34366508af37",
+      "source_published": "2026-12-10",
+      "source_updated": "",
+      "summary": "Two light bodies on bound eccentric orbits around a black hole exert a slow mutual torque. Averaged over their fast angles, each orbit becomes a flat annulus, and the two orbital planes precess about the total angular momentum at a fixed mutual inclination. We compute this precession exactly in the Schwarzschild field, at first order in each orbiting mass and without expanding in the eccentricities, the inclination, the field strength or the ratio of the orbital sizes. Perpendicular orbits always precess prograde. For every pair of stable orbits with eccentricities up to 3/10, whether separated, crossing, nested, sharing a turning point or identical, the signed nodal coefficient decreases strictly as the inclination decreases. A null-precession inclination therefore exists exactly when nearly aligned orbits precess retrograde, and it is then unique and acute. For separated orbits the aligned precession reverses on a single surface, which we establish for inner semilatus rectum 8GM/c² and for every inner semilatus rectum from 20GM/c², with its far-field expansion through two corrections. In the weak field the cosine of the null-precession inclination vanishes in proportion to GM/c². Near the zoom–whirl separatrix it follows an inverse-logarithmic law, and at inner eccentricity 3/10 every separated outer orbit with eccentricity up to 3/10 precesses prograde at every inclination once the inner orbit is close enough to the separatrix. In the weak hierarchy the results reproduce the known post-Newtonian coupling of orbital angular momenta. The proofs combine comparison arguments with computer-assisted inequalities checked by independent implementations; code accompanies the paper. Version 1.0.0. This is the first public release. The preprint has not been peer reviewed. Release contents. The main paper (31 pages); the technical supplement (99 pages), with complete proofs, the proof map and, for every computer-assisted assertion, its domain, arithmetic, second implementation and negative controls; the novelty and literature review (8 pages); Schwarzschild_inclined_release_v1.0.0.zip; and Schwarzschild_inclined_data_v1.0.0.zip. The release archive holds the LaTeX sources and figures of all three documents, the Python evaluation and certificate code, the stored certificates and receipts, the register of the 179 printed numbers, the reference registers and a SHA-256 manifest. The data archive holds the bulk proof data for the reversal surface at inner semilatus rectum 8; its size and SHA-256 are pinned in the release. The command python3 -B run_all.py --data-archive ../Schwarzschild_inclined_data_v1.0.0.zip authenticates every file of both archives, rebuilds and checks the three documents, repeats the checks of the certificate registry (with declared deterministic samples for the most expensive arithmetic), the numerical regressions and the reference-register comparison, checks all 6,000 sampled signs and freshly recomputes a fixed seeded selection, runs the semantic mutation controls, verifies all 179 printed-number records and authenticates the manifest again at the end. On two processor cores it takes about half an hour. The option --full also regenerates the heavy certificates and all sampled signs, and takes much longer; --resume continues an interrupted full run. REPRODUCE.md in the archive lists the requirements (Python 3.12 or 3.13 with python-flint 0.9.0, gmpy2 2.2.1, mpmath 1.3.0, SymPy 1.14.0 and pypdf 6.21.4; pdflatex and Poppler). Licensing. CC BY 4.0 for text and data; MIT License for code. Copyright (c) 2026 Jonas Matuzas. Generative-AI disclosure and author responsibility. OpenAI GPT-6 Astra Pro was used for derivations, computer-assisted proofs, independently implemented verification methods, literature review and drafting. Anthropic Claude (Opus 5.5) was used for scoping and for an independent audit, including blind recomputation of the principal numerical results with separate code. The author directed the work and ta",
+      "tags": [
+        "Schwarzschild black hole",
+        "secular dynamics",
+        "eccentric orbits",
+        "mutual inclination",
+        "nodal precession",
+        "frame dragging",
+        "gravitomagnetism",
+        "null-precession inclination",
+        "crossing orbits",
+        "zoom–whirl separatrix",
+        "vector resonant relaxation",
+        "computer-assisted proof",
+        "general relativity",
+        "celestial mechanics"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Mutual precession of inclined eccentric orbits around a Schwarzschild black hole",
+      "url": "https://zenodo.org/records/25060632"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "1087a2967815fca836afb46b",
+      "context_id": "b8faec540982966213c17724",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inverse problem",
+        "recovery"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 7.25,
+      "source": "zenodo",
+      "source_context_sha256": "e01ff4c7c48924a9534ddd46d02f46d74639215b44cc030021c82e5c54773353",
+      "source_published": "2026-12-11",
+      "source_updated": "",
+      "summary": "We study an inverse problem for a graph model of information memory. With a common generator and source and a prescribed initial preparation, the measured profile retains its shape up to a common factor. We give protocols for recovering the parameter q, labeled integer weights, and local activities. When the profile is known to belong to the model and the labeled states are accessible, 24 values suffice for a seven-vertex graph with a common activity and a root slice, and 30 suffice with vertex-specific activities. We give sufficient conditions for exact recovery of the weights by rounding and a sharp bound on the oscillation of the residual. For a tilted graph measure, the canonical invariant of a binary observation recovers the law of a selected quantity.",
+      "tags": [
+        "Graph q-series",
+        "Information memory",
+        "Markov semigroups",
+        "Inverse recovery",
+        "Mixed differences",
+        "Stability",
+        "Binary observation"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "A Graph Model of Information Memory: Structural Invariants and Inverse Recovery",
+      "url": "https://zenodo.org/records/25107594"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "cd9957848f02132ca517dbb4",
+      "context_id": "2be64eac93f9a4a76adf4d7f",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "identifiability",
+        "reconstruction"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 6.2083,
+      "source": "arxiv",
+      "source_context_sha256": "ea91ed11b8b074bf44cd346ab1638b3e7088bb745aded07066996576d5ed3c51",
+      "source_published": "2026-12-10T17:34:06Z",
+      "source_updated": "2026-12-10T17:34:06Z",
+      "summary": "We study the statistical limits of cold-start intervention prediction: after observing noisy outcomes on a reference population of subjects and interventions, one must predict the outcome of a new intervention whose parameter has no reference-system history and only partial calibration coverage, on held-out subjects with no target-arm outcomes. The data is low-rank, D=Z Theta^T, and the central question is how this prediction objective differs from full latent-state reconstruction. Prediction is sensitive only to the task-relevant direction of the state. Its minimax normalized risk is governed by two irreducible bottlenecks in the model class studied here: Psi=p lambda_K^2/[sigma^2(N+A)], state identifiability, and Gamma=C_star^eff ||theta_star||^2/(K sigma^2), response estimation. We prove matching expected-minimax upper and lower bounds, yielding E_star asymptotically proportional to min{1, 1/Psi+1/Gamma} above a vanishing technical floor delta_N=O(N^-3). The constructive upper bound is high-probability in the state channel and in expectation in the response channel, and the lower bound matches it. For fixed K, the response-noise contribution has order-one fluctuations and is not claimed to concentrate to an o(1) high-probability error. Prediction depends on the operator norm of subspace perturbation in the task-relevant direction rather than the Frobenius norm of full reconstruction. Under fixed K=O(1), this is a geometric distinction, not an asymptotic factor-K sample-complexity gap. Simulations are consistent with the additive two-bottleneck structure and the necessity argument.",
+      "tags": [
+        "math.ST",
+        "stat.ML"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "End-to-End Minimax Limits for Calibrated Cold-Start Prediction from Sparse Low-Rank Histories",
+      "url": "https://arxiv.org/abs/2612.17167v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "5e845ca4018dec8634e47487",
+      "context_id": "b69a9f0cafb3e3e58e7f2a48",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "counterexample"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 4.5833,
+      "source": "zenodo",
+      "source_context_sha256": "891847a84f4013a9b7184de1767863b2dc8311ff27d1f1ba5f049860ae09a692",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "An irreducible simultaneous Parikh transformation need not separate ordinary ME classes. A ten-letter counterexample gives both a short explicit path and exact minimality, resolving the conjecture at its smallest possible scale. On the ordered alphabet a&lt;b&lt;c, ordinary ME equivalence is generated in any context by E1: ac↔ca, and E2: \\(\\alpha b x b\\alpha\\leftrightarrow b\\alpha x\\alpha b\\), where α∈{a,c} and x uses only α,b. In the simultaneous convention, reducibility of a (2·2) step means a decomposition into two (2·1) steps; it is distinct from irreducibility defined through shortest paths in Salomaa's larger rewrite graph. The length-10 words \\(w=\\mathtt{cbbaacbcab}\\) and \\(v=\\mathtt{bcabaccbba}\\) are related by an irreducible simultaneous \\((2\\cdot2)\\) transformation, but they are ME-equivalent. This disproves the proposed separation between irreducible simultaneous transformations and ordinary ME equivalence. Length 10 is the smallest possible counterexample, and the shortest ME path between this pair has ten steps. The simultaneous transformation exchanges the four disjoint adjacent pairs beginning at positions \\(1,3,7,9\\). The two paired operations change the \\(abc\\) count by \\(-2,+2\\), so their combined action preserves the matrix. A reduction to two separate matrix-preserving paired steps is impossible: eight changed positions force precisely these supports, and each relevant interior contains the third letter. Nevertheless the following legal ME path exists: \\[\\begin{aligned} \\mathtt{cbbaacbcab}&amp;\\to\\mathtt{cbbacabcab}\\to\\mathtt{cbbcaabcab}\\to\\mathtt{bccbaabcab}\\\\ &amp;\\to\\mathtt{bccabbacab}\\to\\mathtt{bcacbbacab}\\to\\mathtt{bcacbbcaab}\\\\ &amp;\\to\\mathtt{bcabccbaab}\\to\\mathtt{bcabccabba}\\to\\mathtt{bcabcacbba}\\to\\mathtt{bcabaccbba}. \\end{aligned}\\] It contains six adjacent \\(ac\\) swaps and four ordinary paired swaps with empty interiors. Four disjoint adjacent pairs require at least eight positions. The exact finite enumeration leaves 4 ordered candidates at length 8 and 44 at length 9 after necessary matrix and two-step-reducibility filters; exact ME reachability excludes all of them. Breadth-first distance is 10 for the displayed pair. These two minimality assertions use the exhaustive finite certificate, while the negative answer and arbitrary-context extension already follow from the explicit proof and path. Arbitrary identical left and right contexts preserve this counterexample and its legal path; shortestness is asserted only for the displayed pair and the global minimum counterexample length. Ordinary ME equivalence allows a single adjacent \\(ac\\) swap. It is therefore distinct from strong elementary equivalence, where every step is a paired swap. Teh–Atanasiu Theorem 5.6 already excludes replacement using only paired E2 transformations. The counterexample exploits the additional E1 moves admitted by ordinary ME equivalence and therefore does not contradict that theorem. This addresses Teh–Atanasiu Conjecture 6.1: are irreducible simultaneous (2·2) transformations never ME-equivalent? .",
+      "tags": [
+        "Parikh matrices",
+        "ME equivalence",
+        "counterexample",
+        "simultaneous transformations",
+        "minimality"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "A shortest irreducible double transformation within an ME class",
+      "url": "https://zenodo.org/records/25141337"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "fed1f331b7f7dcaa2641b64c",
+      "context_id": "69e0d8e3ffa49d7034b88580",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "counterexample"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 4.5833,
+      "source": "zenodo",
+      "source_context_sha256": "b92976ac1b6869e340b452abdb41f4248420e85ad942304526e778fde885404b",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "A two-element replacement at non-step dimension \\(13\\) defeats the proposed Conway–Guy height in Shen, §5(1) . The seed is \\[ (1120,1690,1975,2123,2200,2240,2260,2271,2277,2280,2282,2283,2284). \\] Delete \\(2282,2284\\) and add \\(1997,2569\\). The resulting positive set preserves eleven seed elements and its \\(8192\\) subset sums are all distinct. Its height, the largest element, is \\(2569\\), below the conjectured \\(2810\\) by \\(241\\). Testing this replacement amounts to checking that the signed-difference set of the retained core avoids the four nonzero difference magnitudes \\(1997,2569,572,4566\\) generated by the two new entries. The finite subset-sum witness certifies the proposed core directly. The original problem permits any two entries to be replaced; this one removes two large entries and retains the lowest two. It gives an improved feasible bound at this dimension. The exact optimum remains undetermined, and the result leaves intact the separate comparison for a core obtained by deleting the two smallest seed entries.",
+      "tags": [
+        "Conway–Guy sequence",
+        "distinct subset sums",
+        "dissociated sets",
+        "local replacement"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "A counterexample in dimension 13 to the Conway–Guy all-core two-replacement height conjecture",
+      "url": "https://zenodo.org/records/25122259"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "9a2c1e53e4da719c67ee0224",
+      "context_id": "589b5f57e8bc13ca2ec3676e",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "counterexample"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 4.5833,
+      "source": "zenodo",
+      "source_context_sha256": "29bef1e428ec678358b4abf5618fd45d96e4d934c949b180aa33b5c2d52db088",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "The published power-graph reconstruction routine has mixed behaviour on inputs outside its promise: some non-power graphs are reconstructed, while others are not. This answers Cameron's March 2026 question under \"Reconstructing directions\" . Reconstruction means that the returned digraph has the supplied undirected graph as its shadow; it does not require a group realising that digraph. For every \\(n\\ge3\\), the routine of Bubboloni–Pinzauti, Algorithms 1, 3 and 4 succeeds on the star \\(K_{1,n-1}\\). Each leaf is a singleton closed-neighbourhood class, and the algorithm outputs exactly the arcs from leaves to the universal centre. A star is a finite-group power graph precisely when its order is a power of two: every nonidentity group element must be an involution, so the group is elementary Abelian. Thus every other star order supplies a successful non-power input, beginning with \\(P_3\\). In contrast, for \\[ \\Gamma_n=K_2\\vee\\overline{K_{n-2}},\\qquad n\\ge5, \\] there are exactly two universal vertices. The routine selects its generalised-quaternion branch. If \\(n\\) is not a power of two, that group does not exist. If \\(n=2^k\\ge8\\), the quaternion power graph contains adjacent non-universal inverse elements, whereas the non-universal part of \\(\\Gamma_n\\) is independent. Hence the returned shadow is wrong in every remaining case. These inputs are themselves non-power graphs. The behaviour can also depend on traversal order. For the cone \\(K_1\\vee P_4\\), label the path vertices \\(a,b,d,e\\) in path order. Traversals \\((a,b,d,e)\\) and \\((a,d,b,e)\\) yield respectively a nontransitive and a transitive orientation, both with the correct shadow. Each path edge points from its earlier to its later vertex, and every path vertex points to the cone vertex. The two outputs cannot be isomorphic. The statements use the intended, type-correct partition update in Algorithm 4: adjoining a block \\(C\\) means taking the union with \\(\\{C\\}\\), not with the elements of \\(C\\). The separate within-block accumulator issue is immaterial to the singleton-block witnesses. The pseudocode is in the arXiv supplement, not a journal appendix. No new recognition test is inserted into the algorithm, and its correctness on genuine power graphs is unaffected.",
+      "tags": [
+        "power graph",
+        "graph reconstruction",
+        "promise problem",
+        "directed graph",
+        "counterexample"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Power-graph reconstruction outside its input promise",
+      "url": "https://zenodo.org/records/25141341"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "999c51f44cbef53e7479a110",
+      "context_id": "2d2aaff1120b16233e3d0c55",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "counterexample"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 4.5833,
+      "source": "zenodo",
+      "source_context_sha256": "3cd85141d83a0cd78698a79b4ea3c9539eab283ab6ed75cdcf1e729eaac89f96",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "Use finite simple connected undirected graphs of order at least two. Write \\(r=\\operatorname{rad}(G)\\), \\(R=\\sum_{uv\\in E}(d_ud_v)^{-1/2}\\), and let \\(\\lambda_1,\\lambda_2\\) be the first two ordinary adjacency eigenvalues in decreasing order with multiplicity. Cazenave, Table 1, row 10 asks if \\(\\lambda_1+\\ln r\\le2R\\). The official corpus, row 806941 of index_conjectures.csv asks if \\(\\lambda_2+\\ln r\\le R\\). Both bounds hold for \\(r=1,2\\) and fail at every fixed \\(r\\ge3\\). In fact both differences \\(2R-\\lambda_1\\) and \\(R-\\lambda_2\\) have unattained infimum one in each exact-radius class \\(r\\ge2\\). The first difference also has unattained infimum one at every fixed diameter \\(D\\ge3\\). For the first result fix an integer \\(D\\ge3\\) and take layers \\(V_0,\\ldots,V_D\\) of positive integer widths \\(w_i\\), complete all consecutive interfaces, make \\(V_0\\) a clique and leave other layers independent, with no additional edges. The diameter is \\(D\\) and the radius is \\(\\lceil D/2\\rceil\\). A Rayleigh test on \\(V_0\\cup V_1\\), combined with true degrees at the interfaces, gives \\[ 2R-\\lambda_1\\le1+\\frac{w_1(w_1-1)}{w_0+w_1} +2\\sum_{i=1}^{D-1} w_{i+1}\\sqrt{w_i/w_{i-1}}. \\] At \\(D=5\\), \\(q=100\\) and widths \\((q^{22},q^{10},q^4,q^2,1,1)\\), this is at most \\(10603/10000&lt;13/12&lt;\\ln3\\). For the second result fix an integer \\(r\\ge2\\) and take the symmetric chain with widths \\(w_0,\\ldots,w_{r-1},w_r,w_{r-1},\\ldots,w_0\\), both end layers cliques, all other layers independent, and again all consecutive interfaces complete. Its diameter is \\(2r\\) and radius \\(r\\). Indicators of the two two-layer end cores are orthogonal and have zero adjacency cross term. The min–max principle therefore gives \\[ R-\\lambda_2\\le1+\\frac{w_1(w_1-1)}{w_0+w_1} +2\\sum_{i=1}^{r-1} w_{i+1}\\sqrt{w_i/w_{i-1}}. \\] At radius three, \\(q=32\\) and \\((w_0,w_1,w_2,w_3)=(q^6,q^2,1,1)\\) give at most \\(1091/1024&lt;13/12&lt;\\ln3\\). The second eigenvalue needs two independent high-spectrum witnesses, supplied by the two ends. For either estimate fix a positive integer \\(q\\), let \\(L\\) be the last index of the one-sided width list, start with \\(w_L=w_{L-1}=1\\), choose \\(w_{i-1}=q^2w_iw_{i+1}^2\\) backward for \\(i=L-1,\\ldots,2\\), and set \\(w_0=\\max(q^2w_1w_2^2,qw_1^2)\\). Each upper bound is then at most \\(1+(2L-1)/q\\). The known lower bounds \\(2R-\\lambda_1\\ge(n-1)/\\lambda_1\\ge1\\) and \\(R-\\lambda_2&gt;1\\) finish the sharp statements. The first lower bound is strict for noncomplete graphs, so no radius at least two attains it. Half the chain length can grow while the excess still tends to zero if \\(q/L\\to\\infty\\). The first fixed-diameter statement requires \\(D\\ge3\\).",
+      "tags": [
+        "Randić index",
+        "graph radius",
+        "adjacency eigenvalues",
+        "layered graph",
+        "exact counterexample"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Sharp Randić spectral defects at fixed graph radius",
+      "url": "https://zenodo.org/records/25122428"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "de081e1901939645212b6b3f",
+      "context_id": "f98489725528a9e1e58444f2",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "failure"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 4.2917,
+      "source": "zenodo",
+      "source_context_sha256": "60b3081f15501dd9e4cf3d98be715ae93e8efdfdd6ee6b156af4a4fc3ac509c6",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "Code, data, and protocol for: Saxena JN. *Cost-Effectiveness of Kidney Failure Risk Equation&ndash;Guided Versus eGFR-Based Nephrology Referral in US Adults With Chronic Kidney Disease: A Microsimulation Study* (manuscript submitted, 2026). ## What the model does An expected-value, individual-level microsimulation with annual cycles to age 100 follows 2,131 NHANES 2011&ndash;2023 adults with eGFR 15&ndash;59 mL/min/1.73 m&sup2; and a measured urine albumin-to-creatinine ratio (12.2 million US adults, survey-weighted). Six nephrology referral strategies are compared: 1. eGFR below 30 2. 5-year Kidney Failure Risk Equation (KFRE) 3% or more 3. KFRE 5% or more 4. KFRE 10% or more 5. eGFR below 30 or KFRE 5% or more 6. current practice (US referral rates by KFRE band) In the base case, referral changes only dialysis planning (unplanned \"crash\" starts and early dialysis mortality). The effect of referral on ACE inhibitor/ARB and SGLT2 inhibitor uptake is a threshold and scenario analysis. Perspective: US health care sector; lifetime; 2025 US$; 3% discounting.",
+      "tags": [
+        "chronic kidney disease; Kidney Failure Risk Equation; nephrology referral; cost-effectiveness; micro"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "KFRE-guided versus eGFR-based nephrology referral in US adults with CKD: model code, data and protocol (v1.0.0)",
+      "url": "https://zenodo.org/records/25141318"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "b8101b762cc1e8caee97afb3",
+      "context_id": "e410aebb0e57dd91787fb3a1",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "failure"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 4.2917,
+      "source": "zenodo",
+      "source_context_sha256": "368a9933e14f0a602476640fb9714ac3d3eb2a2f30cbda8f5dfc62b412ca23dd",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "For finite simple \\(n\\)-vertex graphs with \\(n\\ge4\\), allowing isolated vertices, define \\(R_\\alpha(G)=\\sum_{uv\\in E}(d_ud_v)^\\alpha\\) and let \\(\\nu(G)\\) be the matching number. Liu–Nan–O–Zheng, §4, item 6 asks how their matching-gap extremum changes with real \\(\\alpha\\). Put \\[ F_\\alpha(n)=\\max_G(R_\\alpha-\\nu),\\qquad B_\\alpha(n)=\\max_{0\\le s\\le\\lfloor n/2\\rfloor}\\big([s(n-s)]^{1+\\alpha}-s\\big), \\] where \\(s=0\\) is the empty graph's value zero by definition. Equality \\(F_\\alpha(n)=B_\\alpha(n)\\) at every order \\(n\\ge4\\) holds exactly for \\(\\alpha\\le-1\\) or \\(\\alpha=-1/2\\). The original classification of all extremizers as the source's proportional bipartite family survives only at \\(\\alpha=-1/2\\). Every order admits at least one proportional extremizer exactly at \\(\\alpha=-1,-1/2\\). Proportionality here uses no isolated vertices and the same part-degree ratio in all components. If the benchmark excludes \\(s=0\\), the numerical equality set is \\(\\{-1,-1/2\\}\\). At \\(\\alpha=-1\\), each nonisolated vertex independently choosing a uniform neighbor produces a matching of mutual choices whose expected size is \\(R_{-1}\\). Equality means star forests plus isolated vertices. Below \\(-1\\), it means disjoint edges plus isolated vertices. In either case the maximum is zero. For \\(-1&lt;\\alpha&lt;-1/2\\), let \\(p=1+\\alpha\\in(0,1/2)\\). The complete bipartite benchmark is \\(O(n^{p/(1-p)})=o(n)\\), while \\(\\lfloor n/3\\rfloor\\) copies of \\(K_{1,2}\\) give gap \\(\\lfloor n/3\\rfloor(2^p-1)\\). For every sufficiently large prime order, the proportional family forces a complete bipartite graph, so the repeated-star witness rules out a proportional maximizer at those orders. For each fixed \\(\\alpha&gt;-1/2\\) the clique \\(K_n\\) is the unique maximizer for sufficiently large \\(n\\). Its value is \\(n(n-1)^{1+2\\alpha}/2-\\lfloor n/2\\rfloor\\), exceeding the leading bipartite bound \\(4^{-(1+\\alpha)}n^{2+2\\alpha}\\). For \\(-1/2&lt;\\alpha&lt;0\\), with \\(\\beta=1+2\\alpha\\), concavity yields \\(R_\\alpha\\le m^\\beta(n/2)^{1-\\beta}\\), where \\(m\\) is the edge count. The edge deficit forced by losing matching edges makes the clique favorable once \\(n\\) is large. For \\(\\alpha\\ge0\\), the argument uses edge monotonicity and the fact that the last edge added to a near-clique leaves its matching number unchanged. The result specifies the exponents where the original structure survives and gives the two mechanisms of failure. It does not resolve every finite-order optimum in the failure intervals.",
+      "tags": [
+        "generalized Randić index",
+        "matching number",
+        "extremal graph",
+        "degree exponent",
+        "proportional bipartite graph"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Changing the Randić exponent in the matching gap: When the complete bipartite extremum survives",
+      "url": "https://zenodo.org/records/25122420"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "8337b4952f009373fb1d1ebc",
+      "context_id": "fa8832fce61a7980744015fa",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "limitation"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 1.4167,
+      "source": "arxiv",
+      "source_context_sha256": "d1169db92e7ce950f702a7a77ede7c25b46e63114a0c6b02f5fd4201af982d1f",
+      "source_published": "2026-12-01T14:28:23Z",
+      "source_updated": "2026-12-01T14:28:23Z",
+      "summary": "Traditional noise-robust speaker verification methods uniformly denoise noisy speech with a front-end speech enhancement module, either pretrained or trained from scratch, before extracting speaker embeddings. Recent studies have shown promising results using dual-branch architectures to disentangle speaker information from noise through an auxiliary selfreconstruction task. However, self-reconstruction alone does not explicitly prevent the noise branch from retaining speaker information, potentially providing a shortcut that undermines the disentanglement. To address this limitation, we propose a Cross-Reconstruction framework based on independently augmented views of the same speech segment for Noise Disentanglement (CRND). Two lightweight encoders separately encode noisy speech and the corresponding injected noise. The speech representation extracted from one noisy view is combined with the noise representation associated with another view to reconstruct the latter's input features, encouraging the speech encoder to preserve speaker information shared across views while reducing noise dependence. The resulting speech representation is subsequently fed into a speaker encoder for supervised speaker classification. Meanwhile, a multi-view contrastive objective further promotes embedding consistency across noisy views while enhancing interspeaker separation. Experimental results on multiple noisecontaminated datasets demonstrate the effectiveness of the proposed framework across diverse noise conditions.",
+      "tags": [
+        "eess.AS"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Noise Disentanglement via Cross-Reconstruction for Noise-Robust Speaker Verification",
+      "url": "https://arxiv.org/abs/2612.01910v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "d63ca1428d5d93625daa2a63",
+      "context_id": "cbef65924dffaff5d5ac8716",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "limitation"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 1.4167,
+      "source": "zenodo",
+      "source_context_sha256": "1ca2577f672acbf9722fe837fcf14bb49b7647154dd3b1c0b0010c23e3160dc6",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "The EduMaster Challenge Online Quiz is a web-based learning and assessment platform developed to make knowledge evaluation more interactive, accessible, and engaging. The system enables learners to practise questions across academic and technical subjects through a structured quiz interface. Its core quiz workflow includes question presentation, answer selection, navigation, countdown timing, automatic submission on time expiry, score calculation, and result display. The project is intended to support self-assessment and placement preparation by bringing quiz practice together with learning-support features such as interview-oriented questions, flashcards, and structured notes. A leaderboard provides a competitive element by allowing participants to compare performance. The implementation described in the project report uses HTML for page structure, CSS for presentation, and JavaScript for client-side interaction and quiz logic. The system is evaluated through functional test cases covering login, quiz selection, answer capture, navigation, submission, timer expiry, unanswered questions, leaderboard updates, and repeated attempts. The reported tests indicate that the principal quiz operations work as expected. The paper presents the motivation, design, implementation approach, evaluation, current limitations, and possible extensions of EduMaster.",
+      "tags": [
+        "Online Quiz, Interactive Learning, Knowledge Assessment, JavaScript, Performance Evaluation, Intervi"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "EDUMASTER CHALLENGE: AN INTERACTIVE PLATFORM FOR LEARNING AND KNOWLEDGE ASSESSMENT",
+      "url": "https://zenodo.org/records/25128902"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "d014398f92d4d52153595c09",
+      "context_id": "747c75d5565d27f67ed29799",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "limitation"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 1.4167,
+      "source": "zenodo",
+      "source_context_sha256": "54584b918394982a639aee0358c3425e894c23c6624deeb02c731c18ddb1ce24",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "This record supports the revised study entitled &ldquo;Measurement-Architecture Effects on Transmission-Line Fault Classification under High Ground Resistance: A Group-Separated Evaluation&rdquo;. The study evaluates six phase-to-phase and double-line-to-ground fault classes (AB, BC, AC, ABG, BCG and ACG) on a simulated 154-kV, 100-km transmission line. The original dataset comprises 34,560 base scenarios. The primary physical-group and ground-resistance partition yields 12,960 eligible development scenarios and 5,184 eligible reserved-test scenarios. The revised evaluation distinguishes the original two-section topology from a common topology with a fixed intermediate measurement point. It examines four measurement architectures: SendOnly: sending-end measurements. SendRecv: sending-end and receiving-end measurements. FixedMid: terminal measurements and a fixed intermediate measurement at 50 km. AllPoints: terminal measurements and a fault-dependent intermediate measurement, serving as a measurement-rich reference rather than a strict performance upper bound. The evaluation includes direct six-class classifier comparisons, nominal and disturbed tests, previously unused signal-to-noise ratios, harmonic-only controls, threshold sensitivity and alternative nominal physical-group partitions. The simulations and classification procedures use MATLAB/Simulink R2016b, with additional Python-based numerical checks and figure preparation. The study is simulation-based and does not establish field or real-time protection performance. Version 2.0 extends the original study deposited as version 1.0 ( https://doi.org/10.5281/zenodo.21888729 ). This release includes the original reproducibility package, additional experimental results, trained classification models, simulation models, feature datasets, MATLAB source code, Python-based numerical verification scripts, and supporting table and figure data. The accompanying README and CHANGELOG files describe the package contents, reproduction instructions, methodological changes, and limitations.",
+      "tags": [
+        "transmission-line fault classification",
+        "measurement architecture",
+        "ground resistance",
+        "symmetrical components",
+        "support vector machine",
+        "random forest",
+        "fixed midpoint measurement",
+        "measurement disturbances",
+        "additive white Gaussian noise",
+        "channel timing offsets",
+        "group-separated validation",
+        "MATLAB/Simulink"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Dataset and Reproducibility Package for Measurement-Architecture Effects on Transmission-Line Fault Classification under High Ground Resistance: A Group-Separated Evaluation",
+      "url": "https://zenodo.org/records/25139605"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "8794da6e5f2d76d5e41391bc",
+      "context_id": "21cbc6330e63f0b33beeb377",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "limitation"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 1.4167,
+      "source": "zenodo",
+      "source_context_sha256": "343710fcfc3043a3aa3177c40de46050b55dacd1811a97ae903e35d85c31f276",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "This version presents one consolidated manuscript: From Context to Plasticity: A Three-Timescale Architecture for Persistent Memory and Recursive Online Learning. It combines the architecture paper, full notation, experiment plan, and safety and limitations material in one document. The work is a conceptual research proposal; it reports no experimental measurements and makes no claims of AGI, consciousness, human-level cognition, biological equivalence, or open-ended recursive self-improvement. The text distinguishes established components from the proposed synthesis and cites the related literature in the manuscript. The unfinished Functional Replay working draft and unrelated quantum and thermodynamics papers are not included in this consolidated manuscript. Earlier public files remain in Version 26.",
+      "tags": [],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "From Context to Plasticity: A Three-Timescale Architecture for Persistent Memory and Recursive Online Learning",
+      "url": "https://zenodo.org/records/25128490"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "b8707252fa1d224b3077987b",
+      "context_id": "8af3dd2cbca21eb1422f8d09",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::COUNTEREVIDENCE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [COUNTEREVIDENCE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "bias"
+      ],
+      "mirror_lens": "COUNTEREVIDENCE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 1.1667,
+      "source": "zenodo",
+      "source_context_sha256": "424df31367e0271d33078f354991c0f4cbb22c9da8c21ff28a52c787e2195158",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "Individuals evaluating their own work outputs, consumption choices, or aesthetic objects frequently suffer from self-endowment bias, halo effects, and sensory immersion, rendering critical flaw detection difficult without external feedback. Meanwhile, formal preference-elicitation methods (e.g., incentivized Becker&ndash;DeGroot&ndash;Marschak auctions or Best&ndash;Worst Scaling) impose excessive procedural friction for rapid everyday self-correction. Extending Mental Pricing Metacognition (MPM) and its bidirectional cost-constraint framework (MPM 2.0), this methodological note systematically proposes and contrasts two price-stress heuristics designed to rupture subjective illusions and induce analytical scrutiny within seconds: (1) The Benchmark-Doubling Method , tailored for evaluators capable of baseline MPM valuation or requiring precision refinement of critical deliverables, which pairs an honest baseline valuation with a doubled counterfactual target to activate prefactual thinking and marginal deficit attribution; and (2) The Tenfold Bargaining Critique Method , a zero-training heuristic for general users that bypasses baseline estimation entirely, captures an existing sticker price or default market reference price, and simulates a seller raising it tenfold&mdash;leveraging everyday bargaining instincts to trigger reason-based rejection and price&ndash;quality expectancy violation. This paper explicitly distinguishes the proposed buyer-side defect-finding and de-enchantment mechanism from supply-side \"10x offer expansion\" exercises in business literature. For high-arousal or highly immersive targets, we further introduce domain-rationalized carrier translations and a personally painful yet gender-neutral everyday financial/commitment escalation protocol to force a state shift from passive sensory absorption to active multidimensional evaluation. A practical workplace micro-case, ethical boundaries, scale-mismatch constraints, and a falsifiable experimental comparison design are presented.",
+      "tags": [
+        "Mental Pricing Metacognition",
+        "Pain of Paying",
+        "Benchmark Doubling",
+        "Tenfold Critique",
+        "Prefactual Thinking",
+        "Reason-Based Rejection",
+        "Expectancy Violation"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Dual-Path Price Stress Testing for Debiasing Self-Evaluation Filters: Benchmark Doubling and Tenfold Bargaining Critique in Mental Pricing Metacognition",
+      "url": "https://zenodo.org/records/25140575"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "043e4a9fdef0572968a3edf9",
+      "context_id": "e7c4c24cd3d0581496815791",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "ablation",
+        "baseline",
+        "benchmark",
+        "calibration",
+        "control"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 15.7917,
+      "source": "zenodo",
+      "source_context_sha256": "2766737133fa9f29f20ecbc8ff2530bf66536c4659181e31ac8bcea2fb4f6b06",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "HELIX Project, a Python prototype for webcam-based driver-fatigue monitoring using facial landmarks, signal processing, and a multi-process alert pipeline on commodity hardware. The reported measurements are used to assess feasibility of that end-to-end architecture, not to optimise a standalone detector or to claim clinical validation. HELIX integrates a low-cost electronic sensing chain, DSP-oriented signal conditioning, automatic per-driver calibration when baseline capture succeeds (with fixed-threshold fallback otherwise), explicit control-stability mechanisms (EMA-conditioned signals, a two-state state-space Kalman guard, fuzzy hold/confirmation, asymmetric hysteresis, and recovery gating), and a Supervision Layer for local logging and optional escalation in one CPU-only runtime. The emphasis is on implementation structure and measured prototype behaviour rather than classifier novelty. Accordingly, the evidence is distributed across non-interchangeable blocks: detector benchmarks, architectural ablation, live closed-loop sessions, deployment/resource observations, and repository-level unit/static verification. Ten live proof-of-concept sessions (ages 20&ndash;76) document end-to-end CPU-only operation at 7.5&ndash;30.3 FPS together with functioning staged alerting, observed non-chattering transitions, recovery behavior, and supervisory notification within the intended frontal operating envelope. Within the reported ablation, SLCP/OPTC shows the largest measured effect among the tested architectural layers, with Mirror-subset Recall dropping by 38.6 percentage points when removed. Detection-engine benchmarks provide subsystem evidence for the sensing and measurement chain: on the YawDD Mirror subset (N=319), which includes both calibrated and fallback cases, HELIX reaches 94.04% Accuracy and 91.00% F1; on CEW, a fixed-threshold EAR baseline yields 92.92% Accuracy and 94.78% Recall, illustrating the cost of operating without personalisation. The repository's security, forensic, fuzzy, adaptive-security, feedback, and UX paths are implemented and partly unit-tested, but were not revalidated in a new camera-integrated campaign. Taken together, these results are consistent with architectural feasibility within that envelope, but they do not constitute clinical validation, safety certification, production cybersecurity, or large-scale in-vehicle deployment evidence.",
+      "tags": [],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "HELIX: Multi-Process Webcam Driver-Fatigue Monitoring with Facial-Landmark Features, Fuzzy Logic, and State-Space Kalman Filtering",
+      "url": "https://zenodo.org/records/25107678"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "433c84ae180f85c913c26f1b",
+      "context_id": "19185d4753230f5cb6b0f55d",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "baseline",
+        "benchmark",
+        "replication"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 13.1667,
+      "source": "zenodo",
+      "source_context_sha256": "5877fb9ca462f6172aeb630d466d7fe755aeb1d8e969aa649b1f0274754ae674",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "Journal version. Corrected analysis window filter (rollback windows now count); adds explore-then-commit baseline, replication runs (logs/v5, logs/v6), host resource log and overhead benchmark.",
+      "tags": [],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "AdaptR4j: safe online adaptation of Resilience4j policies",
+      "url": "https://zenodo.org/records/25109586"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "f01efc764150a027e22be752",
+      "context_id": "ab57df19427cd460c97f16b6",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "benchmark",
+        "replication"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.8333,
+      "source": "zenodo",
+      "source_context_sha256": "86c597dcf98694e857e3d73d623a9e0f12dec370647a1424eca0d4c077170a0e",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "This research replication package accompanies the manuscript entitled &ldquo;Digital Access, Labour Productivity Catch-up and Structural Transformation: Policy Evidence from Japan and Thailand&rdquo; , prepared for submission to Japan and the World Economy (Elsevier). The study investigates the relationship between digital access, labour productivity catch-up and structural transformation in Japan and Thailand using secondary data from the World Bank&rsquo;s World Development Indicators (WDI) and the Economic Transformation Database (ETD). The analytical framework integrates comparative growth accounting, sectoral shift&ndash;share decomposition, exploratory econometric modelling, rolling-origin forecasting, bootstrap simulations and conditional economic policy scenarios. The empirical findings indicate that Thailand&rsquo;s labour productivity relative to Japan increased from 27.47% in 2000 to 45.08% in 2025. Cross-source sectoral decomposition for 2000&ndash;2018 reveals substantially larger within-sector productivity contributions in Thailand, whereas Japan&rsquo;s midpoint labour reallocation contribution remains sensitive to sectoral aggregation. Changes in internet use are not statistically significant at the 5% level across the reported main regression specifications. Historical-growth forecasts reduce mean absolute error by 13.72% relative to a constant-ratio benchmark. Conditional policy scenarios suggest that Thailand&rsquo;s labour productivity could reach between 42.89% and 53.66% of Japan&rsquo;s productivity level by 2030 under alternative growth assumptions. The study also reports 1,200,000 bootstrap simulation paths to examine forecasting uncertainty and sensitivity. Contents of the replication package: Original and processed secondary research data Sectoral productivity and shift&ndash;share decomposition results Econometric estimates and robustness diagnostics ARIMA, exponential smoothing and benchmark forecasting results Bootstrap simulation results and conditional policy scenarios Python computational code Publication-quality figures in PNG format Supplementary research materials README documentation, file mapping and SHA-256 checksums The package is designed to promote research transparency, computational reproducibility, open science and evidence-informed economic policymaking. It provides supporting materials for researchers, policymakers and academic institutions interested in digital transformation, human capital development, labour productivity and structural economic change in Asia. The reported accounting contributions, exploratory statistical associations and conditional forecasts should not be interpreted as identified causal policy effects. The redistribution and reuse of third-party source data remain subject to the original data providers&rsquo; applicable terms and conditions. Authors: Kwanruetai Boonyasana Faculty of Business Administration, Rajamangala University of Technology Phra Nakhon, Thailand. Suppanunta Romprasert (Corresponding Author) Faculty of Economics, Srinakharinwirot University, Thailand. Keywords: Digital access; Labour productivity; Productivity catch-up; Structural transformation; Digital economy; Economic policy; Shift&ndash;share decomposition; Econometric modelling; Forecasting; Japan; Thailand; Open science; Reproducibility. JEL Classification: O33, O47, J24, O53, C53.",
+      "tags": [],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Digital Access, Labour Productivity Catch-up and Structural Transformation: Policy Evidence from Japan and Thailand — Research Data, Computational Code and Replication Package",
+      "url": "https://zenodo.org/records/25140813"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "00ce31b8f8b9ae0706139cdd",
+      "context_id": "7765beba3efc262464b89688",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "control",
+        "replication"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.75,
+      "source": "zenodo",
+      "source_context_sha256": "e68a927a3ec3309b918e32a59a9a69223ea5eb5ee3afb1cfa9276b1fe04f224c",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "Annual and monthly Indonesian provincial banking panels (2014-2024) and Python scripts reproducing the tables and figures of the article \"MSME Credit and Branch Networks under Aceh's Sharia-Only Banking Mandate: Synthetic Control Evidence from Indonesian Provinces\", submitted to the Journal of Economic Studies (Manuscript ID JES-12-2026-1563). Source data are public statistics from the Financial Services Authority (OJK), Bank Indonesia and Statistics Indonesia (BPS). Funding: Doctoral Scholarship Program for Indonesian Lecturers (BPDDI), Center for Higher Education Funding and Assessment, Ministry of Higher Education, Science and Technology of the Republic of Indonesia, Grant 000491/PPAPT.1.2/BPI.07/09/2026.",
+      "tags": [
+        "Aceh",
+        "Qanun",
+        "Islamic banking",
+        "MSME credit",
+        "bank branches",
+        "synthetic control",
+        "Indonesia",
+        "replication"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Replication package for \"MSME Credit and Branch Networks under Aceh's Sharia-Only Banking Mandate: Synthetic Control Evidence from Indonesian Provinces\"",
+      "url": "https://zenodo.org/records/25127933"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "b8707252fa1d224b3077987b",
+      "context_id": "39ed970f43c8038d430c94a5",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "baseline",
+        "benchmark"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.7083,
+      "source": "zenodo",
+      "source_context_sha256": "ea75076d1f38f54d087a977afea9bf11fafa78fee2159f0dd6ead3162f755c55",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "Individuals evaluating their own work outputs, consumption choices, or aesthetic objects frequently suffer from self-endowment bias, halo effects, and sensory immersion, rendering critical flaw detection difficult without external feedback. Meanwhile, formal preference-elicitation methods (e.g., incentivized Becker&ndash;DeGroot&ndash;Marschak auctions or Best&ndash;Worst Scaling) impose excessive procedural friction for rapid everyday self-correction. Extending Mental Pricing Metacognition (MPM) and its bidirectional cost-constraint framework (MPM 2.0), this methodological note systematically proposes and contrasts two price-stress heuristics designed to rupture subjective illusions and induce analytical scrutiny within seconds: (1) The Benchmark-Doubling Method , tailored for evaluators capable of baseline MPM valuation or requiring precision refinement of critical deliverables, which pairs an honest baseline valuation with a doubled counterfactual target to activate prefactual thinking and marginal deficit attribution; and (2) The Tenfold Bargaining Critique Method , a zero-training heuristic for general users that bypasses baseline estimation entirely, captures an existing sticker price or default market reference price, and simulates a seller raising it tenfold&mdash;leveraging everyday bargaining instincts to trigger reason-based rejection and price&ndash;quality expectancy violation. This paper explicitly distinguishes the proposed buyer-side defect-finding and de-enchantment mechanism from supply-side \"10x offer expansion\" exercises in business literature. For high-arousal or highly immersive targets, we further introduce domain-rationalized carrier translations and a personally painful yet gender-neutral everyday financial/commitment escalation protocol to force a state shift from passive sensory absorption to active multidimensional evaluation. A practical workplace micro-case, ethical boundaries, scale-mismatch constraints, and a falsifiable experimental comparison design are presented.",
+      "tags": [
+        "Mental Pricing Metacognition",
+        "Pain of Paying",
+        "Benchmark Doubling",
+        "Tenfold Critique",
+        "Prefactual Thinking",
+        "Reason-Based Rejection",
+        "Expectancy Violation"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Dual-Path Price Stress Testing for Debiasing Self-Evaluation Filters: Benchmark Doubling and Tenfold Bargaining Critique in Mental Pricing Metacognition",
+      "url": "https://zenodo.org/records/25140575"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "02ec1cca07f0f104d61a878e",
+      "context_id": "c89803e0ab081d04040cac25",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "benchmark",
+        "control"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.6667,
+      "source": "zenodo",
+      "source_context_sha256": "ea255e74a2d58002fd09febc907404a55638cd85614219d96e9217a1cd957625",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "Code, curated laboratory record and data for: K. Moutselos and I. Maglogiannis, \"Decomposing Benchmark Performance of an Adapted Diffusion Foundation Model for Histopathology Artifact Detection\" (submitted to the Journal of Medical Imaging). Independent analysis. Not affiliated with the authors of DiffusionQC (Wang et al., ISBI 2026); the code is the authors' own reconstruction and analysis pipeline, not a reference implementation. Contents: code.zip (46 files, byte-identical to the authors' private repository at the freeze commit; sha256 in MANIFEST.tsv), the curated laboratory record (LABORATORY_RECORD.md), declarations.tsv (every declared prediction with declaration and result commits from the authors' private version control &mdash; the authors' record, not an external timestamp; full history available to the editor on request), and four data tarballs (evaluation outputs and masks; adapters of models M and K; reconstruction-error heatmaps behind every reported number, including the six published configurations of the companion study). See README.md and DATA.tsv. Licences: code MIT (LICENSE); record and data CC BY-NC 4.0 (changed from CC BY 4.0 on 13 October 2026; LICENSE_RECORD.md predates this change and is superseded by it). The adapters of models M and K were trained with conditioning derived from UNI2-h (MahmoodLab, CC-BY-NC-ND 4.0); under the UNI2-h terms they are derivatives of that model and may be used only for non-commercial, academic research. Third-party material (TCGA slides, AIRAQC annotations, GrandQC masks, SlideInspect images, UNI2-h) is not redistributed. Version 1.1.0 (journal revision). Adds code_v1.1.zip, data_E_v1.1_results.tar.gz and data_F_heatmaps_noise_draws.tar (the GrandQC rescore under the candidate scored region and its two components, the six-draw noise variation, and the revised figures), and extends README.md, MANIFEST.tsv, DATA.tsv, declarations.tsv and LABORATORY_RECORD.md (their v1.0 text unchanged; new rows and entries appended). See README.md, section \"v1.1 additions\". Version 1.0 remains available as 10.5281/zenodo.22923046.",
+      "tags": [
+        "computational pathology",
+        "artifact detection",
+        "quality control",
+        "diffusion models",
+        "benchmark validity",
+        "whole-slide imaging",
+        "pre-registration"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "score-anatomy-diffusionqc: code, laboratory record and data for \"Decomposing Benchmark Performance of an Adapted Diffusion Foundation Model for Histopathology Artifact Detection\"",
+      "url": "https://zenodo.org/records/25128267"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "8a6e30278e4894fadcee8198",
+      "context_id": "c54a53a248aa32f030061509",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "benchmark",
+        "control"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.6667,
+      "source": "arxiv",
+      "source_context_sha256": "3e24da2b93edf81e3db47ad69830855b2e7dded37962282e9200b4986b9bc094",
+      "source_published": "2026-11-27T18:28:04Z",
+      "source_updated": "2026-11-27T18:28:04Z",
+      "summary": "Unsupervised audio source separation via Mixture Invariant Training (MixIT) enables training on unlabeled acoustic mixtures, but lacks semantic grounding and is vulnerable to over-separation. Conversely, text-conditional source separation achieves strong semantic control but requires supervised single-source audio-text pairs and manual text prompts at inference. In this work, we propose latent MixIT, a prompt-free, mixture-supervised framework for learning source-specific semantic embeddings directly from audio mixtures. By extending the standard waveform MixIT objective to a pre-trained audio embedding space, our method learns latent source representations without requiring isolated source signals. When combined with an audio-domain separation objective, latent MixIT reduces over-separation and improves separation across multiple architectures. We further introduce the FUSS Retrieval Benchmark for source aware zero-shot audio-text retrieval and show that the learned source embeddings support strong single-pass performance, closing much of the gap to oracle embeddings from ground-truth sources and clearly surpassing unsupervised embeddings on low-energy sources.",
+      "tags": [
+        "cs.SD",
+        "eess.AS"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Semantic Sound Separation with Latent Mixture Invariant Training",
+      "url": "https://arxiv.org/abs/2611.37874v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "0e2739a3458a9929e3e18025",
+      "context_id": "a40cec69eb1603e186fcd594",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "benchmark",
+        "control"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.6667,
+      "source": "arxiv",
+      "source_context_sha256": "b0999cd52983171cb67d448ab8156ef25800205a1bfa4e8fae771611382a3690",
+      "source_published": "2026-11-28T13:23:53Z",
+      "source_updated": "2026-11-28T13:23:53Z",
+      "summary": "Estimating the biomass of dolphins is an essential tool for assessing the health of the marine environment. For long-term analysis, biomass can be evaluated by processing dolphin whistles. However, these whistles often overlap in time, so that a pod of dolphins can generate hundreds of whistles. As a result, it is challenging to estimate the number of dolphins. We present the first unsupervised clustering approach for source separation of dolphin whistles within a small pod of around 10 individuals. Rather than relying on the structure of the signal, our clustering method leverages the spatial separation as reflected in the reception geometry and propagation paths. Specifically, we consider the bearing angle, the time difference of arrival, and the slant delay. The algorithm first performs clustering by fitting a local mixture model to the channel features within short buffers. These buffers are then clustered using the Hungarian assignment framework to maintain consistent source labels over time. Finally, candidate labels for each whistle are fused using a voting system. Our method requires neither a signature-whistle catalog nor species prior and uses only a single user-defined parameter. Our approach scales nearly linearly with the number of whistles, making it suitable for long-term passive acoustic monitoring. Results from the simulations as well as a controlled sea experiment demonstrate a favorable F1-score compared to benchmark clustering schemes, with robustness across motion patterns, measurement noise levels and scalability for the number of sources. Demonstration is also given for real dolphin recordings.",
+      "tags": [
+        "cs.SD",
+        "eess.AS",
+        "eess.SP"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Unsupervised Spatiotemporal Source Separation of Dolphin Whistles in Passive Acoustic Monitoring",
+      "url": "https://arxiv.org/abs/2611.38815v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "e914b4e59ebee84a2c42077b",
+      "context_id": "22e49d288a212f455e4f0fdf",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "benchmark",
+        "control"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.6667,
+      "source": "arxiv",
+      "source_context_sha256": "9ca796941cb28797c2cafa70736b50a391d7e21c08cbda8771fae8452527875e",
+      "source_published": "2026-12-08T16:06:55Z",
+      "source_updated": "2026-12-08T16:06:55Z",
+      "summary": "Commercial music source-separation services are widely used for vocal isolation and instrumental extraction, yet standardized evaluations of their performance remain limited. This study presents a developer-conducted comparison of NeuralSound and Moises using all 50 recordings from the MUSDB18-HQ test set in a two-stem vocals/accompaniment setting. Both services processed identical, unmodified mixtures, and their outputs were evaluated using SI-SDR, SI-SIR, SI-SAR, BSS Eval v4, global SDR, spectral distances, and CLAP-based Fréchet Audio Distance (FAD). Statistical comparisons employed paired Wilcoxon signed-rank tests with Holm correction and bootstrap confidence intervals. NeuralSound achieved higher scores on most objective metrics, with median paired SI-SDR improvements of 0.51 dB for vocals (95% CI: [0.31, 0.67]; 39/50 tracks) and 0.96 dB for accompaniment (95% CI: [0.70, 1.31]; 43/50 tracks). BSS Eval SDR and CLAP-FAD also favoured NeuralSound on both stems. However, A-weighted mel-spectral distance and residual levels during vocal-free passages showed no significant differences, while Moises performed better on individual tracks by up to 6.4 dB in vocal SI-SDR. Overall, NeuralSound demonstrated a modest but consistent objective advantage under the tested conditions, although perceptual superiority remains unverified. Disclosure: this comparison was conducted by NeuralSound, which has a commercial interest in the results; independent verification is encouraged.",
+      "tags": [
+        "cs.AI",
+        "cs.SD"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "A Controlled Benchmark of NeuralSound and Moises for Two-Stem Music Source Separation",
+      "url": "https://arxiv.org/abs/2612.13797v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "6913c5c5f3d62053547162c1",
+      "context_id": "e11a8d20132a8e7af21490b1",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "baseline",
+        "control"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 8.625,
+      "source": "zenodo",
+      "source_context_sha256": "8d9ae32d3817eee0eab0c9e8c85f3a45dbfeb95304ff0c4f49cb945dea9b6b6c",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "The convergence of brain&ndash;computer interfaces (BCIs) and neurohaptics represents a transformative frontier in nanoneuroscience, advancing beyond traditional biomimetic systems toward quantum-secured neurotechnology frameworks. Traditional BCIs often operate within centralized computational structures, rendering high-level neural telemetry vulnerable to adversarial interception or malicious logic injection. To address these vulnerabilities, this paper introduces a cloud-based, decentralized motor intent execution framework, defining a secure neurohaptic remote actuation architecture for telekinesis avatar systems. At the hardware level, we evaluate a niobium&ndash;carbon substrate utilizing an sp&sup3;-hybridized diamond matrix optimized for the intrinsic functional geometry of neural tissue. By integrating niobium-based superconducting Josephson junctions with carbon nanostructures, the proposed framework captures the Berry phase shifts of neural intent, achieving high-fidelity signal acquisition grounded in the endogenous electrophysiological foundations of the nervous system. This hardware&ndash;software co-design safeguards the neural transmission pipeline and shields the human-in-the-loop teleoperation via a peer-to-peer (P2P) quantum-resistant cryptographic protocol. This open-source automation platform leverages a decentralized blockchain infrastructure, maintaining verifiable visibility through real-time cryptographic handshake verification and a transparent branching protocol to preserve data integrity and immutable provenance. A comprehensive case study validates this framework through a remote avatar actuation system integrating unmanned aerial vehicles (UAVs) and humanoid robotics. Utilizing high-fidelity EEG signals, we solve the Schr&ouml;dinger&ndash;Langevin equation to map neural intent onto kinematic degrees of freedom (DoF) under ultra-low latency constraints. Empirical evaluation demonstrates that the deployment of deep learning models under this secure framework&mdash;supporting JAX, PyTorch, and TensorFlow&mdash;yields robust motor intent classification accuracy across critical flight and robotic navigation trajectories. Ultimately, this work establishes the foundational cybersecurity, distributed mobile computing, and advanced nanomaterials baseline for robust, non-line-of-sight avatar actuation, bridging the gap between raw neural telemetry and secure, distributed device control.",
+      "tags": [],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Brain Cybersecurity for Nanorobot Telekinesis Avatar",
+      "url": "https://zenodo.org/records/25108051"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "362c41437c330a86f1966f30",
+      "context_id": "87374fcc14a4a241f4cf562b",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "calibration",
+        "replication"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.9167,
+      "source": "zenodo",
+      "source_context_sha256": "b915be89761087282f4fb1f2c40123b647f5d900cc7b80b992768e114b429854",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "Replication code, data and result files for the article 'GLS Point-Optimal Unit Root Tests in Finite Samples: Why Level Shifts Matter' (submitted for publication) and its Supplementary Material. The package reproduces the paper one section at a time, with eight section scripts: replicate_sec_2_3.py, replicate_sec_4.py, replicate_sec_5.py and replicate_sec_6.py for Sections 2-6 of the article, replicate_sup_S1.py, replicate_sup_S2.py, replicate_sup_S3.py and replicate_sup_S4.py for Sections S1-S4 of the supplement, and replicate_all.py, which runs every step of the eight once. By default (the quick mode, about 25 minutes for every section) a script recomputes the exact results and the small simulations, compares them with the result files in reference/ (byte for byte, or within the tolerance each step states, 1e-9 relative for most files), runs the first replications of most long simulations with their seeds and compares them with small reference files, draws from what it recomputes the figures among its steps (the article prints two; replicate_all.py draws both) and compares their data with reference/; the scripts of Section 6 and Section S4 of the supplement, and replicate_all.py, render Table 4 and the other tables of the application from reference/. With --full --yes it regenerates every simulation of the section from the recorded seeds and compares it with reference/; without --yes it prints the plan and the estimated time (about 18.3 hours for every section at 8 worker processes) and runs nothing. The code is in mlb/: the Numba-compiled kernel (GLS detrending with level shifts, the M statistics P_T, MZ_t, MZ_alpha, MSB and MPT, the MAIC lag), the exact power envelope in finite samples and its limit, one module per computation, and a Python port of the robust level-shift tests of Harvey, Leybourne and Taylor (2010) and Carrion-i-Silvestre and Gadea (2023). mlb/lb_tests.py computes P_T and the other M statistics on any series with known break dates, and python -m model_lb applies MZ_t and P_T under Model LB to a user's own series and prints one row of Table 4. requirements.txt lists the exact library versions that computed the results (Python 3.12). The data are derived from public sources (BIS exchange rates, World Bank consumer prices, crisis years from the Jordà-Schularick-Taylor Macrohistory Database, which is not redistributed); inputs/DATA_TERMS.md gives their sources and terms. Version 4.0.0 reproduces this paper; the earlier versions in the archive, 1.0.1 to 2.0.1, do not. The concept DOI 10.5281/zenodo.21229773 resolves to the latest version.",
+      "tags": [
+        "unit root tests",
+        "level shifts",
+        "point-optimal tests",
+        "GLS detrending",
+        "finite-sample calibration",
+        "power envelope",
+        "real exchange rates",
+        "purchasing power parity",
+        "half-life",
+        "Monte Carlo"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Replication package: GLS Point-Optimal Unit Root Tests in Finite Samples: Why Level Shifts Matter",
+      "url": "https://zenodo.org/records/25140952"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "4fbaa134f2529b2ebcd1b5ea",
+      "context_id": "0d7f41eb8051dac4322cd186",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "benchmark",
+        "calibration"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.8333,
+      "source": "zenodo",
+      "source_context_sha256": "49282840506d20cae14dccfb7782620e558b4e5fdf1bd3bf85486789663a28c9",
+      "source_published": "2026-12-11",
+      "source_updated": "",
+      "summary": "This record accompanies the Water Resources Research manuscript &ldquo;National-Scale Daily Hydrological Modeling Under Active Water Management Across China: Sequential Calibration and Flow-Regime Alterations.&rdquo; It includes daily discharge simulated by CWatM_CN at 412 gauges for 2006&ndash;2019, discharge series extracted from benchmark products at matched gauges, and spatial layers for calibration units, river basins, and routing connections. The workflow archive contains the core code for automated upstream-to-downstream sequential calibration, with the Huai River basin as a worked example. It also includes code for delineating calibration units and screening parameters by sensitivity. The README and archive documentation describe the inputs, how to run the workflows, and the applicable terms of use.",
+      "tags": [],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "CWatM_CN: Simulated Daily River Discharge at Gauges, Calibration Workflows, and Spatial Data for Mainland China",
+      "url": "https://zenodo.org/records/25092350"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "d756e3c5c8c9a0210fdc135c",
+      "context_id": "d41893050c2c3b87ce404a01",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "identifiability",
+        "inverse"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.9167,
+      "source": "zenodo",
+      "source_context_sha256": "b2da107f4ba2c9654952f993d00282b24e10cbc13ea983790277cccc248188bc",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "&nbsp;In Companion Paper I, we proved that all-finite-domain partial-scope causal identifiability ($\\mathrm{PGIdentifiable}$) on arbitrary semi-Markovian ADMGs reduces unconditionally to hypergraph tensor-network entailment ($\\mathrm{HyperTNEntailsK}$): whether two finite-dimensional tensor families agreeing on partial contractions must share the same full contraction across all finite leg dimensions. Here we develop the proof-theoretic, quantitative, field-theoretic, and computability theory of this problem via machine-checked Lean 4 proofs (155 modules, 44,435 theorems, zero sorrys), dimension-free operator proofs, and exact-arithmetic certificates. In Part I, we analyze the subtraction-free fixed-leg $\\{1\\}$-inverse calculus $\\mathrm{GenInvTNEq}$ atop a 12-level hierarchy and an infinite bounded-arity hierarchy; compile complete families including all $512{,}530$ $\\Theta(2,2,2)$, all $2^{32}$ 4-arm $\\Theta$, all $24{,}770$ crossing $C_3\\vee C_4$, 15-wire $K_6$ $\\mathbb{R}P^2$ (340 steps from 5 faces), Fano $F_7$, and Non-Fano $F_7^-$; and prove a Finite Regular Semigroup No-Go Theorem plus all-depth incompleteness of the square-zero trace rule via an infinite regular Boolean semigroup $\\mathcal{S}\\subseteq\\mathcal{B}(\\mathbb{N})$. In Part II, we chart sharp cutoffs and jumps ($2\\to 3\\to 4\\to 8$, No-Width-3 Spectral Gap, Borromean $Q_8$ and $2^{m-1}$, Baer Collapse), exhibit $\\mathbb{R}/\\mathbb{C}/\\mathbb{Q}(i)$ gaps and the first connected characteristic-$2$ separator via the Frobenius Trace Bridge, prove universal one-sided 3-arm decidability, and build a 3-Cycle Boolean-Cube Slofstra LCS Compiler proving that $\\mathrm{HyperTNEntailsK}$ ($\\mathbb{Q},\\mathbb{R},\\mathbb{C}$) and $\\mathrm{PGIdentifiable}$ are $\\Pi_1^0$-complete (undecidable) already at planar treewidth 2, ruling out any computable cutoff and any complete sound r.e. proof system.",
+      "tags": [
+        "causal identifiability",
+        "tensor networks",
+        "undecidability",
+        "Godel incompleteness",
+        "Slofstra linear constraint systems",
+        "von Neumann regular",
+        "formal verification"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Partial-Scope Causal Identifiability II: Fixed-Leg Generalized-Inverse Calculi, Dimension Cutoffs, Field Separations, and Treewidth-2 $\\Pi_1^0$-Completeness",
+      "url": "https://zenodo.org/records/25108249"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "b5e1d4566973346a3feb479b",
+      "context_id": "b94fc9a394d7c53e9ca8b65d",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "reconstruction",
+        "recovery"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.9167,
+      "source": "arxiv",
+      "source_context_sha256": "a7b8c091d5ecb09bbcabe9349d2c4a41c911ae970a15e1401fbef36d8d4a29c6",
+      "source_published": "2026-12-10T05:21:30Z",
+      "source_updated": "2026-12-10T05:21:30Z",
+      "summary": "Film editing breaks continuous camera motion, visual overlap, and complete scene coverage, making conventional 3D reconstruction difficult. However, films do not skip information at random. Through shot selection, editing, and narrative, they deliberately organize limited observations, allowing viewers to understand space and events even without the full image. Reconstructing this space requires semantic interpretation alongside geometric inference. We present Film2World, a framework in which semantic world modeling and geometric reconstruction guide each other to build a shared world of scene geometry, human motion, and cameras from films. A vision-language model (VLM) builds an initial programmable world through rendering and comparison, using per-shot camera trajectories and intrinsics from geometric reconstruction. Two complementary paths connect this world with image evidence. The object-based path uses shared object identities to select shots for incremental joint reconstruction and verify their alignment. The setting-based path binds structural directions in the images to the shared world, providing constraints on camera orientation. These geometric measurements restrict subsequent VLM refinement to unconstrained camera degrees of freedom, preserving measured intra-group camera relationships by construction. Aligned point clouds provide observed detail, while incremental video inpainting fills gaps and integrates the 3D points into the shared world. Evaluation against film observations and real filming locations demonstrates coherent recovery of geometry and spatial relationships.",
+      "tags": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Film2World: Reconstructing Worlds from Edited Films through Semantic and Geometric Reasoning",
+      "url": "https://arxiv.org/abs/2612.16144v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "b6ca80cfbc9ccb6b663291eb",
+      "context_id": "b8acc656d78b9e51ded474c5",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inverse problem"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.9167,
+      "source": "arxiv",
+      "source_context_sha256": "9cc85c4acb2d9284a1b5651303f50476aabcd0dcb13aa06287893dfcfee264c1",
+      "source_published": "2026-12-10T12:31:44Z",
+      "source_updated": "2026-12-10T12:31:44Z",
+      "summary": "Seismic processing encompasses diverse tasks, yet existing learning-based approaches are typically trained for individual processing objectives. We propose SeisFlow, a reusable generative-prior framework that formulates these tasks as a common inverse problem: recovering an ideal, clean, broadband seismic wavefield from task-specific observations. SeisFlow learns a single Flow Matching prior from clean, full-band, and complete physics-based synthetic seismic wavefields and adapts it to different tasks through inference-time observation operators without retraining. We introduce Jacobian-based measurement guidance to propagate observation constraints through the learned generative mapping, enabling localized or ambiguous measurements to influence the evolving wavefield beyond their direct observation locations. We demonstrate the same pretrained model on five tasks: interpolation, low-frequency extrapolation, denoising, ground-roll attenuation, and diffraction separation. Experiments include extremely sparse observations, severe contamination, and transfer to four unseen synthetic datasets and four field datasets without task- or dataset-specific retraining. Results show that the learned prior provides meaningful structural information from incomplete, contaminated, or mixed observations while remaining transferable across diverse seismic datasets. Failure under extremely sparse field observations highlights the importance of prior coverage and observation information. SeisFlow provides a prototype for a scalable seismic generative foundation model in which a broadly learned prior is trained once and adapted to diverse processing tasks and observations at inference time.",
+      "tags": [
+        "physics.geo-ph"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "SeisFlow: A Reusable Generative-Prior Framework for Unified Seismic Processing",
+      "url": "https://arxiv.org/abs/2612.16654v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "c545873fb1f862ffc2ac8884",
+      "context_id": "b3cac79edff915e24f9f2e63",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inverse problem"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.9167,
+      "source": "zenodo",
+      "source_context_sha256": "52620d70ba44405c3e07de87c3c513d6532afa9c990f17b983b7c4d1d12dbf9b",
+      "source_published": "2026-12-11",
+      "source_updated": "",
+      "summary": "Dataset, hybrid X-ray reflectivity (XRR) fitting skill (declarative instrument preset, deterministic skill tools, and diagnostic procedure), benchmark scripts, selected fit projects, and language-model session transcripts accompanying &quot;Engineering a hybrid domain skill for X-ray reflectivity curve fitting with large language model agents&quot;. Includes all 16 synthetic ground-truth tasks (R01-R16), 4 held-out reactive multilayer tasks (H01-H04), 6 newly released measured Cu K-alpha XRR scans and locked expert reference fits (Ru/C-1 and W/B4C-1 through W/B4C-5; Ru-1 and Ru/C-2 through Ru/C-6 are archived in the companion dataset Penkov et al., arXiv:2609.12796), frozen procedure Version 6.0 (308 main trials) and cleaned phase-blinded Version 6.1 (H01-H04 extension), preset, all 308 selected fit projects, and all 224 sanitized LLM session transcripts.",
+      "tags": [
+        "X-ray reflectivity",
+        "agent skill",
+        "periodic multilayer mirror",
+        "large language model",
+        "self-hosted inference",
+        "inverse problem",
+        "deterministic verification",
+        "X-Ray Calc"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Synthetic benchmark corpus, measured X-ray reflectivity scans, hybrid fitting skill, deterministic skill tools, and trial records for XRR curve fitting with LLM agents",
+      "url": "https://zenodo.org/records/25078808"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "d17300621225f75019adceee",
+      "context_id": "8770b136476217986714a4c5",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inverse problem"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.9167,
+      "source": "arxiv",
+      "source_context_sha256": "dffea56e01c22de77abf4f12c0eaab6fb894e3bc40b8ccb73f0aad3287b02942",
+      "source_published": "2026-12-10T18:35:09Z",
+      "source_updated": "2026-12-10T18:35:09Z",
+      "summary": "We study the problem of decomposing a single audio recording into the latent factors that produced it: the dry audio of each source and the room impulse response (RIR) through which it reaches the listener. Existing methods tackle pieces of this problem in isolation, focusing on RIR estimation, audio source separation, or dereverberation, typically under single-source assumptions. We instead pose it as a single inverse problem and present ASCEND, a diffusion-based framework that recovers all components jointly. Our key idea is that a correct decomposition, when re-rendered through the known acoustic forward model, must reproduce the input mixture. We turn this into an inference-time signal via consistency-guided sampling for both diffusion and flow matching: at every sampling step, we re-render the current estimates, measure the mismatch with the input, and use its gradient to guide sampling. We use a transformer model with attention that operates both within and across audio source streams. On large-scale simulated benchmarks, ASCEND outperforms task-specific baselines on RIR estimation and dry-source extraction, with gains that transfer zero-shot to real-world recordings.",
+      "tags": [
+        "cs.SD",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Learning Acoustic Scene Decomposition",
+      "url": "https://arxiv.org/abs/2612.17263v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "dcd60f9c9c4087ae0c4165f3",
+      "context_id": "70565320c8e63e0c3db8db31",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "inverse problem"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.9167,
+      "source": "arxiv",
+      "source_context_sha256": "955d579a84ff7151b9faf0260d88629aa016ae312c6fe0df59d5d2e145116dc0",
+      "source_published": "2026-12-09T17:06:02Z",
+      "source_updated": "2026-12-09T17:06:02Z",
+      "summary": "A novel approach to the construction of neural network based multi factor computational models is presented for calculating and predicting the detonation velocity of high energy materials using experimental data and quantum chemical molecular descriptors (direct problem), as well as for predicting molecular structures that yield a specified detonation velocity (inverse problem). A method of neural network successive approximations is proposed that mitigates random errors in experimental data and improves the quality of network based multi factor computational models. The significance of various molecular descriptors in building network based multi factor computational models is analyzed. The models are constructed using a dataset of 107 experimental detonation velocity measurements for 41 high energy compounds, with detonation velocities ranging from 1.5 to 9.1 km/s. The results show that the neural network successive approximations method significantly reduces the calculation and prediction error compared to a single neural network, and for inverse problems it enables the determination of structural descriptors corresponding to a specified detonation velocity. This work is primarily methodological in nature.",
+      "tags": [
+        "physics.chem-ph"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Detonation Modeling of High-Energy Materials: Integration of Experimental Data, Quantum-Chemical Calculations, and Neural Networks",
+      "url": "https://arxiv.org/abs/2612.15312v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "95ac4cddb1240a94df4d44a0",
+      "context_id": "de130157366cf4c9cb7fc65d",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "bidirectional",
+        "reverse"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.8333,
+      "source": "zenodo",
+      "source_context_sha256": "453eea58da9bf4f7e17a3147411b4321e6b6768d4ffd7b658b6e466bdf7bd48b",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "Cyclic base–exponent chains can be tested for closure at any prescribed first power and length by a complete finite search. The conditions are \\[ x_i^{y_i}=y_{i+1}^{x_{i+1}}\\quad(i\\bmod k), \\] with integers \\(x_i,y_i&gt;1\\), \\(x_i^{y_i}\\ne y_i^{x_i}\\) at every position, and pairwise distinct unordered labels \\(\\{x_i,y_i\\}\\). The method fixes an initial power \\(W&gt;1\\) and an integer \\(k&gt;1\\); it imposes no guessed bound on the intermediate integers. Write \\(W=B^E\\) uniquely, with \\(B&gt;1\\) not a proper perfect power. The integer \\(E\\ge1\\) is the gcd of the positive exponents in the prime factorization of \\(W\\). Every representation \\(W=y^x\\), with \\(x,y&gt;1\\), is given by \\[ h\\mid E,\\quad 1\\le h&lt;E,\\qquad x=E/h,\\qquad y=B^h. \\] If \\(E/h=C^t\\) is itself in maximal-power form, swapping base and exponent gives the exact state transition \\[ (B,E)\\longmapsto(C,tB^h), \\qquad\\hbox{edge label }\\{E/h,B^h\\}. \\] Equal source and destination states are discarded. Reversing an edge has the same unordered label. A state with \\(E=1\\) has no candidates; in general there are at most \\(\\tau(E)-1\\), where \\(\\tau(E)\\) is the number of positive divisors of \\(E\\). Each expansion requires divisor enumeration, maximal-power factorization of \\(E/h\\), and computation of \\(B^h\\), but not the much larger literal value \\((E/h)^{B^h}\\). Enumerate all walks from the prescribed state of lengths \\(\\lfloor k/2\\rfloor\\) and \\(\\lceil k/2\\rceil\\), with no repeated label within either walk. A legal closed chain exists exactly when two such walks have the same endpoint and disjoint label sets. Reverse the second walk and concatenate. Finite branching and fixed depth prove termination. To complete a legal prescribed prefix, expand from its endpoint for the remaining length, exclude its used labels, and test the prescribed return. Repeated power states are permitted by the original question; requiring distinct states adds a separate simple-cycle condition. No polynomial bit-cost or uniform numerical-height bound is asserted. The arithmetic filters are also explicit. Write \\(x_i=A_i^{r_i}\\) with primitive \\(A_i&gt;1\\). Chaining forces \\(y_i=A_{i-1}^{s_i}\\) for positive integers \\(s_i\\), and the exact closure equations become \\[ r_i A_{i-1}^{s_i}=s_{i+1}A_{i+1}^{r_{i+1}}. \\] For every prime \\(p\\), where \\(\\nu_p\\) denotes prime valuation, this is equivalent to \\[ \\nu_p(r_i)-\\nu_p(s_{i+1}) =r_{i+1}\\nu_p(A_{i+1})-s_i\\nu_p(A_{i-1}). \\] In particular, \\[ \\sum_i(r_i-s_{i+1})\\nu_p(A_i) =\\sum_i\\nu_p(r_i)-\\sum_i\\nu_p(s_i). \\] The individual equations, together with the loop and label restrictions, suffice for closure; the last aggregate is only a necessary preliminary filter. No legal two-step chain exists at any root. Writing its two ordered labels as \\((A^u,B^v)\\) and \\((B^w,A^z)\\) gives \\[ uB^v=zB^w,\\qquad wA^z=vA^u. \\] If \\(u=z\\), the labels repeat. Otherwise reverse the choice of representations so that \\(d=u-z&gt;0\\) and \\(e=w-v&gt;0\\). Then \\[ d=z(B^e-1)\\ge B^e-1\\ge e,\\qquad e=v(A^d-1)\\ge A^d-1\\ge d. \\] Equality throughout forces \\(A=B=2\\) and \\(d=e=z=v=1\\), producing the repeated invariant label \\(\\{2,4\\}\\), which is forbidden. The method recovers the posted five-edge example through the states \\[ (2,18),\\ (2,512),\\ (2,1536),\\ (2,72),\\ (6,8),\\ (2,18), \\] with distinct labels \\[ \\{2,512\\},\\{64,256\\},\\{8,512\\},\\{4,36\\},\\{6,8\\}. \\] This example, the five- and twelve-term families, and Vepir and Piezas's factorization-based constructive search are antecedents. MengMath's length-three analysis also supplies an exact closure equation in restricted parameters. Maximal-power uniqueness and bidirectional search are standard ingredients; the guarantee here is the complete rooted criterion at arbitrary specified length, its all-prime constraints and the all-root two-step exclusion. The separate global infinitude claim at every \\(k&gt;5\\), and equal-sum identities without termwise chaining, remain outside this result. The original questions and the precise answers are as fol",
+      "tags": [
+        "perfect powers",
+        "Diophantine chains",
+        "exact closure",
+        "divisor graphs",
+        "valuation constraints"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Exact rooted closure of cyclic base-exponent chains",
+      "url": "https://zenodo.org/records/25141328"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "cc8d685464714e54800f06c9",
+      "context_id": "a844aebf3d2e506d41a6542b",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "baseline",
+        "calibration"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.7917,
+      "source": "zenodo",
+      "source_context_sha256": "920a50ed4514716475b88bb9fa8ccfb1a4256caf546ddf22d8e8aec9eadb09ce",
+      "source_published": "2026-12-13",
+      "source_updated": "",
+      "summary": "This deposit accompanies the manuscript \"A provenance-first architecture for clinical acoustic voice analysis\" (PhonaLab platform). It contains the provenance and adjudication evidence behind the reference-value audit reported in the paper, and nothing else &mdash; no source code, implementation details, patient data, or audio. Contents: &nbsp;citation-register-public.yaml &mdash; the citation register: one entry per user-facing reference value (measure &times; threshold role &times; language) with its source, source pipeline (software, version, settings, speech task, language), measure kind, compatibility class, baseline citation status, disposition, and a short adjudication note. The header defines the fields, the compatibility rule, and the classes. audit-public.csv &mdash; the same register as a table (71 rows; the 23 rows with in_baseline and rendered both true are the audited baseline population). audit-summary.txt &mdash; counts derived from the register (baseline population by class, disposition, source status, and citation status; currently displayed values by class and measure kind). README.md &mdash; manifest mapping each file to its place in the manuscript, plus notes and license. Baseline release audited: 2026-07-17. The PVQD recordings referenced by the internal calibrations are not redistributed here; they are identified by their public file identifiers.",
+      "tags": [
+        "acoustic voice analysis",
+        "voice quality",
+        "clinical software",
+        "provenance",
+        "reference values"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Reference-value provenance audit and citation register for PhonaLab, a clinical acoustic voice analysis platform",
+      "url": "https://zenodo.org/records/25140448"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "55335b241d1389574bd28e12",
+      "context_id": "44669ba3f1f60af5eb42f0ba",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "calibration",
+        "control"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.75,
+      "source": "arxiv",
+      "source_context_sha256": "9b4bc9b1cd9d2296132ea80d858d8f535312f3a7818a7eb458d41909285a85ba",
+      "source_published": "2026-12-09T12:02:25Z",
+      "source_updated": "2026-12-09T12:02:25Z",
+      "summary": "A fixed-window detector can apply the same padding rule to genuine and cloned speech yet receive padded inputs from only one class. We examined this effect on an English-language corpus with 20 target speakers and three cloning systems. On the original recordings, the non-speech share of the input window, used alone as a detection score, yielded an equal error rate (EER) of 3.6%, compared with 4.7% for the best of 14 spoofing countermeasures. After we matched the duration of leading and trailing non-speech, 906 of 1,000 genuine recordings but none of 1,500 clones required padding. On these same files, mean EER across four ASVspoof 2019 LA models fell from 51.7% with repeat padding to 27.8% with zero padding. In a separate control that also matched file duration, pooled EERs ranged from 40.7% to 48.5% for the eight single-corpus detectors and from 15.9% to 21.2% for the two multi-corpus detectors tested. Pooled performance did not predict acceptance for individual generators: on silence-matched files, the six multi-corpus detectors accepted 67.4-99.4% of clones from one unseen generator at their default threshold. Six speaker verification configurations also accepted most clones at thresholds selected on a separate calibration pool. We recommend reporting padding exposure by class, the EER of the non-speech score under each padding rule, performance after silence and duration matching, and acceptance by generator at the operating threshold.",
+      "tags": [
+        "eess.AS",
+        "cs.CR",
+        "cs.SD"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Beyond Silence: How Duration and Input Padding Affect the Evaluation of Spoofing Countermeasures Against Voice Clones",
+      "url": "https://arxiv.org/abs/2612.14852v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "cab45e84eded807bb272f81f",
+      "context_id": "3d832035a4a1211f4365ace2",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::CONTROL",
+      "direction_title": "Ocean Reader / transceiver / invertibility [CONTROL]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "calibration",
+        "control"
+      ],
+      "mirror_lens": "CONTROL",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.75,
+      "source": "github_repository_search",
+      "source_context_sha256": "75f152903c7ee9af4d44c793ffd6a8e8881284fa6b7ff534d7187e9a8c40ce9b",
+      "source_published": "",
+      "source_updated": "2026-12-11T15:20:17Z",
+      "summary": "Human-in-the-loop PFC2D/PFC3D research workflow for AI agent hosts — five skills, one controlled MCP gateway, signed decisions, and explicit evidence status.",
+      "tags": [
+        "agent-plugin",
+        "calibration",
+        "itasca",
+        "mcp",
+        "numerical-simulation",
+        "particle-flow-code",
+        "pfc",
+        "pfc2d",
+        "pfc3d",
+        "provenance",
+        "reproducibility",
+        "scientific-research",
+        "scientific-visualization"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "ywk20030521/pfc-scientific-research-agent",
+      "url": "https://github.com/ywk20030521/pfc-scientific-research-agent"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "d13d547c8c5bd43e0570db71",
+      "context_id": "845f2b2c1e687a46f6496af0",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "inverse",
+        "recovery"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 5.625,
+      "source": "zenodo",
+      "source_context_sha256": "54ad00a9077fed961ee9bc65b38a940784a9800a680ce5b05b9950c731991272",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "Abstract Syzygy unifies mathematical structures and physical models with their computational realizations through common laws of preservation and recovery. Its central theorem composes represented transformations with their mathematical witnesses in a complete Segal model. Deterministic experiments on 448 distinct inputs across 28 mathematical families verify exact identities and analytic bounds. Observation quotients identify the information required by specified readouts, and split recovery determines exactly what compression removes. The higher-algebra construction shows how preserved meaning supports different realizations: a quadratic coordinate change with an infinite-component inverse connects ternary-truncated and unbounded-arity models, with explicit coefficients and image modules governing their specialization. At parameter one over the rationals, exact nonzero support grows linearly inside an exponentially large tensor-power basis. Classical stochastic evolution and its quantum realization share exact observation semantics through a diagonal-state embedding. The same preservation laws produce exact dynamical reduction at the minimal linear realization dimension and relate graph diffusion to equilibrium response. Transferring Brownian-bridge covariance into nonlinear analysis strictly enlarges the class of boundary-value problems with arbitrary-precision solution certificates. Three halting reductions prove noncomputability of unrestricted solvability decisions and exact minimal linear observation dimension from computable-real coefficients, and of uniform exact discrete naming from synchronized approximations. The Syzygy Language (SL) realizes typed coefficient transport through recursive computation. These results make preservation and recovery a constructive basis for mathematical discovery and certified computation. Principal Results The constructive unification of mathematics, physical models and computation. Syzygy brings mathematical transformations under common laws of preservation and recovery. Its complete Segal model gives directed transformations and reversible identifications a common mathematical structure. These laws govern composition and descent, extending to effective limits and certified computational realizations. Exact equivalence of logic, algebra and topology. Syzygy identifies logical assertions modulo semantic equivalence with topological open sets and realizes the same Boolean algebra through polynomial idempotents on finite rational observation spaces. Hausdorff observation spaces are reconstructed from their assertion frames. Explicit homotopy recovery connects simplicial differential forms with discrete cochains, extending through Dold&ndash;Kan equivalence to higher abelian objects. Exact control of mathematical information and higher algebra. Syzygy characterizes universally minimal observational representations and decomposes information loss exactly. Within an explicit higher-algebra isomorphism class, a quadratic coordinate change connects ternary-truncated and unbounded-arity realizations. A single integral construction realizes any prescribed highest arity of at least three, as well as unbounded arity. Over the rationals, its unbounded realization has only 84 nonzero basis words at arity eighteen among more than one hundred trillion possible words. Unification of physical models and observable dynamics. Classical stochastic evolution and its diagonal quantum realization share exact observation semantics. Dynamical reduction preserves complete recursive responses at the minimal linear realization dimension. A single graph Laplacian connects topological recovery with diffusion and equilibrium fluctuations, determining electrical resistance through thermal variance. The common preservation laws extend across Hamiltonian and gauge models, with certified constructions in statistical mechanics, fluid dynamics and random fields. Mathematical discovery through theorem transport. Syzygy tur",
+      "tags": [
+        "Syzygy",
+        "Mathematical Unification",
+        "Foundations of Mathematics",
+        "Category Theory",
+        "Higher Category Theory",
+        "Homotopy Type Theory",
+        "Homological Algebra",
+        "Constructive Mathematics",
+        "Mathematical Physics",
+        "Quantum Information",
+        "Dynamical Systems",
+        "Partial Differential Equations",
+        "Computable Analysis",
+        "Model Reduction",
+        "Scientific Computing",
+        "Certified Computation",
+        "Observational Equivalence",
+        "Formal Verification",
+        "Programming Language Theory",
+        "Cubical Agda"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "So they loved, as love in twain",
+      "url": "https://zenodo.org/records/25102921"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "8337b4952f009373fb1d1ebc",
+      "context_id": "e3756eb3103bec03b4165881",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "reconstruction"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 4.5833,
+      "source": "arxiv",
+      "source_context_sha256": "8164e0853d068a1d55b616fdd464fb5e9eb5bf28c8f272ff55e56c7875a9a923",
+      "source_published": "2026-12-01T14:28:23Z",
+      "source_updated": "2026-12-01T14:28:23Z",
+      "summary": "Traditional noise-robust speaker verification methods uniformly denoise noisy speech with a front-end speech enhancement module, either pretrained or trained from scratch, before extracting speaker embeddings. Recent studies have shown promising results using dual-branch architectures to disentangle speaker information from noise through an auxiliary selfreconstruction task. However, self-reconstruction alone does not explicitly prevent the noise branch from retaining speaker information, potentially providing a shortcut that undermines the disentanglement. To address this limitation, we propose a Cross-Reconstruction framework based on independently augmented views of the same speech segment for Noise Disentanglement (CRND). Two lightweight encoders separately encode noisy speech and the corresponding injected noise. The speech representation extracted from one noisy view is combined with the noise representation associated with another view to reconstruct the latter's input features, encouraging the speech encoder to preserve speaker information shared across views while reducing noise dependence. The resulting speech representation is subsequently fed into a speaker encoder for supervised speaker classification. Meanwhile, a multi-view contrastive objective further promotes embedding consistency across noisy views while enhancing interspeaker separation. Experimental results on multiple noisecontaminated datasets demonstrate the effectiveness of the proposed framework across diverse noise conditions.",
+      "tags": [
+        "eess.AS"
+      ],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Noise Disentanglement via Cross-Reconstruction for Noise-Robust Speaker Verification",
+      "url": "https://arxiv.org/abs/2612.01910v1"
+    },
+    {
+      "base_direction_id": "ocean_reader",
+      "candidate_id": "e259ccb9a383f81298fd677b",
+      "context_id": "dd3def220df219e4d2179df2",
+      "delivery_preview_only": true,
+      "delivery_preview_truncated": false,
+      "direction_id": "ocean_reader::REVERSE",
+      "direction_title": "Ocean Reader / transceiver / invertibility [REVERSE]",
+      "epistemic_status": "DISCOVERY_INBOX__UNVERIFIED__NO_PROOF_AUTHORITY",
+      "firewall": [
+        "ROUTED_NE_VERIFIED",
+        "INBOX_NE_EVIDENCE",
+        "PRIORITY_NE_TRUTH",
+        "MIRROR_LENS_NE_CONFIRMATION",
+        "SAME_SOURCE_CONTEXTS_NE_INDEPENDENT_SOURCES"
+      ],
+      "keyword_hits": [
+        "reconstruction"
+      ],
+      "mirror_lens": "REVERSE",
+      "schema": "janus.beetle.repo_memory_item.v2",
+      "score": 4.5833,
+      "source": "zenodo",
+      "source_context_sha256": "ab63a8c21b39b11d6de50777b971a38487b70f6334c3c5cf947763e3c072b0e2",
+      "source_published": "2026-12-12",
+      "source_updated": "",
+      "summary": "Analysis code, gene lists, processed tables, and figure source files for a secondary analysis of five public Gene Expression Omnibus series. The archive documents regional and whole-lung emphysema measures, elastic fiber transcript contrasts, elastic fiber pathway scores, and a held-out donor deconvolution benchmark. The README identifies source accessions, software versions, and steps for offline replay and reconstruction. Public source records are GSE239897 , GSE27597 , GSE47460 , GSE76925 , GSE136831 .",
+      "tags": [],
+      "target_repository": "Hawkar-usls/Janus-Cosmos",
+      "title": "Reproducibility materials for Elastic fiber transcripts in relation to regional and whole-lung measures of emphysema",
+      "url": "https://zenodo.org/records/25109479"
+    }
+  ],
+  "schema": "janus.beetle.repo_memory_batch.v1",
+  "selection": "BALANCED_LENS_ROLLING_TOP",
+  "snapshot_cap": 48,
+  "snapshot_items_total": 48,
+  "target_repository": "Hawkar-usls/Janus-Cosmos"
+}
