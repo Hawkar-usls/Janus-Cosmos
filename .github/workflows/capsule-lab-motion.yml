@@ -1,0 +1,36 @@
+name: COSMOS CAPSULE LAB MOTION
+on:
+  pull_request:
+    paths:
+      - workspace/janus_capsule_lab_motion.py
+      - tests/test_capsule_lab_motion.py
+      - data/cat-log/capsule/lab-motion-anonymous.json
+      - .github/workflows/capsule-lab-motion.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Hawkar-usls/TOPA
+          ref: 93ea177b5e748741ba66adf60f38d8642c81dcc0
+          path: shared-retina
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.2.6
+      - run: python -m unittest discover -s tests -p test_capsule_lab_motion.py -v
+      - run: python workspace/janus_capsule_lab_motion.py --shared shared-retina/tools --input data/cat-log/capsule/lab-motion-anonymous.json --out capsule-lab-result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capsule-lab-motion
+          path: capsule-lab-result.json
+          retention-days: 14
