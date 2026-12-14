@@ -1,0 +1,115 @@
+{
+  "artificial_origin_claim": false,
+  "capsule": {
+    "dust": "NOT_EXCLUDED",
+    "gravity": "NOT_TESTED",
+    "independent_observation": "NOT_ESTABLISHED",
+    "status": "NOT_TESTED",
+    "w4_recovery": "PENDING",
+    "auto_exam": {
+      "receipt": "data/cat-log/capsule/auto-2026-12-14.json",
+      "run_id": "49378650180",
+      "scientific_status": "HOLD",
+      "bands_completed": 3
+    }
+  },
+  "catalog_status": {
+    "2MASS": "POSITIONAL_MATCH",
+    "Gaia_DR3": "UNKNOWN",
+    "SIMBAD": "NO_MATCH_WITHIN_RADIUS"
+  },
+  "coordinates": {
+    "dec_deg": -45.9576905,
+    "frame": "ICRS",
+    "ra_deg": 26.4330408
+  },
+  "designation": "J014543.92-455727.6",
+  "discovery_claim": false,
+  "history": [
+    {
+      "catalog_checks": [
+        {
+          "bytes": 15,
+          "catalog": "SIMBAD",
+          "caveat": "Position only; no completeness, proper-motion correction or physical association established.",
+          "match_radius_arcsec": 5,
+          "nearest": [],
+          "path": "data/cat-log/evidence/8169187f7760411cad49bb108445effd91b22bfa208eaba13c9cc294004bf5d7.txt",
+          "query_radius_arcsec": 30,
+          "returned_rows": 0,
+          "sha256": "8169187f7760411cad49bb108445effd91b22bfa208eaba13c9cc294004bf5d7",
+          "state": "NO_MATCH_WITHIN_RADIUS",
+          "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+main_id%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.4330408%2C-45.9576905%2C0.00833333333333%29%29%3D1"
+        },
+        {
+          "bytes": 1567333,
+          "catalog": "Gaia_DR3",
+          "error": "ValueError: unexpected TAP schema",
+          "path": "data/cat-log/evidence/e590ec040d2f84854853c0e70168e2b65d70de11963854c1f89ffca5e6f768f5.txt",
+          "sha256": "e590ec040d2f84854853c0e70168e2b65d70de11963854c1f89ffca5e6f768f5",
+          "state": "UNKNOWN",
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C26.4330408%2C-45.9576905%2C0.00833333333333%29%29%3D1"
+        },
+        {
+          "bytes": 2411,
+          "catalog": "2MASS",
+          "caveat": "Position only; no completeness, proper-motion correction or physical association established.",
+          "match_radius_arcsec": 5,
+          "nearest": [
+            {
+              "dec": -45.95768,
+              "id": "01454393-4557276",
+              "ra": 26.433051,
+              "separation_arcsec": 0.04561234383101841
+            },
+            {
+              "dec": -45.954063,
+              "id": "01454242-4557146",
+              "ra": 26.426766,
+              "separation_arcsec": 20.424588560798714
+            }
+          ],
+          "path": "data/cat-log/evidence/8d0101a5627e1d41788e11845df8f7bbe055c8506e5226162c5330e9962210d7.txt",
+          "query_radius_arcsec": 30,
+          "returned_rows": 2,
+          "sha256": "8d0101a5627e1d41788e11845df8f7bbe055c8506e5226162c5330e9962210d7",
+          "state": "POSITIONAL_MATCH",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=fp_psc&spatial=Cone&objstr=26.4330408+-45.9576905&radius=30&radunits=arcsec&outfmt=1&outrows=1000&selcols=designation%2Cra%2Cdec"
+        }
+      ],
+      "event_id": "f6d0ea1b40a4a2da351f555dccab0c8e68a8f69511ddda0a70a0fe602a82e60d",
+      "observed_photometry": {
+        "w1mpro": 14.97,
+        "w2mpro": 14.389,
+        "w2snr": 25.1,
+        "w3mpro": 9.496,
+        "w3snr": 30.6,
+        "w4m": 15.0,
+        "w4mpro": 6.037,
+        "w4nm": 15.0,
+        "w4snr": 26.9
+      },
+      "origin": {
+        "center": [
+          26.508,
+          -45.963
+        ],
+        "evidence": {
+          "bytes": 652342,
+          "path": "data/cat-log/evidence/ceba8c0d513032f70b5ed4e4925b1b394ce4ce16d90f5d3a7ceb1e0e18122347.txt",
+          "sha256": "ceba8c0d513032f70b5ed4e4925b1b394ce4ce16d90f5d3a7ceb1e0e18122347"
+        },
+        "kind": "IRSA_rotating_field_r2",
+        "rows": 2926,
+        "selected": 1,
+        "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=allwise_p3as_psd&spatial=Cone&objstr=26.508+-45.963&radius=900&radunits=arcsec&outfmt=1&outrows=15000&selcols=designation%2Cra%2Cdec%2Cw1mpro%2Cw2mpro%2Cw3mpro%2Cw4mpro%2Cw2snr%2Cw3snr%2Cw4snr%2Ccc_flags%2Cext_flg%2Cnb%2Cna%2Cw4nm%2Cw4m"
+      },
+      "reason_for_interest": "Red W2-W4 color and quality-filtered W4; infrared triage only, not structural evidence.",
+      "utc": "2026-12-14T19:57:21.926471+00:00"
+    }
+  ],
+  "id": "allwise-J014543.92-455727.6",
+  "schema": "janus.cat-log.v1",
+  "scientific_status": "CROSS_IDENTIFICATION_PENDING",
+  "source_catalog": "AllWISE"
+}
