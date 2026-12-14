@@ -38,14 +38,19 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = 'bb7f07d254a2f6da4418cca0b2a016633bc8d448'
           python3 - <<'PY'
-          import base64, json, os, pathlib, re
+          import base64, hashlib, json, os, pathlib, re
           from tools.conductor_bell_r1 import ring
           from tools.conductor_bell_r12 import ROOT, STATE, CYCLE, observe_cycle
           from tools.conductor_organism_observation import gh_read, read_manifest
           def file(repo, path, sha):
               item=gh_read(f"repos/{repo}/contents/{path}?ref={sha}")
               assert isinstance(item,dict) and item.get("encoding")=="base64"
-              return json.loads(base64.b64decode("".join(item["content"].split()),validate=True))
+              raw=base64.b64decode("".join(item["content"].split()),validate=True)
+              assert item.get("type")=="file" and item.get("size")==len(raw)
+              blob=item.get("sha","")
+              assert re.fullmatch(r"[0-9a-f]{40}",blob)
+              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\x00"+raw).hexdigest()==blob
+              return json.loads(raw)
           manifest, manifest_sha, manifest_hash=read_manifest()
           nodes=ring(manifest["members"])
           peer=os.environ["PEER_KEY"]
