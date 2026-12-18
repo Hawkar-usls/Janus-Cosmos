@@ -1,0 +1,101 @@
+{
+  "artificial_origin_claim": false,
+  "capsule": {
+    "dust": "NOT_EXCLUDED",
+    "gravity": "NOT_TESTED",
+    "independent_observation": "NOT_ESTABLISHED",
+    "status": "NOT_TESTED",
+    "w4_recovery": "PENDING",
+    "auto_exam": {
+      "receipt": "data/cat-log/capsule/auto-2026-12-18.json",
+      "run_id": "50271281679",
+      "scientific_status": "HOLD",
+      "bands_completed": 3
+    }
+  },
+  "catalog_status": {
+    "2MASS": "POSITIONAL_MATCH",
+    "Gaia_DR3": "UNKNOWN",
+    "SIMBAD": "UNKNOWN"
+  },
+  "coordinates": {
+    "dec_deg": -19.1362005,
+    "frame": "ICRS",
+    "ra_deg": 1.4302688
+  },
+  "designation": "J000543.26-190810.3",
+  "discovery_claim": false,
+  "history": [
+    {
+      "catalog_checks": [
+        {
+          "catalog": "SIMBAD",
+          "error": "TimeoutError: The read operation timed out",
+          "state": "UNKNOWN",
+          "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+main_id%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C1.4302688%2C-19.1362005%2C0.00833333333333%29%29%3D1"
+        },
+        {
+          "catalog": "Gaia_DR3",
+          "error": "HTTPError: HTTP Error 503: Service Unavailable",
+          "state": "UNKNOWN",
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C1.4302688%2C-19.1362005%2C0.00833333333333%29%29%3D1"
+        },
+        {
+          "bytes": 2241,
+          "catalog": "2MASS",
+          "caveat": "Position only; no completeness, proper-motion correction or physical association established.",
+          "match_radius_arcsec": 5,
+          "nearest": [
+            {
+              "dec": -19.135963,
+              "id": "00054334-1908094",
+              "ra": 1.43059,
+              "separation_arcsec": 1.3872335841640346
+            }
+          ],
+          "path": "data/cat-log/evidence/0fa55846825aef9e8aa6f39811d18c3325a1893da4b92145f354e04666f81a1b.txt",
+          "query_radius_arcsec": 30,
+          "returned_rows": 1,
+          "sha256": "0fa55846825aef9e8aa6f39811d18c3325a1893da4b92145f354e04666f81a1b",
+          "state": "POSITIONAL_MATCH",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=fp_psc&spatial=Cone&objstr=1.4302688+-19.1362005&radius=30&radunits=arcsec&outfmt=1&outrows=1000&selcols=designation%2Cra%2Cdec"
+        }
+      ],
+      "event_id": "ec2833e82d65eac5bab2d98619ed2ae85ca22cbead20c4f94f34a71ee27e5077",
+      "observed_photometry": {
+        "w1mpro": 14.304,
+        "w2mpro": 13.669,
+        "w2snr": 31.0,
+        "w3mpro": 10.971,
+        "w3snr": 8.2,
+        "w4m": 13.0,
+        "w4mpro": 7.881,
+        "w4nm": 2.0,
+        "w4snr": 5.9
+      },
+      "origin": {
+        "center": [
+          1.514,
+          -19.06
+        ],
+        "evidence": {
+          "bytes": 604389,
+          "path": "data/cat-log/evidence/8686f585a0bed0a774c89539d8a77c6db3fc4f038b44bd92ecf765900ae9d50b.txt",
+          "sha256": "8686f585a0bed0a774c89539d8a77c6db3fc4f038b44bd92ecf765900ae9d50b"
+        },
+        "field_index": 5,
+        "kind": "IRSA_mass67",
+        "rows": 2710,
+        "selected": 1,
+        "split": "train",
+        "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=allwise_p3as_psd&spatial=Cone&objstr=1.514+-19.06&radius=900&radunits=arcsec&outfmt=1&outrows=15000&selcols=designation%2Cra%2Cdec%2Cw1mpro%2Cw2mpro%2Cw3mpro%2Cw4mpro%2Cw2snr%2Cw3snr%2Cw4snr%2Ccc_flags%2Cext_flg%2Cnb%2Cna%2Cw4nm%2Cw4m"
+      },
+      "reason_for_interest": "Red W2-W4 color and quality-filtered W4; infrared triage only, not structural evidence.",
+      "utc": "2026-12-18T10:01:26.674986+00:00"
+    }
+  ],
+  "id": "allwise-J000543.26-190810.3",
+  "schema": "janus.cat-log.v1",
+  "scientific_status": "CROSS_IDENTIFICATION_PENDING",
+  "source_catalog": "AllWISE"
+}
