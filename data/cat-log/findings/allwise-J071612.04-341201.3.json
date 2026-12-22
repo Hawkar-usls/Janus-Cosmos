@@ -1,0 +1,105 @@
+{
+  "artificial_origin_claim": false,
+  "capsule": {
+    "dust": "NOT_EXCLUDED",
+    "gravity": "NOT_TESTED",
+    "independent_observation": "NOT_ESTABLISHED",
+    "status": "NOT_TESTED",
+    "w4_recovery": "PENDING"
+  },
+  "catalog_status": {
+    "2MASS": "NO_MATCH_WITHIN_RADIUS",
+    "Gaia_DR3": "UNKNOWN",
+    "SIMBAD": "UNKNOWN"
+  },
+  "coordinates": {
+    "dec_deg": -34.2003664,
+    "frame": "ICRS",
+    "ra_deg": 109.0501891
+  },
+  "designation": "J071612.04-341201.3",
+  "discovery_claim": false,
+  "history": [
+    {
+      "catalog_checks": [
+        {
+          "catalog": "SIMBAD",
+          "error": "TimeoutError: The read operation timed out",
+          "state": "UNKNOWN",
+          "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+main_id%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C109.0501891%2C-34.2003664%2C0.00833333333333%29%29%3D1"
+        },
+        {
+          "catalog": "Gaia_DR3",
+          "error": "HTTPError: HTTP Error 503: 503",
+          "state": "UNKNOWN",
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C109.0501891%2C-34.2003664%2C0.00833333333333%29%29%3D1"
+        },
+        {
+          "bytes": 2578,
+          "catalog": "2MASS",
+          "caveat": "Position only; no completeness, proper-motion correction or physical association established.",
+          "match_radius_arcsec": 5,
+          "nearest": [
+            {
+              "dec": -34.196888,
+              "id": "07161126-3411487",
+              "ra": 109.046924,
+              "separation_arcsec": 15.85317073993527
+            },
+            {
+              "dec": -34.205223,
+              "id": "07161163-3412188",
+              "ra": 109.048493,
+              "separation_arcsec": 18.198458560517594
+            },
+            {
+              "dec": -34.193707,
+              "id": "07161144-3411373",
+              "ra": 109.047697,
+              "separation_arcsec": 25.095981493746024
+            }
+          ],
+          "path": "data/cat-log/evidence/063f64fa9139b10e484839b81ba2cd5aa51a02ce3db79c3943484286f7aa247d.txt",
+          "query_radius_arcsec": 30,
+          "returned_rows": 3,
+          "sha256": "063f64fa9139b10e484839b81ba2cd5aa51a02ce3db79c3943484286f7aa247d",
+          "state": "NO_MATCH_WITHIN_RADIUS",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=fp_psc&spatial=Cone&objstr=109.0501891+-34.2003664&radius=30&radunits=arcsec&outfmt=1&outrows=1000&selcols=designation%2Cra%2Cdec"
+        }
+      ],
+      "event_id": "bcf77a1d2940adf43c0e2191789de7ab06e6d285be89a170e12f7e514d672565",
+      "observed_photometry": {
+        "w1mpro": 16.655,
+        "w2mpro": 15.758,
+        "w2snr": 11.2,
+        "w3mpro": 11.364,
+        "w3snr": 7.3,
+        "w4m": 16.0,
+        "w4mpro": 7.837,
+        "w4nm": 3.0,
+        "w4snr": 6.5
+      },
+      "origin": {
+        "center": [
+          109.114,
+          -34.257
+        ],
+        "evidence": {
+          "bytes": 888329,
+          "path": "data/cat-log/evidence/4fcc3f3e16242c5fa7ed360cabf0ee5dcbda4fcd1e4b43a537b78f36cb815995.txt",
+          "sha256": "4fcc3f3e16242c5fa7ed360cabf0ee5dcbda4fcd1e4b43a537b78f36cb815995"
+        },
+        "kind": "IRSA_rotating_field_r2",
+        "rows": 3989,
+        "selected": 2,
+        "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=allwise_p3as_psd&spatial=Cone&objstr=109.114+-34.257&radius=900&radunits=arcsec&outfmt=1&outrows=15000&selcols=designation%2Cra%2Cdec%2Cw1mpro%2Cw2mpro%2Cw3mpro%2Cw4mpro%2Cw2snr%2Cw3snr%2Cw4snr%2Ccc_flags%2Cext_flg%2Cnb%2Cna%2Cw4nm%2Cw4m"
+      },
+      "reason_for_interest": "Red W2-W4 color and quality-filtered W4; infrared triage only, not structural evidence.",
+      "utc": "2026-12-22T10:42:16.798971+00:00"
+    }
+  ],
+  "id": "allwise-J071612.04-341201.3",
+  "schema": "janus.cat-log.v1",
+  "scientific_status": "CROSS_IDENTIFICATION_PENDING",
+  "source_catalog": "AllWISE"
+}
