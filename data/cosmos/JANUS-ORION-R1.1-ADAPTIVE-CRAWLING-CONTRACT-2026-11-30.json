@@ -1,0 +1,69 @@
+{
+  "schema": "janus.orion.r11.contract.v1",
+  "date": "2026-11-30",
+  "parent": {
+    "pr": 79,
+    "run": 46416068068,
+    "job": 141838952379,
+    "artifact": 15377570219,
+    "artifact_sha256": "89d36ca45d07fd02b95c5774b20c5c049f3e33761b3a86d0345f9eda77e7d606",
+    "verified": {
+      "cases": 120,
+      "global_mae": 0.027337054442938442,
+      "orion_mae": 0.01660586760503328,
+      "global_within_0_1": 0.98,
+      "orion_within_0_1": 0.9776666666666667,
+      "occupied_cells": 555,
+      "selected_events": 1660
+    }
+  },
+  "design": {
+    "seed": 20261130,
+    "cases": 120,
+    "frames": 4,
+    "grid": [
+      49,
+      49
+    ],
+    "sites_per_frame": 400,
+    "channels_per_site": 2,
+    "families": [
+      "CLOSED",
+      "BRANCH",
+      "BROKEN",
+      "DYNAMIC",
+      "DECOY",
+      "COMMON_MODE"
+    ],
+    "methods": [
+      "GLOBAL stratified traversal",
+      "FIFO seeded local flood",
+      "BIDIRECTIONAL alternating seeded fronts"
+    ],
+    "seed_access": "one true seed supplied to all methods only in first frame; subsequent warm seeds derive from each method's previous accepted sites; no truth in search",
+    "observation": "two binary channels with deterministic per-site bit flips; common-mode decoy intentionally passes both",
+    "scoring": [
+      "recall including missing",
+      "observable recall",
+      "precision conditional on nonempty output plus empty rate",
+      "false/decoy points",
+      "cycle rank agreement",
+      "centroid displacement error and pair count"
+    ],
+    "limits": [
+      "2D lattice, not smooth or 3D surface",
+      "synthetic oracle known to evaluator only",
+      "not an externally blinded examination",
+      "cycle rank not complete topology",
+      "no physical anomaly or propagation authority"
+    ],
+    "admission": "No promotion unless bidirectional improves over FIFO, not merely global, with false contour and topology tradeoffs reported; external holdout and real data still required"
+  },
+  "future": {
+    "COSMOS": "exposure-corrected sky field and uncertainties; no interpolation through unobserved regions",
+    "SINGULARITY": "compare contour extraction on known analytical geometry and grid convergence, not proof of horizon or DSS",
+    "GEOMETRY": "compare against marching squares/cubes and adaptive mesh; include saddle ambiguity",
+    "TACHYON": "no temporal physical admission"
+  },
+  "physical_admission": false
+}

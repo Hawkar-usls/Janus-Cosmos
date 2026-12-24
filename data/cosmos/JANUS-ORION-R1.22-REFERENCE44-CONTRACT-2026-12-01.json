@@ -1,0 +1,26 @@
+{
+  "schema": "janus.orion.r122.reference44.contract.v1",
+  "parent": "1e38e4a1fe12beff06d74c5030cee6aaa6714259",
+  "source": {
+    "artifact": 15431006802,
+    "sha256": "842dd3605235a6ac98f05d84e7e93605a78799bc53708252131be98f5612b454",
+    "root": "km3net_online.root",
+    "root_sha256": "5bd261b2463f1f1c3c52bfd23dd8f2334db2b12a96fee0f30a967897ba391b68",
+    "detx": "km3net_offline.detx",
+    "detx_sha256": "af3b814cf6937fe6223641f993457bf000d642b652d008392f6ed377ce5d607f",
+    "expected_hits": 147463,
+    "detector": 44,
+    "run": 6633
+  },
+  "test": {
+    "decoder": "KM3io pinned b701bd50bebbd3da286b754e8a8bda19a17aa082; verify header and channel range, check exactly three L1 blocks and documented hit count",
+    "graph": "reuse R1.21 20 train/5 holdout counts in ±10ns; same channel pair sign; no relaxed thresholds",
+    "reference": "DETX historical K40 constants are reference, not certified truth for run 6633; require matching detector, DOM IDs, time validity; compare signed raw delta to negative t0 difference on eligible holdout pairs; no transfer to detector267",
+    "admission": "no training unless independently validated offsets; no physics admission"
+  },
+  "limitations": [
+    "three blocks, not longer exposure",
+    "reference constants derived on earlier runs, not run-specific proof",
+    "not standard JCalibrateK40 reproduction"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "janus.orion.r124.metrological.trust.contract.v1",
+  "parent": "38f532c1275ab4b92da252c85f307539dc237ecd",
+  "source": {
+    "artifact": 15432549651,
+    "sha256": "1beef5c3bdcf5a1df6d852a5694158d4015809c0ef1f69dd3a566e275cf311a1"
+  },
+  "window_ns": [
+    -10,
+    10
+  ],
+  "trust_states": "MEASURED if >=1 observed pair (conditional sample only); INFERRED if absent pair but nodes connected by measured edges; UNKNOWN otherwise. None calibrated without strict 20/5 independent validation and matching geometry.",
+  "uncertainty": "pooled conditional sample mean and sample SD/sqrt(n) only if n>=2, not calibrated SE due to dependent shared hits, L1 selection, background and drift. Count edges with nominal SE<=1, no authority. Repeatability across 3 slices only for same pair observed in all slices, report distribution of max-min and channel incidence; no hardware failure claim.",
+  "cycles": "enumerate every triangle with 3 observed edges, pooled and per slice. signed closure mean_ab+mean_bc-mean_ac; compare triangles observed in all 3 slices, report abs closure, sign consistency for abs>=5ns all slices. Channel screening: at least 10 such repeated triangles involving channel and >=50% with persistent closure >=5ns; descriptive only, not fault isolation. Synthetic exact graph gradient and one corrupted edge demonstrate closure sensitivity versus node bias invariance.",
+  "admission": "strict train>=20 test>=5 unchanged; no AUTODIDACT or physical admission; no new measurement imputation.",
+  "physical_admission": false
+}

@@ -1,0 +1,155 @@
+{
+  "schema": "janus.orion.r115.verified.local.receipt.v1",
+  "date": "2026-11-30",
+  "contract": "0a84e0eb537f0782738f64cc8921fa7f5fb51182",
+  "source_artifact": 15384209503,
+  "source_sha256": "6a717f98d17d123c0e2b22ca2731c828ebbda3eb97541373e36c20f384ff9cd0",
+  "local_script_sha256": "9e609a0d8203d100389c81a4797abbe4ce3c87c9e7be32478838f62ec0a941bc",
+  "local_result_sha256": "421672a8ba6b42fc9f7e9ce4c7e7439ebd48de8f54b1ad684951c97957df0cd3",
+  "icecube": {
+    "rows": 1643355,
+    "rotations": 3600,
+    "geometry_controls": 20,
+    "global_p": 0.0038888888888888888,
+    "tests": [
+      {
+        "source": "TXS",
+        "threshold": 0,
+        "observed": 4,
+        "expected": 4.028333333333333,
+        "p": 0.5572222222222222
+      },
+      {
+        "source": "TXS",
+        "threshold": 4,
+        "observed": 0,
+        "expected": 0.03222222222222222,
+        "p": 1
+      },
+      {
+        "source": "NGC1068",
+        "threshold": 0,
+        "observed": 177,
+        "expected": 134.4061111111111,
+        "p": 0.0019444444444444444
+      },
+      {
+        "source": "NGC1068",
+        "threshold": 4,
+        "observed": 0,
+        "expected": 0.5680555555555555,
+        "p": 1
+      }
+    ],
+    "gate": "FAIL_TXS_RECOVERY",
+    "scope": "retrospective fixed cone diagnostic, not collaboration likelihood"
+  },
+  "sn1987a": {
+    "published_relative_time_summary": [
+      [
+        "KII",
+        11,
+        12.439
+      ],
+      [
+        "IMB",
+        8,
+        5.582
+      ],
+      [
+        "Baksan",
+        5,
+        9.099
+      ]
+    ],
+    "source": "https://academic.oup.com/view-large/453059118",
+    "baksan_source": "https://doi.org/10.1088/1674-4527/17/9/92",
+    "scope": "manual published table transcription; relative times cannot align detector clocks; no background data"
+  },
+  "km3net": {
+    "mjd": 59988.0533299,
+    "ra": 94.3,
+    "dec": -7.8,
+    "median_energy_PeV": 220,
+    "archive_max_mjd": 59722.82379413,
+    "covered": false,
+    "source": "https://doi.org/10.1038/s41586-024-08543-1"
+  },
+  "opera": {
+    "source": "https://doi.org/10.1007/JHEP01(2013)153",
+    "delta_ns": 0.6,
+    "stat": 0.4,
+    "sys": 3,
+    "z": 0.19824558013652693,
+    "icarus": {
+      "source": "https://doi.org/10.1016/j.physletb.2012.05.033",
+      "delta_ns": 0.3,
+      "stat": 4.9,
+      "sys": 9,
+      "z": 0.02927560814506838
+    }
+  },
+  "synthetic": {
+    "replicates": 10000,
+    "one_sided": true,
+    "threshold": 3,
+    "columns": [
+      "case",
+      "single",
+      "coincidence",
+      "gated"
+    ],
+    "rows": [
+      [
+        "NULL",
+        15,
+        0,
+        0
+      ],
+      [
+        "ONE_CLOCK_BIAS",
+        9988,
+        13,
+        0
+      ],
+      [
+        "SHARED_CLOCK_BIAS",
+        9988,
+        9972,
+        0
+      ],
+      [
+        "INJECTION_2",
+        1578,
+        229,
+        229
+      ],
+      [
+        "INJECTION_4",
+        8376,
+        7035,
+        7035
+      ],
+      [
+        "INJECTION_6",
+        9988,
+        9972,
+        9972
+      ]
+    ],
+    "scope": "idealized Gaussian noise; veto supplied oracle reference validity, not automatically detected clock faults; zero observed false positives is not proof of zero rate"
+  },
+  "native_scout": {
+    "run": 46469887590,
+    "artifact": 15402704364,
+    "archive_sha256": "c6708e331c5e24009ac986744269186e23d5657365f976a504e10f0b78894411",
+    "verified": true,
+    "candidates": 44,
+    "gates": 6,
+    "errors": 0,
+    "status": "ISOLATED_NATIVE_BRIDGE_PASS__DISCOVERY_ONLY"
+  },
+  "decision": "CALIBRATION_PARTIAL__TXS_MISSED__NO_PHYSICAL_ADMISSION",
+  "physical_admission": false,
+  "native_tachyon_executed": false
+}

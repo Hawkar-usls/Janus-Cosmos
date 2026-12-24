@@ -1,0 +1,127 @@
+{
+  "schema": "janus.orion.r112.concurrent.verified.v1",
+  "date": "2026-11-30",
+  "parent": "8c5a4395b48b5ef54c25c13693d5acc371537771",
+  "sources": {
+    "icecube": {
+      "artifact": 15384209503,
+      "sha256": "6a717f98d17d123c0e2b22ca2731c828ebbda3eb97541373e36c20f384ff9cd0"
+    },
+    "antares": {
+      "artifact": 15398513252,
+      "sha256": "0a54f7ca7f1dbb46a2df934353ba7ec8f3b754a3280327e60e71b066268917a0"
+    },
+    "fermi": {
+      "artifact": 15398511473,
+      "sha256": "b77750a54424ce363f72209050eb12096d61cc6530e5fd545582878fa81b1313"
+    }
+  },
+  "local_execution": {
+    "icecube_events_in_antares_calendar_span": 441174,
+    "cone_deg": 1,
+    "icecube_error_max_deg": 1,
+    "energy_selection": null,
+    "source_counts": [
+      {
+        "name": "4FGL J1043.2+2408",
+        "icecube": 29,
+        "antares": 0
+      },
+      {
+        "name": "4FGL J1054.5+2211",
+        "icecube": 32,
+        "antares": 3
+      }
+    ],
+    "coincidence": {
+      "source": "4FGL J1054.5+2211",
+      "date": "2011-11-10",
+      "icecube": {
+        "mjd": 55875.32438831,
+        "source_sep_deg": 0.4509099048574943,
+        "angular_error_deg": 0.39,
+        "log10_muon_energy_gev": 3.33
+      },
+      "antares": {
+        "id": "ANTN 105536+213000",
+        "mjd": 55875.6009,
+        "source_sep_deg": 0.7359899,
+        "angular_error_deg": 0.5
+      },
+      "delta_days": 0.27651168999727815,
+      "fermi": {
+        "days": 3,
+        "met_center": 342619201,
+        "ts": 16.83,
+        "photon_flux": 4.53e-8,
+        "fit_convergence": 0
+      },
+      "note": "gamma detection, not demonstrated flare; two different particles, not a shared event identification"
+    },
+    "null": {
+      "conditional_on_antares_dates": true,
+      "permutations": 1999,
+      "seed": 2026113012,
+      "tests": [
+        "1h",
+        "1d",
+        "3d",
+        "7d",
+        "30d",
+        "1d_same_detected_Fermi_3d_bin"
+      ],
+      "observed": [
+        0,
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "null_mean": [
+        0.004502251125562781,
+        0.1340670335167584,
+        0.3811905952976488,
+        0.8789394697348675,
+        3.654327163581791,
+        0.05052526263131566
+      ],
+      "p_upper": [
+        1,
+        0.125,
+        0.313,
+        0.5795,
+        0.693,
+        0.0505
+      ],
+      "conditional_max_p": 0.0595
+    },
+    "script_sha256": [
+      "6760c1e04f24fd503e698e756e6602c84acf85c2a9fd269aaee4fdbda04778ed",
+      "0c588b2e14cd24d7b9cca8055f7290669d96d945442a2b9752aaacc7e2502af0"
+    ],
+    "result_sha256": [
+      "e2b26bd809d0823822effbf05cfb95f4cfa88616aa5937652242e9790209b27b",
+      "7be300b5a26fb575bbb4f3c83f2e7d5b43ebb09cfde6a3b3fa44ab29d1066789"
+    ]
+  },
+  "literature": {
+    "joint_southern_only": [
+      "https://doi.org/10.3847/0004-637X/823/1/65",
+      "https://doi.org/10.3847/1538-4357/ab7afb"
+    ],
+    "extended_antares": "https://opendata.km3net.de/dataset.xhtml?persistentId=doi:10.5072/FK2/HZQTC5",
+    "extended_antares_expected_rows": 8754,
+    "extended_source_form": "https://antares.in2p3.fr/data/data-set-for-the-2007-2017-antares-search-for-cosmic-neutrino-point-sources/",
+    "complete_antares_paper": "https://doi.org/10.1140/epjc/s10052-026-15919-2"
+  },
+  "limits": [
+    "postselected source and timing statistics",
+    "historical ANTARES sample, incomplete extended acquisition",
+    "conditional time scramble not full joint likelihood",
+    "no identified common emission, no propagation inference",
+    "local execution only"
+  ],
+  "decision": "HOLD__NO_SIGNIFICANT_TEMPORAL_ASSOCIATION",
+  "physical_admission": false
+}

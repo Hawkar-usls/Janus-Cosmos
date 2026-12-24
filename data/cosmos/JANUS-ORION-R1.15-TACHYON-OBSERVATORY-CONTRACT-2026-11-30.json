@@ -1,0 +1,63 @@
+{
+  "schema": "janus.orion.r115.observatory.contract.v1",
+  "date": "2026-11-30",
+  "parent": "ca6ec29d247547ee39e1fd46989618275989a6e8",
+  "icecube": {
+    "artifact": 15384209503,
+    "sha256": "6a717f98d17d123c0e2b22ca2731c828ebbda3eb97541373e36c20f384ff9cd0",
+    "targets": [
+      {
+        "name": "TXS",
+        "ra": 77.3582,
+        "dec": 5.69315,
+        "mjd": [
+          56949,
+          57059
+        ]
+      },
+      {
+        "name": "NGC1068",
+        "ra": 40.669625,
+        "dec": -0.01329,
+        "mjd": [
+          55694,
+          59185
+        ]
+      }
+    ],
+    "cone_deg": 1,
+    "error_max_deg": 1,
+    "energy_proxy_thresholds_log10_GeV": [
+      0,
+      4
+    ],
+    "null": "3600 equally spaced common RA rotations including observed; max standardized count across four tests; conservative ties; retrospective controls not independent",
+    "pass": "global p <= .05 and each source local p <= .05 on at least one threshold"
+  },
+  "sn1987a": {
+    "sources": [
+      "https://academic.oup.com/view-large/453059118",
+      "https://doi.org/10.1088/1674-4527/17/9/92"
+    ],
+    "test": "per detector relative times, 11 KII excluding flagged background, 8 IMB, 5 Baksan; 15 s burst morphology, not background significance or synchronized TOF"
+  },
+  "km3net": {
+    "source": "https://doi.org/10.1038/s41586-024-08543-1",
+    "test": "verify published direction and MJD, check archival temporal coverage before association; no known emission time"
+  },
+  "opera": {
+    "sources": [
+      "https://doi.org/10.1007/JHEP01(2013)153",
+      "https://doi.org/10.1016/j.physletb.2012.05.033"
+    ],
+    "test": "published 2012 summaries consistent with c within quadrature uncertainty; 2011 anomaly requires clock veto"
+  },
+  "synthetic": {
+    "seed": 1152026,
+    "replicates": 10000,
+    "threshold_z": 3,
+    "model": "two independent Gaussian timing estimates, equal unit noise, require both calibrated, both same-sign >3 sigma; compare one sensor clock bias and shared bias, injections 0,2,4,6 sigma; shared unverified reference must veto",
+    "scope": "toy Gaussian sensitivity, not real tachyon detection or physical coverage"
+  },
+  "physical_admission": false
+}

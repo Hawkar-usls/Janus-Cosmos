@@ -1,0 +1,17 @@
+{
+  "schema": "janus.orion.r117.tracking.contract.v1",
+  "parent": "0da1fbed5b35669f0ec32ba5c712467e95a8d3e2",
+  "source": {
+    "artifact": 15404685828,
+    "sha256": "820d43d0b4e6ace4ad4b1df5853453dbfb24c5c73dd2f6668af0fa1b845910d9"
+  },
+  "selection": "earliest triggered hit per PMT; earliest of these per DOM; all positions; no published-track distance cut; units with >=10 DOMs held out in turn",
+  "fit": "five parameter straight track: reference plane x=0, y,z,t and direction slopes y/x,z/x; robust soft_l1 loss scale 20 ns; deterministic initial direction from training-only linear regression of time on xyz, plus fixed positive and negative axis starts; select lowest training cost; reverse orientation fit separately constrained x sign; no published track as initialization",
+  "methods": [
+    "training-only physics fit",
+    "ORION-inspired spatial residual memory: training-only residual median of 8 nearest DOMs, distance weights exp(-d/50m), shrink by total weights/(1+total weights)"
+  ],
+  "evaluation": "held-out entire DU, median absolute residual, mean absolute residual, fraction <=20 ns; forward vs reverse constrained orientation; compare published fitted track descriptively only (uses whole event); predictions not observations",
+  "gate": "ORION adapter improvement at least 10% pooled median absolute error, no increase pooled MAE; no physical speed or causal inference; single event no independent validation",
+  "physical_admission": false
+}

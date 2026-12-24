@@ -1,0 +1,111 @@
+{
+  "schema": "janus.orion.r123.graph.recovery.receipt.v1",
+  "date": "2026-12-01",
+  "contract": "e4e0f4bc432a302b6224ff75018868dd141e20b6",
+  "source": {
+    "artifact": 15432549651,
+    "sha256": "1beef5c3bdcf5a1df6d852a5694158d4015809c0ef1f69dd3a566e275cf311a1",
+    "verified": true
+  },
+  "activity": {
+    "nominal": 14043,
+    "unobserved": 111,
+    "observed_all_three": 13891,
+    "doms_all_channels_observed": 380,
+    "isolated_observed_channels": 5,
+    "zero_pair_both_observed": 132294,
+    "connected_nominal": 376,
+    "connected_observed": 447,
+    "scope": "0.3s trigger-conditioned L1, not hardware inactive channel mask"
+  },
+  "heldout": {
+    "folds": 3,
+    "full_train_graphs": [
+      369,
+      366,
+      365
+    ],
+    "method_order": [
+      "zero",
+      "ols",
+      "ridge1",
+      "ridge4",
+      "ridge16"
+    ],
+    "pooled": {
+      "direct": {
+        "edges": 42665,
+        "counts": 53641,
+        "rms_ns": [
+          3.892326274117989,
+          4.0941698292770665,
+          4.015703105302211,
+          3.904622324225306,
+          3.8164042122881283
+        ]
+      },
+      "path_only": {
+        "edges": 55435,
+        "counts": 62692,
+        "rms_ns": [
+          4.6358743115293315,
+          5.163660638215181,
+          4.976028214615992,
+          4.777472428219677,
+          4.6365827813766085
+        ]
+      },
+      "unreachable": {
+        "edges": 121,
+        "counts": 127,
+        "zero_rms_ns": 4.661367444934256
+      }
+    },
+    "scope": "Weak-edge exploratory diagnostic; no invented observed edges, path predictions not measurements, three folds share same run, no calibrated uncertainty, no physical offset labels; 20/5 gate unchanged"
+  },
+  "reference44": {
+    "run": 46535189046,
+    "job": 142259134452,
+    "artifact": 15434950696,
+    "sha256": "d095fbf2586cf3dfe1e03c9d3a6663ce00caa0408e8dbdd9b8aabec9976f0b42",
+    "verified": true,
+    "decoded_hits": 147463,
+    "accepted_hits": 140709,
+    "matched_doms": 69,
+    "timeslices": [
+      512,
+      509,
+      514
+    ],
+    "pairs": 40325,
+    "brute_checks": 30,
+    "eligible_edges": [
+      0,
+      0,
+      0
+    ],
+    "status": "DECODE_PASS__CALIBRATION_HOLD"
+  },
+  "scout": {
+    "run": 46535189046,
+    "job": 142259134255,
+    "artifact": 15433434705,
+    "sha256": "4cb390897a7e0c5883f671288e1252e561bc268e909f9b03902e99ddf12e7af4",
+    "verified": true,
+    "candidates": 35,
+    "requests": 8,
+    "gates": 6,
+    "errors": 0,
+    "raw_long_L0_L1_verified": false,
+    "notes": "metadata candidates include irrelevant hits; no new raw exposure confirmed; requires file-level acquisition"
+  },
+  "files_sha256": {
+    "orion_r123_graph.py": "d17214ee9b481135f2219057ec3652688a729b93f72bcd3dedf76a00b5c211a1",
+    "JANUS_ORION_R123_GRAPH.json": "4b4125a64a71f3f478c54ea2d1020d8a778215d5c79a15af72e772d466c30c61"
+  },
+  "native_orion_executed": false,
+  "native_retina_executed": false,
+  "autodidact_training": false,
+  "physical_admission": false,
+  "decision": "OBSERVED_GRAPH_CONNECTIVITY_PASS_DESCRIPTIVE__PATH_PREDICTION_NO_GAIN__STRICT_CALIBRATION_HOLD"
+}

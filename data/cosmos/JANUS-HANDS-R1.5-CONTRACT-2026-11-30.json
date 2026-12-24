@@ -1,0 +1,48 @@
+{
+  "schema": "janus.hands.r15.contract.v1",
+  "date": "2026-11-30",
+  "parent": {
+    "run": 46415146546,
+    "pr": 79
+  },
+  "bio": {
+    "sources": [
+      "https://arxiv.org/abs/0806.3651",
+      "https://pubmed.ncbi.nlm.nih.gov/19098148/"
+    ],
+    "claim": "Interface following computational analogy only. Species in aquarium unknown; no inference of cosmic fluid surface or physical locomotion."
+  },
+  "axes": {
+    "direction": "J2000 arrival RA and declination",
+    "distance": "only independent source association and distance measurement, otherwise null",
+    "time": "arrival UTC year from GPS",
+    "energy": "10–20–40–80–160–infinity EeV"
+  },
+  "orion": {
+    "seed": 20261130,
+    "cases": 120,
+    "slices": 100,
+    "query_budget_per_slice": 8,
+    "baseline": "global bisection on same domain",
+    "candidate": "local extrapolation, bracket correction, bounded fallback, abstain on missing observations",
+    "metrics": [
+      "MAE on returned points",
+      "coverage",
+      "within 0.1 all slices",
+      "queries",
+      "flat/missing false points"
+    ],
+    "limitations": [
+      "single-valued synthetic curves with known traversal direction",
+      "no real-sky interface reconstruction",
+      "not independent external exam"
+    ]
+  },
+  "integration": {
+    "COSMOS": "real pinned Auger data and prior exposure receipt",
+    "TACHYON": "HOLD native real-input adapter unavailable",
+    "RETINA": "HOLD native filtering not executed; require instrument-specific null and noise controls",
+    "TOPA_BEETLE": "previous standalone workflow not confirmed"
+  },
+  "physical_admission": false
+}

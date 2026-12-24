@@ -1,0 +1,135 @@
+{
+  "schema": "janus.orion.r121a.self-calibrating-retina.receipt.v1",
+  "date": "2026-12-01",
+  "parent": "e49f398e553bd7f09634d2726fa98b314e155da6",
+  "contract": "6060614df9bae5812342d7724cce172257526626",
+  "source": {
+    "artifact": 15431006802,
+    "sha256": "842dd3605235a6ac98f05d84e7e93605a78799bc53708252131be98f5612b454",
+    "file_sha256": "8cb79892eedc6d01aec743272ec7d8e47e880a8f9114508f7f307a03088a5718"
+  },
+  "execution": {
+    "commit": "8e6f8616e2d062ca2d3dcc09917d8e0b45913f9a",
+    "run": 46533789539,
+    "job": 142254277757,
+    "step": 5,
+    "conclusion": "success",
+    "artifact": 15432549651,
+    "provider_reported_sha256": "1beef5c3bdcf5a1df6d852a5694158d4015809c0ef1f69dd3a566e275cf311a1",
+    "verification": "GitHub job logs and artifact metadata; result archive bytes not independently read in this turn"
+  },
+  "decoded": {
+    "detector": 267,
+    "run": 25291,
+    "timeslice_ids": [
+      5057,
+      5058,
+      5059
+    ],
+    "utc_seconds": 1761124105,
+    "nanosecond_starts": [
+      700000000,
+      800000000,
+      900000000
+    ],
+    "nominal_seconds": 0.3,
+    "raw_hits": 503333,
+    "accepted_hits": 503331,
+    "doms": 453,
+    "brute_force_checks": 30
+  },
+  "pairs": {
+    "total": 156658,
+    "central_abs_le5": 87245,
+    "sideband_abs_ge15": 23790,
+    "per_possible_edge_per_slice": 0.24790207853655835,
+    "pooled_histogram": [
+      2013,
+      1994,
+      1971,
+      1974,
+      1939,
+      1916,
+      1967,
+      1948,
+      2092,
+      2205,
+      2212,
+      2446,
+      2710,
+      3164,
+      3681,
+      4564,
+      5737,
+      7343,
+      8949,
+      10425,
+      11115,
+      10763,
+      9683,
+      7779,
+      6116,
+      4771,
+      3966,
+      3309,
+      2789,
+      2547,
+      2391,
+      2177,
+      2017,
+      1979,
+      2023,
+      2024,
+      2038,
+      1940,
+      2012,
+      1963,
+      2006
+    ],
+    "bin_range_ns": [
+      -20,
+      20
+    ]
+  },
+  "posthoc_descriptive": {
+    "method": "mean of 12 sideband bins |dt|>=15ns, subtract from central |dt|<=10ns and clip nonnegative, compute centroid and RMS width; conditional L1 sample, not validated accidentals",
+    "sideband_per_bin": 1982.5,
+    "central_excess_proxy": 74827.5,
+    "pooled_centroid_ns": 0.1566402726270422,
+    "pooled_rms_ns": 3.5360446686792057,
+    "centroid_by_slice_ns": [
+      0.13972107182746385,
+      0.1279675508012884,
+      0.20375401080482622
+    ],
+    "rms_by_slice_ns": [
+      3.597173911429804,
+      3.5476158403452116,
+      3.4588264025503777
+    ]
+  },
+  "graph": {
+    "folds": 3,
+    "common_doms_each": 453,
+    "connected_31_channel_each": 0,
+    "eligible_modules_each": 0,
+    "validated_edges_each": 0,
+    "rms_before": null,
+    "rms_after": null,
+    "gate": false,
+    "reason": "zero eligible edges under frozen >=20 training and >=5 heldout counts within ±10ns; no offsets recoverable under gate"
+  },
+  "geometry": {
+    "data_detector": 267,
+    "provided_detector": 44,
+    "transfer": false
+  },
+  "references": [
+    "https://doi.org/10.1140/epjc/s10052-015-3868-9",
+    "https://sftp.km3net.de/documentation/Jpp/v17.3.0/JCalibrateK40_8cc.html",
+    "https://common.pages.km3net.de/KM3io.jl/stable/examples/online_data/"
+  ],
+  "decision": "NATIVE_DECODE_PASS__AGGREGATE_PEAK_REPRODUCED__PER_CHANNEL_CALIBRATION_INSUFFICIENT_EXPOSURE__HOLD",
+  "physical_admission": false,
+  "native_retina_executed": false
+}

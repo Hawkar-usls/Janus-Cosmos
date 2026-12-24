@@ -1,0 +1,12 @@
+{
+  "schema": "janus.orion.r123.graph.recovery.contract.v1",
+  "parent": "9ed4bd56ff4087644d284430026515f26b2e8b47",
+  "source": {
+    "artifact": 15432549651,
+    "sha256": "1beef5c3bdcf5a1df6d852a5694158d4015809c0ef1f69dd3a566e275cf311a1"
+  },
+  "activity": "Nominal 31 PMT per DOM, accepted hits same R1.21 cuts; zero hits means unobserved, not dead. Compare connected components on all nominal nodes and observed-active nodes, no imputation.",
+  "diagnostic": "Post-R1.22 exploratory weak-edge prediction; three leave-one-slice-out folds. Fit independent DOM weighted least squares on every training pair with >=1 event in ±10ns. Gauge centered per component; use observed training graph only. Predict test pairs with both nodes in same training component. Separate directly observed training edges vs missing-but-path-connected edges; count-weighted test mean squared residual, zero baseline, graph unregularized and ridge 1,4,16 counts (no test tuning); no promotion, report all. Compare pair test coverage and rank, no calibrated uncertainties, shared-hit correlation, truncation or background correction. Frozen 20/5 admission unchanged.",
+  "physical_admission": false,
+  "autodidact_training": false
+}

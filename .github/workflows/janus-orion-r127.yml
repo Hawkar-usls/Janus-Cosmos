@@ -1,0 +1,52 @@
+name: ORION R1.27 anchor recovery
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'workspace/janus_orion_r127_continuous.py'
+      - 'scripts/fetch_orion_r127_anchor.py'
+      - '.github/workflows/janus-orion-r127.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Replay R1.27 and R1.27B
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Hawkar-usls/Janus-Cosmos/actions/artifacts/15434383530/zip > /tmp/r127-source.zip
+          python -m pip install 'numpy==2.3.5'
+          python workspace/janus_orion_r127_continuous.py --archive /tmp/r127-source.zip --out /tmp/r127-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r127-replay
+          path: /tmp/r127-result.json
+          retention-days: 30
+  acquire:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python scripts/fetch_orion_r127_anchor.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r127-anchor
+          path: /tmp/orion-r127-anchor/
+          retention-days: 30

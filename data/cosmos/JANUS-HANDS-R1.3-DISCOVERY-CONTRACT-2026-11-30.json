@@ -1,0 +1,91 @@
+{
+  "schema": "janus.hands.r13.discovery.contract.v1",
+  "status": "PREREGISTERED_NOT_RESULT",
+  "parent": {
+    "pr": 843,
+    "commit": "68cd1b973ff68b55fc40969489328b934fc1daac",
+    "bridge_blob": "4c985af2c88c9d17509238e38615a823df74e368"
+  },
+  "pins": {
+    "beetle": {
+      "repo": "Hawkar-usls/janus-lapis",
+      "commit": "f6a30b41fca4ce1dc636909e2c4c14b29891cbaf",
+      "source_blob": "cdeb4777fdd1df49090f60e36a995951fe214924"
+    },
+    "topa": {
+      "repo": "Hawkar-usls/TOPA",
+      "commit": "98a92e8abb4f05c41aae2921f0d956a210a74429",
+      "source_blob": "2c759d5be357af4ab3526d8c1ff61ace541c076b"
+    }
+  },
+  "scope": "HANDS isolated native metadata discovery only; no physical admission",
+  "budget": {
+    "max_requests_per_run": 16,
+    "max_new_candidates_per_run": 48,
+    "max_metadata_bytes_per_run": 5000000
+  },
+  "lanes": [
+    {
+      "lens": "FORWARD",
+      "topic": "Independent cosmic ray anisotropy and exposure",
+      "terms": [
+        "Telescope Array",
+        "Pierre Auger",
+        "cosmic ray",
+        "anisotropy",
+        "exposure"
+      ],
+      "arxiv": "all:\"Telescope Array\" AND (all:\"anisotropy\" OR all:\"exposure\")",
+      "zenodo": "\"Telescope Array\" AND \"cosmic ray\""
+    },
+    {
+      "lens": "REVERSE",
+      "topic": "Multimessenger time association",
+      "terms": [
+        "IceCube",
+        "Fermi",
+        "multimessenger",
+        "neutrino",
+        "time delay"
+      ],
+      "arxiv": "all:\"IceCube\" AND (all:\"Fermi\" OR all:\"multimessenger\")",
+      "zenodo": "\"IceCube\" AND \"multimessenger\""
+    },
+    {
+      "lens": "COUNTEREVIDENCE",
+      "topic": "Radiation instrument and environmental controls",
+      "terms": [
+        "neutron monitor",
+        "Forbush decrease",
+        "geomagnetic",
+        "pressure correction"
+      ],
+      "arxiv": "all:\"neutron monitor\" AND (all:\"Forbush\" OR all:\"pressure\")",
+      "zenodo": "\"neutron monitor\" AND \"Forbush\""
+    },
+    {
+      "lens": "CONTROL",
+      "topic": "Source lag and propagation identifiability",
+      "terms": [
+        "gamma ray burst",
+        "intrinsic lag",
+        "Lorentz invariance",
+        "time delay"
+      ],
+      "arxiv": "all:\"gamma ray burst\" AND (all:\"intrinsic lag\" OR all:\"Lorentz invariance\")",
+      "zenodo": "\"gamma ray burst\" AND \"time delay\""
+    }
+  ],
+  "gates": [
+    "pinned originals",
+    "four lanes attempted with errors recorded",
+    "candidate dedup and canonical content hash",
+    "native TOPA hypotheses only, no world truth implied",
+    "negative controls reject heuristic authority, missing falsification, false independent replication, hypothesis promotion",
+    "at least one genuine scout candidate for live connection pass"
+  ],
+  "scientific_admission": false,
+  "production": false,
+  "live_cortex_write": false,
+  "external_effect_authority_delta": 0
+}

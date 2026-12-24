@@ -1,0 +1,81 @@
+{
+  "schema": "janus.hands.r1.1.acquisition",
+  "date": "2026-11-30",
+  "source_pins": [
+    {
+      "id": "AUGER",
+      "landing": "https://zenodo.org/records/10488964",
+      "files": [
+        {
+          "name": "summary.zip",
+          "url": "https://zenodo.org/records/10488964/files/summary.zip?download=1",
+          "md5": "8f882fb04dcdc3d267b72ea62c78c49c"
+        },
+        {
+          "name": "auxiliary.zip",
+          "url": "https://zenodo.org/records/10488964/files/auxiliary.zip?download=1",
+          "md5": "337431e74426efe5e29a9e56853334dd"
+        },
+        {
+          "name": "scalers.zip",
+          "url": "https://zenodo.org/records/10488964/files/scalers.zip?download=1",
+          "md5": "700ed44409c808a6488bde26387233e9"
+        }
+      ],
+      "status": "CATALOG_TABLE_TRANSCRIBED_109_ARCHIVES_NOT_DOWNLOADED"
+    },
+    {
+      "id": "ICECUBE",
+      "landing": "https://doi.org/10.7910/DVN/MMIIZA",
+      "api": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/MMIIZA",
+      "status": "RELEASE_METADATA_CONFIRMED_BYTES_NOT_ACQUIRED"
+    },
+    {
+      "id": "FERMI",
+      "landing": "https://fermi.gsfc.nasa.gov/ssc/data/",
+      "status": "EXISTING_175_CANDIDATES_R1_REPLAY_ONLY"
+    },
+    {
+      "id": "NMDB",
+      "landing": "https://www.nmdb.eu/nest/",
+      "help": "https://www.nmdb.eu/nest/help.php",
+      "stations": [
+        "OULU",
+        "THUL",
+        "JUNG"
+      ],
+      "status": "QUERY_INTERFACE_CONFIRMED_NO_NEW_SERIES"
+    },
+    {
+      "id": "NOAA",
+      "landing": "https://www.spaceweather.gov/products/goes-proton-flux",
+      "url": "https://services.swpc.noaa.gov/json/goes/primary/integral-protons-7-day.json",
+      "status": "ENDPOINT_IDENTIFIED_NO_VERIFIED_BYTES"
+    }
+  ],
+  "native_tachyon": {
+    "repository": "Hawkar-usls/janus-meta-registry",
+    "pr": 842,
+    "commit": "b20c34ae955e9656e57a26082750a533b2059d97",
+    "status": "HOLD_SYNTHETIC_CONTRACT_NOT_COMPATIBLE",
+    "required": [
+      "real clock and path calibration",
+      "source lag bound",
+      "independent references",
+      "validate adapter on ordinary controls and held-out injected alternatives"
+    ]
+  },
+  "preregistration_next": {
+    "sky": "freeze equal-solid-angle grid, exposure per class/energy/epoch, test both tails with trial correction, holdout by epoch",
+    "spectral": "fit detector response and smooth null, test breaks only on holdout",
+    "near_earth": "freeze common UTC window; station pressure/efficiency, rigidity, geomagnetic conditions, solar wind and GOES channel; no interpolation over gaps",
+    "timing": "dt_observed=dt_emission+dt_propagation+dt_path+dt_clock; no speed claim if unidentifiable"
+  },
+  "physical_admission": false,
+  "production_admission": false,
+  "blockers": [
+    "direct runtime DNS failure on Auger, NOAA and Harvard Dataverse",
+    "no exposure, primary file integrity or full catalog independent transcription verification",
+    "native timing solver requires synthetic-specific operators and controls"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "janus.orion.r17.adaptive-fusion.v1",
+  "date": "2026-11-30",
+  "parent": {
+    "head": "07221092100514e86e32e52a3e850e8f138bc51c",
+    "ci": "NO_MATCHING_R16_RUN_AT_PARENT"
+  },
+  "references": [
+    "https://doi.org/10.1109/TSSC.1968.300136",
+    "https://idm-lab.org/bib/abstracts/Koen02e.html"
+  ],
+  "dynamic": {
+    "cases": 48,
+    "grid_sizes": [
+      16,
+      32,
+      48
+    ],
+    "frames": 12,
+    "updates": "1 or 8 edge changes per frame, deletions/restorations and moving start, fixed goal",
+    "methods": [
+      "DIJKSTRA",
+      "ASTAR",
+      "DSTAR_LITE"
+    ],
+    "heuristic": "Manhattan with minimum edge cost 1, positive undirected grid",
+    "metrics": [
+      "exact cost vs Dijkstra",
+      "queue expansions",
+      "wall time including D* initialization and updates"
+    ]
+  },
+  "discovery": {
+    "same_public_fields_and_initial_seeds": true,
+    "methods": [
+      "DIJKSTRA",
+      "PHYSARUM_DIJKSTRA",
+      "FUSION_DIJKSTRA",
+      "ADAPTIVE_FUSION",
+      "ADAPTIVE_NO_DONOR"
+    ],
+    "gate": "quarterly probe decision (every fourth read), sector signature change or stale exploration state; 1/2/4 donor iterations by active sector count; reuse state within same field run only",
+    "scope": "Dijkstra known-route traversal, donor only frontier prioritization, A*/D* Lite dynamic synthetic controls not used for astronomical propagation",
+    "metrics": [
+      "actual samples",
+      "hot/cold retrieval",
+      "travel",
+      "flow steps",
+      "wall time"
+    ],
+    "no_cross_corpus_state": true
+  },
+  "ci": {
+    "repair": "Restore previously observed single-job execution route; split numeric dependencies from stdlib tests if needed",
+    "no_main_merge": true
+  },
+  "physical_admission": false
+}

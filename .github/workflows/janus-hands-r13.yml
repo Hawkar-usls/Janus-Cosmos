@@ -1,0 +1,55 @@
+name: HANDS R1.3 cosmic tactile memory
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  memory:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m unittest discover -s tests -p 'test_hands_r13.py' -v
+          python3 workspace/janus_hands_r13.py --out /tmp/hands-memory
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hands-r13-memory
+          path: /tmp/hands-memory/
+          retention-days: 30
+  discovery:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Hawkar-usls/janus-lapis
+          ref: f6a30b41fca4ce1dc636909e2c4c14b29891cbaf
+          path: native-lapis
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Hawkar-usls/TOPA
+          ref: 98a92e8abb4f05c41aae2921f0d956a210a74429
+          path: native-topa
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: -r native-lapis/requirements-ocean-beetle.txt
+      - run: python workspace/janus_hands_r13_discovery.py native-lapis native-topa /tmp/hands-discovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hands-r13-native-discovery
+          path: /tmp/hands-discovery/
+          retention-days: 30

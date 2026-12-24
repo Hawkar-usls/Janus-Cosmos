@@ -1,0 +1,117 @@
+{
+  "schema": "janus.orion.r113.source-validation.receipt.v1",
+  "date": "2026-11-30",
+  "parent": "fe379e3352d01f17661ebc924d0fb55e89cdb817",
+  "acquisition": {
+    "run": 46467355178,
+    "job": 142019570567,
+    "commit": "badaf62562ec96ff858bbcb75753a40dd2c7fdf8",
+    "artifact": 15401935953,
+    "archive_sha256": "9614e1e45d3c761279bb1bc4bc340acd47536f8e1851a892790ae36bde0cbf9c",
+    "original_csv_sha256": "5a08f63f99dfce58d99803563c3757431b3779df10f672242f3194d9d9472e95",
+    "advertised_original_bytes": 315676,
+    "original_bytes": 315676,
+    "tab_md5": "315d60a453bd28c4b694edb84a52022f",
+    "tab_md5_verified": false,
+    "archive_sha256_verified": true,
+    "provider_md5_verified_calibrations": [
+      "acceptance.json",
+      "aeff.json",
+      "background_estimate.json"
+    ],
+    "advertised_rows": 8754,
+    "actual_rows": 8753,
+    "ids_contiguous": [
+      0,
+      8752
+    ],
+    "earlier_rows": 5435,
+    "shared_timestamp_values_with_old": 5432,
+    "new_rows": 3318,
+    "cutoff_mjd": 56292.6171,
+    "new_mjd_range": [
+      56293.5628,
+      58118.2584
+    ]
+  },
+  "gamma_context": {
+    "artifact": 15398511473,
+    "member_sha256": "d6bc2d2d29cd881a7a874f002fa261a494c007b53e6bddda812c8f720edeac08",
+    "source": "4FGL J1054.5+2211",
+    "met": 342619201,
+    "flux": 4.53e-8,
+    "ts": 16.83,
+    "other_detections": 389,
+    "other_at_least_candidate": 185,
+    "median_detected": 4.37e-8,
+    "max_detected": 3.03e-7,
+    "nearby_30d_median": 5.8e-8,
+    "script_sha256": "07d8a192d7cd59e30243c4ca0cd869a0c270792ea60c8e254c64f9f55bcc7e0a",
+    "result_sha256": "9c35c4d6a83d1cc652bc8515a9c36c9fc6362d351665781b9e72c3c62e174e98",
+    "scope": "Detected flux conditional descriptive, upper limits not imputed"
+  },
+  "holdout": {
+    "executed": "local Python",
+    "permutations_per_model": 9999,
+    "seed": 2026113013,
+    "primary_days": 90,
+    "targets": [
+      "4FGL J1043.2+2408",
+      "4FGL J1054.5+2211"
+    ],
+    "nearest_deg": [
+      3.611158609401776,
+      3.5789199567785492
+    ],
+    "models": [
+      {
+        "days": 90,
+        "counts": [
+          0,
+          0
+        ],
+        "expected": [
+          0.1217,
+          0.1274
+        ],
+        "p_max": 1,
+        "angular_proxy_p_max": 0.912
+      },
+      {
+        "days": 30,
+        "counts": [
+          0,
+          0
+        ],
+        "expected": [
+          0.1328,
+          0.1246
+        ],
+        "p_max": 1,
+        "angular_proxy_p_max": 0.908
+      },
+      {
+        "days": 365,
+        "counts": [
+          0,
+          0
+        ],
+        "expected": [
+          0.1396,
+          0.1144
+        ],
+        "p_max": 1,
+        "angular_proxy_p_max": 0.9063
+      }
+    ],
+    "scope": "Fixed source positions and one-degree cones on strictly later dates; proxy angular weights not official response"
+  },
+  "decision": "PROVISIONAL_NONREPLICATION__LOW_POWER__DEPRIORITIZE_CANDIDATE_NOT_EXCLUDED",
+  "physical_admission": false,
+  "limits": [
+    "one fewer row than advertised, publisher checksum for original not available",
+    "later dates independent of prior events but same ANTARES instrument, changed selection",
+    "no official PSF/joint likelihood",
+    "no common emission or speed measurement"
+  ]
+}

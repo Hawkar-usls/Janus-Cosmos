@@ -1,0 +1,134 @@
+{
+  "schema": "janus.orion.r127.anchor.recovery.receipt.v1",
+  "date": "2026-12-01",
+  "contracts": [
+    "84f8b708cdae0d7f57952d1dde426c2187ffb4f7",
+    "00d9ddfde15fa5b4a2fb0a85f7a4b4afd4d1a309"
+  ],
+  "source": {
+    "artifact": 15434383530,
+    "sha256": "2ba5595439ff21279064729d192b1964e858c8f7422bc5b0b4ed83fd3e3ff86a",
+    "verified_files": 8,
+    "series": [
+      4,
+      5
+    ],
+    "conditional_phase_units": true,
+    "absolute_utc_missing": true
+  },
+  "prior_replay": "R1.26 per-link statistics exactly identical excluding independently derived gate fields",
+  "exam": {
+    "seed": 1272026,
+    "cal_blocks_per_link": 72,
+    "test_blocks_per_link": 71,
+    "block_samples": 600,
+    "step_cases_per_method": 852,
+    "detected_per_method": 852,
+    "threshold_ns": {
+      "adjacent": [
+        0.010772251127825427,
+        0.009286676935762017
+      ],
+      "detrended": [
+        0.01826485881847084,
+        0.016004383761272223
+      ]
+    },
+    "null_blocks": {
+      "adjacent": [
+        8,
+        8
+      ],
+      "detrended": [
+        6,
+        4
+      ]
+    },
+    "preexisting_interval_flags_per_magnitude": {
+      "adjacent": [
+        2,
+        0
+      ],
+      "detrended": [
+        2,
+        2
+      ]
+    },
+    "linear_drift_flags_per_magnitude": {
+      "adjacent": [
+        142,
+        142
+      ],
+      "detrended": [
+        12,
+        8
+      ]
+    },
+    "sinusoidal_flags_per_magnitude_each_method": [
+      142,
+      142
+    ],
+    "primary_gate": false
+  },
+  "exploratory": {
+    "window": 8,
+    "threshold_ns": 0.125,
+    "step_detected": 852,
+    "step_cases": 852,
+    "null_flags": 0,
+    "null_blocks": 142,
+    "ramp_flags": 0,
+    "ramp_cases": 852,
+    "sinusoidal_flags": 0,
+    "sinusoidal_cases": 852,
+    "max_latency_samples": 1,
+    "diagnostic_gate": true,
+    "independent_validation": false,
+    "scope": "same opened test; only two stipulated synthetic smooth drift families; not certified relock or FAR"
+  },
+  "anchor_rank": {
+    "relative": 2,
+    "ideal": 3,
+    "unknown_reference_bias": 3,
+    "unknown_reference_parameters": 4,
+    "physical_anchor_acquired": false
+  },
+  "acquisition": {
+    "WR2021": "public record confirmed; folder traversal queued, no bytes confirmed",
+    "ROCIT": {
+      "doi": "10.5281/zenodo.17107693",
+      "md5": "4ae290f559c90b462991286c933a1147",
+      "scope": "1s fractional frequency ratios with MJD and validity flags, not absolute phase or simultaneous WR anchor",
+      "download": "not yet confirmed"
+    },
+    "bipm": "UTC lab data require permission for other uses; Circular T five-day differences not synchronous anchor",
+    "km3net_request": "sent by user, no response verified; do not resend"
+  },
+  "execution": {
+    "local": true,
+    "code_commit": "0d506279631fff2a40258fc0d1761d14805187eb",
+    "repository_blob": "cb9ea63ec06503965f0cbad58793fb7132b5ae95",
+    "local_b_import_adapted_blob_match": true,
+    "workflow_commit": "0786aabb1d327c5ee3bd64cc55c361d6cb52c6e2",
+    "workflow_runs_at_receipt": [
+      {
+        "id": 46540151448,
+        "name": "ORION R1.27 anchor recovery",
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "ci_confirmed": false,
+    "local_sha256": {
+      "orion_r127_continuous.py": "02f8cb69dd17cb671d3db96a2533d5864a7d103a940ab079a3ad12ed9d465f3f",
+      "orion_r127b_drift.py": "59237f2cc3e7ef37c092ce96b4a20f8918aecbf8b224ba8b76737f430490fd01",
+      "JANUS_ORION_R127_CONTINUOUS.json": "32081aec5db5ed06cd4aa305878128aeb85510407f8564d2467888249f7b47b4",
+      "JANUS_ORION_R127B_DRIFT.json": "1a4c3779a03c95aee33709f1ac543738bcc9500333e492090d7133b87b86a642"
+    }
+  },
+  "native_retina_executed": false,
+  "native_tachyon_executed": false,
+  "autodidact_training": false,
+  "physical_admission": false,
+  "decision": "CONTINUOUS_PRIMARY_FAIL__SHORT_WINDOW_EXPLORATORY_PASS__ABSOLUTE_ANCHOR_HOLD"
+}

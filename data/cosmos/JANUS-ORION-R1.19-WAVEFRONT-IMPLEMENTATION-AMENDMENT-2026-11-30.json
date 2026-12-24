@@ -1,0 +1,7 @@
+{
+  "schema": "janus.orion.r119.implementation.amendment.v1",
+  "parent": "17abbcfebdf41a3f6f333716eb61decf182d9248",
+  "before_evaluation": true,
+  "details": "Fit each soft geometry stratum via direct bounded maximum likelihood (instead of EM), using Gaussian core + exponentially modified Gaussian delay + uniform broad outliers; shared mu/sigma for core and delayed component, four strata with sigmoid distance transition at 100m/50m scale and linear facing cosine weights. PMT likelihoods combined in a window, evaluate shift grid [-128,128] with 1ns steps; spatial memory subtracts training-only weighted local offset by interpolation of likelihood curves. Test labels unavailable to fitting. No threshold tuning on test. Report clipping at shift bounds.",
+  "physical_admission": false
+}

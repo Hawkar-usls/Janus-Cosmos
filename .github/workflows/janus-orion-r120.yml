@@ -1,0 +1,30 @@
+name: ORION R1.20 independent calibration acquisition
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/fetch_orion_r120_independent.py'
+      - '.github/workflows/janus-orion-r120.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'uproot==5.6.8'
+      - run: python scripts/fetch_orion_r120_independent.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r120-independent
+          path: /tmp/orion-r120-independent/
+          retention-days: 30

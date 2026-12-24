@@ -1,0 +1,84 @@
+{
+  "schema": "janus.orion.r13.contract.v1",
+  "date": "2026-11-30",
+  "parent": {
+    "run": 46418039099,
+    "job": 141845676140,
+    "artifact": 15376668384,
+    "receipt": "data/cosmos/JANUS-ORION-R1.2-VERIFIED-RECEIPT-2026-11-30.json"
+  },
+  "status": "INTERNAL_REPLAY_NOT_INDEPENDENT_EXAM",
+  "surface": {
+    "policies": [
+      "CROSSING_ONLY",
+      "FIXED_25",
+      "HOMEOSTASIS"
+    ],
+    "budget_2d": [
+      81,
+      289
+    ],
+    "budget_3d": [
+      125,
+      729
+    ],
+    "cases": [
+      "CIRCLE_SPHERE",
+      "SHELL",
+      "GAP",
+      "HIDDEN"
+    ],
+    "exploration": "every fourth refinement opportunity when feasible, extra when possible cells exceed crossing cells by factor two; cost fraction not guaranteed",
+    "bound": "known 1-Lipschitz synthetic fields only; corners bound distance by half cell diagonal; no assumption of calibrated Lipschitz bound on real data",
+    "unknown": "masked and possible cells not filled; topology unknown, patches not stitched",
+    "metrics": [
+      "actual queries",
+      "reference vertex coverage within 0.1",
+      "bidirectional vertex distances",
+      "allocation",
+      "unknown cells"
+    ]
+  },
+  "curvature": {
+    "metric": "analytic Schwarzschild Kretschmann K=48 M^2/r^6, G=c=M=1",
+    "intervals": [
+      [
+        2,
+        20
+      ],
+      [
+        2.01,
+        8
+      ],
+      [
+        3,
+        30
+      ]
+    ],
+    "budgets": [
+      33,
+      65,
+      129,
+      257
+    ],
+    "methods": [
+      "uniform composite trapezoid",
+      "adaptive local trapezoid error priority"
+    ],
+    "target": "exact radial coordinate integral, not invariant volume integral",
+    "criteria": [
+      "actual evaluation count",
+      "relative error",
+      "successive error ratio",
+      "minimum spacing"
+    ],
+    "scope": "analytic quadrature only; no native SINGULARITY solver or horizon/DSS result"
+  },
+  "limits": [
+    "not external holdout",
+    "shared error not resolved",
+    "no real sky calibration",
+    "no production or physics admission"
+  ],
+  "physical_admission": false
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "janus.orion.r116b.retina.event.contract.v1",
+  "parent": "72135d4be836ef91633edbc41de71201b57e84f6",
+  "data": "same KM3-230213A event; first triggered PMT hit <=100m; only DUs with at least 40 selected distinct PMTs",
+  "statistic": "max over eligible DUs absolute difference of medians between two randomized equal-sized disjoint PMT groups, in ns",
+  "calibration": {
+    "seed": 1162040,
+    "n": 2000,
+    "threshold": "99th percentile higher empirical quantile"
+  },
+  "exam": {
+    "seed": 1162041,
+    "n": 2000,
+    "shift_ns": [
+      0,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "injection": "random eligible DU and random sign; shift one of two groups; also all-group 32ns shared shift negative identifiability control",
+    "metric": "threshold exceedance and correct max-DU localization",
+    "scope": "repeated partitions of one observed event; not independent events, physical clock uncertainty, or calibrated event classifier; native RETINA waveform model not used"
+  },
+  "physical_admission": false
+}

@@ -1,0 +1,44 @@
+name: ORION R1.21 natural calibration
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'workspace/janus_orion_r121_natural.py'
+      - '.github/workflows/janus-orion-r121.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  natural:
+    if: github.event_name == 'workflow_dispatch' || github.head_ref == 'research/hands-r1-multimessenger-20261130'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11'
+      - name: Decode pinned ARCA ROOT archive and analyze L1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/Hawkar-usls/Janus-Cosmos/actions/artifacts/15431006802/zip > /tmp/r121-source.zip
+          python -m pip install 'numpy==1.26.4' 'scipy==1.11.4'
+          mkdir -p /tmp/orion-r121
+          python -c "import hashlib,zipfile; p='/tmp/r121-source.zip'; assert hashlib.sha256(open(p,'rb').read()).hexdigest()=='842dd3605235a6ac98f05d84e7e93605a78799bc53708252131be98f5612b454'; z=zipfile.ZipFile(p); n='KM3NeT_00000267_00025291_L1.root'; b=z.read(n); assert hashlib.sha256(b).hexdigest()=='8cb79892eedc6d01aec743272ec7d8e47e880a8f9114508f7f307a03088a5718'; open('/tmp/'+n,'wb').write(b)"
+          julia --project=/tmp/r121-julia -e 'using Pkg; Pkg.Registry.add("General"); Pkg.Registry.add(url="https://git.km3net.de/common/julia-registry.git"); Pkg.add(PackageSpec(url="https://github.com/KM3NeT/KM3io.jl.git",rev="b701bd50bebbd3da286b754e8a8bda19a17aa082"))'
+          julia --project=/tmp/r121-julia scripts/decode_orion_r121.jl /tmp/KM3NeT_00000267_00025291_L1.root /tmp/orion-r121/decoded.csv
+          cp /tmp/r121-julia/Manifest.toml /tmp/orion-r121/
+          python workspace/janus_orion_r121_natural.py --archive /tmp/r121-source.zip --decoded /tmp/orion-r121/decoded.csv --out /tmp/orion-r121
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orion-r121-natural
+          path: /tmp/orion-r121/
+          retention-days: 30

@@ -1,0 +1,244 @@
+{
+  "schema": "janus.orion.r119.wavefront.receipt.v1",
+  "date": "2026-11-30",
+  "contracts": [
+    "17abbcfebdf41a3f6f333716eb61decf182d9248",
+    "19d63382e68a37717a97e56dc5b23b4a388a3396",
+    "8758108891273a3ea4e5bc6a1f6715788521b3e5"
+  ],
+  "input": {
+    "artifact": 15404685828,
+    "sha256": "820d43d0b4e6ace4ad4b1df5853453dbfb24c5c73dd2f6668af0fa1b845910d9",
+    "verified_by_read": true,
+    "publisher_km3_md5": "2f0ca07c01f15413e17a2540db5538a2"
+  },
+  "scope": {
+    "doms": 145,
+    "pmts": 3424,
+    "full_training_pmts": 1809,
+    "calibration_du": [
+      15,
+      19,
+      21,
+      24,
+      26,
+      28,
+      32
+    ],
+    "test_du": [
+      16,
+      20,
+      22,
+      25,
+      27,
+      30
+    ],
+    "fit_count": 8,
+    "orientation_fields_present": true,
+    "measured_optical_calibration_acquired": false
+  },
+  "primary": {
+    "thresholds_ns": {
+      "single": [
+        672.8684510722842,
+        128,
+        128
+      ],
+      "triple": [
+        558.9824500710351,
+        128,
+        128
+      ]
+    },
+    "methods": [
+      "q25",
+      "matched",
+      "matched_memory"
+    ],
+    "all_injections_detected": 0,
+    "gate": false,
+    "reason": "clipped matched calibration thresholds plus q25 threshold too high"
+  },
+  "secondary": {
+    "method_order": [
+      "q25",
+      "matched",
+      "matched_memory"
+    ],
+    "thresholds_ns": {
+      "single": [
+        392.41945877253124,
+        88,
+        89.98616819940698
+      ],
+      "triple": [
+        102.14856624097686,
+        65.5,
+        67.5522206781572
+      ]
+    },
+    "unmodified_flagged_test_du": {
+      "single": [
+        [],
+        [
+          16,
+          22
+        ],
+        [
+          16,
+          22
+        ]
+      ],
+      "triple": [
+        [
+          22,
+          27
+        ],
+        [],
+        []
+      ]
+    },
+    "translation_check_max_abs_error_ns": 0,
+    "shifts_ns": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "single": {
+      "n_per_shift": 140,
+      "exact_localized": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          5
+        ],
+        [
+          0,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          95
+        ],
+        [
+          0,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          6,
+          95
+        ]
+      ]
+    },
+    "triple": {
+      "n_per_shift": 92,
+      "detected": [
+        [
+          42,
+          42,
+          42,
+          42,
+          42,
+          42,
+          40,
+          45,
+          85
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          43,
+          92
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          28,
+          92
+        ]
+      ],
+      "exact_localized": [
+        [
+          0,
+          4,
+          4,
+          4,
+          4,
+          4,
+          3,
+          7,
+          38
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          24,
+          64
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          18,
+          69
+        ]
+      ]
+    },
+    "gate": false
+  },
+  "files_sha256": {
+    "orion_r119_wavefront.py": "c53c9cfae8834d0ded9f54d1f6c52a07cd01080541ecf8945a78dceadeea95c0",
+    "orion_r119b_contrast.py": "979148772c8d2c8a7796e6a69667cf192d0d485de5fc9a394904f5b2cfee544b",
+    "JANUS_ORION_R119_WAVEFRONT.json": "b0cb88d0a925195f3adf7ebdf147f7d9d41a89e12280f06689e3956ab19ce404",
+    "JANUS_ORION_R119B_CONTRAST.json": "fcb3809806a1fe1c606d154331587ac9e8b57a016a26670847b66b4259f1148e"
+  },
+  "limits": [
+    "single event, repeated deterministic injections not independent",
+    "no ground-truth direct/scattered photons or calibrated acceptance; mixture proxy",
+    "composite likelihood assumes PMT factorization",
+    "water index and group velocity inherited from published code at 460nm; no measured individual response",
+    "secondary exploratory repair not independent confirmation",
+    "no full-DU or common offset identification via local contrast",
+    "local scripts not yet independently replayed in CI",
+    "native ORION/RETINA not executed"
+  ],
+  "decision": "LARGE_LOCAL_SHIFT_DIAGNOSTIC_GAIN__TARGET_1_TO_4NS_FAIL__PHYSICAL_HOLD",
+  "physical_admission": false
+}

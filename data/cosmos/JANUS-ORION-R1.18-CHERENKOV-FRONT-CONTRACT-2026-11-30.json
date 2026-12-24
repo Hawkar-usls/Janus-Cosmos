@@ -1,0 +1,21 @@
+{
+  "schema": "janus.orion.r118.front.contract.v1",
+  "date": "2026-11-30",
+  "parent": "bd5633764058fd6f2abdb828ae9a6afca7e3a55b",
+  "input": {
+    "path": "JANUS_ORION_R117_TRACKING.json",
+    "sha256": "b61afd60b193be38c6f2fe0cf7e4babe9ed6929d5cd6549c40fcbe77b024ff48",
+    "raw_artifact": 15404685828
+  },
+  "split": "sorted DU identifiers alternating: calibration index even, test index odd; 7 calibration, 6 test; same event; predictions already fit on other DUs so not independent event holdout",
+  "geometry": "within each DU sort DOMs by z; edges between consecutive modules if distance <=60m; connected windows length 1,3; whole DU",
+  "methods": [
+    "physics absolute residual scan",
+    "ORION spatial-memory residual scan",
+    "ORION spatial-memory local contrast for windows 1,3; whole DU median unchanged"
+  ],
+  "scores": "absolute median residual in each window, local contrast subtract median of complement; threshold per window size and method = max of calibration DU scores; strict exceedance; no optimization on test",
+  "injection": "enumerate all eligible windows in test DUs, both signs, magnitudes 0,4,8,16,32,64,128 ns; inject only held-out observed times, freeze predictions; detection any scanned window exceeds threshold, exact localization if argmax injected window; no random independent trials",
+  "common_shift": "test refit invariance by shifting all event times and intercept equally, compare prediction residual; no common-clock identification",
+  "gate": "report comparative sensitivity and false flags on unmodified test DUs; no physical admission, no claimed false positive probability from seven lines; no native ORION execution"
+}

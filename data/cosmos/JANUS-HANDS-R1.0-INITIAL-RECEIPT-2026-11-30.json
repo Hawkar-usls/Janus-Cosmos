@@ -1,0 +1,99 @@
+{
+  "schema": "janus.hands.r1.0",
+  "date": "2026-11-30",
+  "status": "EXPLORATORY_DIAGNOSTIC_EXECUTED_NATIVE_TACHYON_HOLD",
+  "source": {
+    "path": "data/cosmos/COSMOS-ALI-V4-FERMI-RAW-EVENT-DIAGNOSTICS-2026-10-18.json",
+    "git_blob": "4da2dba5b0d825a81b5296f0e5d5e7e776cf94c6",
+    "kind": "existing COSMOS derived candidate receipt, not fresh raw FITS"
+  },
+  "tachyon": {
+    "repo": "Hawkar-usls/janus-meta-registry",
+    "pr": 842,
+    "commit": "b20c34ae955e9656e57a26082750a533b2059d97",
+    "status": "synthetic-only input contract; not executed on astronomical data"
+  },
+  "observed_diagnostics": [
+    {
+      "grb": "090510",
+      "n": 32,
+      "pretrigger": 0,
+      "min_s": 0.732234,
+      "max_s": 98.927444,
+      "max_GeV": 29.914779297000003,
+      "peak_time_s": 0.829319,
+      "r_log_energy_time": -0.22369947439885818
+    },
+    {
+      "grb": "090902B",
+      "n": 67,
+      "pretrigger": 0,
+      "min_s": 2.905352,
+      "max_s": 601.491853,
+      "max_GeV": 39.881582031,
+      "peak_time_s": 81.749104,
+      "r_log_energy_time": 0.15314014877211535
+    },
+    {
+      "grb": "130427A",
+      "n": 76,
+      "pretrigger": 0,
+      "min_s": 10.967716,
+      "max_s": 4281.899637,
+      "max_GeV": 94.116390625,
+      "peak_time_s": 243.12966,
+      "r_log_energy_time": 0.05720422774569837
+    }
+  ],
+  "limits": [
+    "selection and observation windows differ; no pretrigger search claim",
+    "no association probability, exposure or spectral response correction",
+    "Pearson r descriptive, post-hoc, not a discovery test",
+    "trigger is not source emission time"
+  ],
+  "lanes": [
+    {
+      "name": "GW170817",
+      "role": "ordinary multimessenger timing control",
+      "lag_s": 1.74,
+      "sigma_s": 0.05,
+      "source": "https://dcc.ligo.org/LIGO-P1700308/public"
+    },
+    {
+      "name": "SN1987A",
+      "role": "source delay control",
+      "source": "https://t2k-experiment.org/neutrinos/sources-and-experiments/"
+    },
+    {
+      "name": "TXS0506+056",
+      "role": "candidate for emission and spectral modeling; not a speed measurement",
+      "source": "https://icecube.wisc.edu/data-releases/2018/07/icecube-data-from-2008-to-2017-related-to-analysis-of-txs-0506056/"
+    },
+    {
+      "name": "AUGER",
+      "role": "directional cosmic ray sky with exposure and magnetic deflection",
+      "source": "https://opendata.auger.org/data.php"
+    },
+    {
+      "name": "NMDB_GOES",
+      "role": "local radiation variability; station pressure, geomagnetic rigidity, solar wind and clock controls",
+      "sources": [
+        "https://www.nmdb.eu/",
+        "https://www.ncei.noaa.gov/products/space-weather/partners/swpc-products-and-data"
+      ]
+    }
+  ],
+  "admission": {
+    "physical": false,
+    "production": false,
+    "reason": "Unknown intrinsic lag, calibration and path; native adapter and independent replication absent.",
+    "model": "dt_obs=dt_source+dt_propagation+dt_path+dt_clock",
+    "required": [
+      "freeze null, event windows and trial correction before holdout",
+      "match coordinate/time frame and independent provenance",
+      "source-emission constraints, response, exposure, background and path uncertainty",
+      "negative and positive controls; preserve unresolved and missing data",
+      "independent validation; no inference from negative trigger-relative lag"
+    ]
+  }
+}

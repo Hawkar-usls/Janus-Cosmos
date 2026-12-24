@@ -1,0 +1,14 @@
+{
+  "schema": "janus.orion.r126.absolute-time.contract.v1",
+  "parent": "82f13eb7afcdc0b5607292ca264d7b17eb6c40e4",
+  "source": {
+    "artifact": 15434383530,
+    "sha256": "2ba5595439ff21279064729d192b1964e858c8f7422bc5b0b4ed83fd3e3ff86a",
+    "doi": "10.17632/9bssd95tn2.1",
+    "article": "10.3390/s24020381"
+  },
+  "scope": "Datasets 4 and 5 simultaneously recorded per paper section 4.1.2, 86400 rows each, first column index not absolute timestamp; phase degrees inferred from publication and magnitudes, no header, conversion conditional on this mapping at 10 MHz: 100/360 ns per degree. No independent absolute anchor or labeled relock events. Other 6 files inventory only.",
+  "split": "first 43200 rows calibration, last 43200 test; disjoint 128-point blocks (64 before,64 after). No overlap. discard remainder.",
+  "metrics": "raw phase std, correlation of paired series, lag1 and lag64 autocorrelation; compare adjacent block mean difference empirical calibration threshold q99 higher versus iid normal 2.575829*sd(first half)*sqrt(2/64). In each test block inject step ±1,2,4 ns into second half on first or second link separately. Strict threshold, report null flagged and injected detection; gate <=5% observed null and >=90% each magnitude; sample dependence and unknown real faults mean not physical FAR. Common shift on all 3 nodes cancels from both link measurements identically. Synthetic ideal anchor rank test B versus B plus [1,0,0]; no real anchor claim. No training.",
+  "physical_admission": false
+}
