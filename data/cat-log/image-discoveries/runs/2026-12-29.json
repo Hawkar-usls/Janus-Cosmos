@@ -1,0 +1,2272 @@
+{
+  "day": "2026-12-29",
+  "duplicates": 0,
+  "fields": [
+    {
+      "catalog_queries": [
+        {
+          "catalog": "SIMBAD",
+          "error": "TimeoutError('The read operation timed out')",
+          "radius_deg": 0.05,
+          "status": "UNKNOWN",
+          "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+10001+main_id%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C335.897%2C-32.522%2C0.05%29%29%3D1"
+        },
+        {
+          "catalog": "Gaia_DR3",
+          "error": "<HTTPError 503: '503'>",
+          "radius_deg": 0.05,
+          "status": "UNKNOWN",
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+10001+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C335.897%2C-32.522%2C0.05%29%29%3D1"
+        },
+        {
+          "bytes": 4573,
+          "catalog": "2MASS",
+          "path": "data/cat-log/evidence/8243fe0199c4d6a2fb6e2eec43eeb0edc88aa78a0ab88ce2e6e1a89ef8b17e5e.txt",
+          "radius_deg": 0.05,
+          "rows": 15,
+          "sha256": "8243fe0199c4d6a2fb6e2eec43eeb0edc88aa78a0ab88ce2e6e1a89ef8b17e5e",
+          "status": "VALIDATED_CONE",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=fp_psc&spatial=Cone&objstr=335.897+-32.522&radius=180.0&radunits=arcsec&outfmt=1&outrows=10001&selcols=designation%2Cra%2Cdec"
+        },
+        {
+          "bytes": 16635,
+          "catalog": "AllWISE",
+          "path": "data/cat-log/evidence/9ee09af8ca32ee6cceebec0977ea646d22c210c7755eecbd79e06e12d0f48aa4.txt",
+          "radius_deg": 0.05,
+          "rows": 140,
+          "sha256": "9ee09af8ca32ee6cceebec0977ea646d22c210c7755eecbd79e06e12d0f48aa4",
+          "status": "VALIDATED_CONE",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=allwise_p3as_psd&spatial=Cone&objstr=335.897+-32.522&radius=180.0&radunits=arcsec&outfmt=1&outrows=10001&selcols=designation%2Cra%2Cdec"
+        }
+      ],
+      "center": [
+        335.897,
+        -32.522
+      ],
+      "detections": {
+        "CDS/P/2MASS/K": 2,
+        "CDS/P/DSS2/blue": 12,
+        "CDS/P/DSS2/red": 15
+      },
+      "groups": [
+        {
+          "association_ambiguous": false,
+          "dec": -32.52433514540186,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.52433514540186,
+                "peak_local_mad": 112.5256947230728,
+                "ra": 335.9166775832997,
+                "x": 42.05196691357909,
+                "y": 115.0362133635813
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.52415241758078,
+                "peak_local_mad": 84.05489064668687,
+                "ra": 335.9164475769682,
+                "x": 43.04473246660035,
+                "y": 115.97196204877862
+              },
+              "separation_arcsec": 0.9592462590214698,
+              "survey": "CDS/P/DSS2/blue"
+            },
+            {
+              "image_sha256": "8421ac17bd97b0e711661dde2216e39de91fa94081260ff92fdee44cc9455442",
+              "point": {
+                "dec": -32.52453567973356,
+                "peak_local_mad": 75.28361501105749,
+                "ra": 335.91669025370396,
+                "x": 41.99745853574151,
+                "y": 114.00946751956528
+              },
+              "separation_arcsec": 0.7229473093670971,
+              "survey": "CDS/P/2MASS/K"
+            }
+          ],
+          "peak_local_mad": 112.5256947230728,
+          "ra": 335.9166775832997,
+          "x": 42.05196691357909,
+          "y": 115.0362133635813
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.5116216572802,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.5116216572802,
+                "peak_local_mad": 79.40850340595749,
+                "ra": 335.91878293957546,
+                "x": 32.94984870834106,
+                "y": 180.12750293543868
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.51162418272633,
+                "peak_local_mad": 71.33815317223157,
+                "ra": 335.9187536751543,
+                "x": 33.076203595921875,
+                "y": 180.11459845247688
+              },
+              "separation_arcsec": 0.08930540439182487,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 79.40850340595749,
+          "ra": 335.91878293957546,
+          "x": 32.94984870834106,
+          "y": 180.12750293543868
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.533351937127726,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.533351937127726,
+                "peak_local_mad": 20.563478093839837,
+                "ra": 335.8826236684505,
+                "x": 189.05632629529987,
+                "y": 68.87389791438457
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.53315394264887,
+                "peak_local_mad": 12.636685194521945,
+                "ra": 335.8825952564442,
+                "x": 189.17910550467903,
+                "y": 69.88761306879873
+              },
+              "separation_arcsec": 0.7179774477257111,
+              "survey": "CDS/P/DSS2/blue"
+            },
+            {
+              "image_sha256": "8421ac17bd97b0e711661dde2216e39de91fa94081260ff92fdee44cc9455442",
+              "point": {
+                "dec": -32.53375025048228,
+                "peak_local_mad": 7.765665811999817,
+                "ra": 335.8828460783275,
+                "x": 188.0960094032602,
+                "y": 66.8346621052638
+              },
+              "separation_arcsec": 1.584871105636136,
+              "survey": "CDS/P/2MASS/K"
+            }
+          ],
+          "peak_local_mad": 20.563478093839837,
+          "ra": 335.8826236684505,
+          "x": 189.05632629529987,
+          "y": 68.87389791438457
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.50132847303813,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.50132847303813,
+                "peak_local_mad": 15.995152100639823,
+                "ra": 335.8815037066129,
+                "x": 193.91455196517194,
+                "y": 232.83335377254113
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.50164464488231,
+                "peak_local_mad": 8.05104435563821,
+                "ra": 335.88145754006223,
+                "x": 194.1136676901977,
+                "y": 231.21452478667254
+              },
+              "separation_arcsec": 1.1468169059901177,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 15.995152100639823,
+          "ra": 335.8815037066129,
+          "x": 193.91455196517194,
+          "y": 232.83335377254113
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.505234928724754,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.505234928724754,
+                "peak_local_mad": 15.328334178731353,
+                "ra": 335.88473122259444,
+                "x": 179.9755108184856,
+                "y": 212.83411401800097
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.505377553836304,
+                "peak_local_mad": 20.219594259101086,
+                "ra": 335.88453077855127,
+                "x": 180.84092529061553,
+                "y": 212.1037730183203
+              },
+              "separation_arcsec": 0.7962219889302908,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 15.328334178731353,
+          "ra": 335.88473122259444,
+          "x": 179.9755108184856,
+          "y": 212.83411401800097
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.50654255314221,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.50654255314221,
+                "peak_local_mad": 13.366253018701457,
+                "ra": 335.9067352490202,
+                "x": 84.9646555064814,
+                "y": 206.14020568367908
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.50638004281878,
+                "peak_local_mad": 8.081206974417881,
+                "ra": 335.90649578114403,
+                "x": 85.9985677369628,
+                "y": 206.9723518049889
+              },
+              "separation_arcsec": 0.9331827002210886,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 13.366253018701457,
+          "ra": 335.9067352490202,
+          "x": 84.9646555064814,
+          "y": 206.14020568367908
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.51322359941609,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.51322359941609,
+                "peak_local_mad": 12.7015116957943,
+                "ra": 335.923624781036,
+                "x": 12.046732343167328,
+                "y": 171.92081265064692
+              },
+              "survey": "CDS/P/DSS2/red"
+            }
+          ],
+          "peak_local_mad": 12.7015116957943,
+          "ra": 335.923624781036,
+          "x": 12.046732343167328,
+          "y": 171.92081265064692
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.504779651562856,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.504779651562856,
+                "peak_local_mad": 12.567744127898724,
+                "ra": 335.92106309847856,
+                "x": 23.097110541892885,
+                "y": 215.15645640559129
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.50481845415829,
+                "peak_local_mad": 7.859934099206847,
+                "ra": 335.920864075638,
+                "x": 23.956522727313178,
+                "y": 214.95798024852957
+              },
+              "separation_arcsec": 0.6201793242074346,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 12.567744127898724,
+          "ra": 335.92106309847856,
+          "x": 23.097110541892885,
+          "y": 215.15645640559129
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.52372071249033,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.52372071249033,
+                "peak_local_mad": 10.827662958786936,
+                "ra": 335.87195048521085,
+                "x": 235.13937658765167,
+                "y": 118.17724308485433
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.52371635239847,
+                "peak_local_mad": 11.413616971451725,
+                "ra": 335.8717348844563,
+                "x": 236.0701357522916,
+                "y": 118.19934703183802
+              },
+              "separation_arcsec": 0.654624509464004,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 10.827662958786936,
+          "ra": 335.87195048521085,
+          "x": 235.13937658765167,
+          "y": 118.17724308485433
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.54053032307835,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.54053032307835,
+                "peak_local_mad": 9.63082987963421,
+                "ra": 335.9027647300579,
+                "x": 102.11817367664172,
+                "y": 32.124075254316224
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.5405093780349,
+                "peak_local_mad": 15.80551130376627,
+                "ra": 335.90254139236464,
+                "x": 103.08214206981098,
+                "y": 32.23136504068003
+              },
+              "separation_arcsec": 0.6819754916691626,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 9.63082987963421,
+          "ra": 335.9027647300579,
+          "x": 102.11817367664172,
+          "y": 32.124075254316224
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.5202200789741,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.5202200789741,
+                "peak_local_mad": 9.166677459519885,
+                "ra": 335.875210357085,
+                "x": 221.07009259788973,
+                "y": 136.10357881991075
+              },
+              "survey": "CDS/P/DSS2/red"
+            }
+          ],
+          "peak_local_mad": 9.166677459519885,
+          "ra": 335.875210357085,
+          "x": 221.07009259788973,
+          "y": 136.10357881991075
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.535866590136926,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.535866590136926,
+                "peak_local_mad": 9.110688065937973,
+                "ra": 335.89958533908236,
+                "x": 115.8405360542404,
+                "y": 56.00292620809032
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.535693298007985,
+                "peak_local_mad": 8.955124946336507,
+                "ra": 335.89957224691307,
+                "x": 115.89702621738564,
+                "y": 56.89018327165899
+              },
+              "separation_arcsec": 0.6251157882580706,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 9.110688065937973,
+          "ra": 335.89958533908236,
+          "x": 115.8405360542404,
+          "y": 56.00292620809032
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.51636218676454,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.51636218676454,
+                "peak_local_mad": 8.620687986535213,
+                "ra": 335.8835355310727,
+                "x": 185.13120477881273,
+                "y": 155.8619304123062
+              },
+              "survey": "CDS/P/DSS2/red"
+            }
+          ],
+          "peak_local_mad": 8.620687986535213,
+          "ra": 335.8835355310727,
+          "x": 185.13120477881273,
+          "y": 155.8619304123062
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.50460405460859,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.50460405460859,
+                "peak_local_mad": 8.24676450157829,
+                "ra": 335.91624988272423,
+                "x": 43.88010077847632,
+                "y": 216.05973419731598
+              },
+              "survey": "CDS/P/DSS2/red"
+            }
+          ],
+          "peak_local_mad": 8.24676450157829,
+          "ra": 335.91624988272423,
+          "x": 43.88010077847632,
+          "y": 216.05973419731598
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.49913905636444,
+          "detections": [
+            {
+              "image_sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+              "point": {
+                "dec": -32.49913905636444,
+                "peak_local_mad": 7.195031315480712,
+                "ra": 335.87635991310816,
+                "x": 216.1281411658508,
+                "y": 244.0394047809181
+              },
+              "survey": "CDS/P/DSS2/red"
+            }
+          ],
+          "peak_local_mad": 7.195031315480712,
+          "ra": 335.87635991310816,
+          "x": 216.1281411658508,
+          "y": 244.0394047809181
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.54150697083449,
+          "detections": [
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.54150697083449,
+                "peak_local_mad": 8.971328528941223,
+                "ra": 335.8875320517316,
+                "x": 167.86527589600837,
+                "y": 27.12249558984787
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 8.971328528941223,
+          "ra": 335.8875320517316,
+          "x": 167.86527589600837,
+          "y": 27.12249558984787
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -32.51577129400255,
+          "detections": [
+            {
+              "image_sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+              "point": {
+                "dec": -32.51577129400255,
+                "peak_local_mad": 7.263261631130625,
+                "ra": 335.87991358684496,
+                "x": 200.76899338939577,
+                "y": 158.88506023917532
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 7.263261631130625,
+          "ra": 335.87991358684496,
+          "x": 200.76899338939577,
+          "y": 158.88506023917532
+        }
+      ],
+      "images": [
+        {
+          "bytes": 135360,
+          "center_offset_arcsec": 0.4971844870929464,
+          "content_type": "application/fits",
+          "derived_fits_member": "blind-optical-fits/field-0-red.fits",
+          "derived_fits_sha256": "a278739db1b7a8772125648f8af93b7146690477bde00da2cfdc29279e289b34",
+          "elapsed_seconds": 1.797,
+          "http_status": 200,
+          "original_fits_member": "blind-optical-fits/field-0-red-original.fits",
+          "query": {
+            "coordsys": "icrs",
+            "dec": -32.522,
+            "format": "fits",
+            "fov": 0.05,
+            "height": 256,
+            "hips": "CDS/P/DSS2/red",
+            "projection": "TAN",
+            "ra": 335.897,
+            "width": 256
+          },
+          "retrieved_utc": "2026-12-29T13:34:50.036339+00:00",
+          "scientific_verdict": "HOLD",
+          "sha256": "5ea87a4ac04482ea8cc126ff7cc7c231abc7e6a79a97ef16723a1db701b56ee7",
+          "source": "hips_blind",
+          "status": "FITS_WCS_PASS",
+          "survey": "CDS/P/DSS2/red",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fred&ra=335.897&dec=-32.522&fov=0.05&width=256&height=256&projection=TAN&coordsys=icrs&format=fits",
+          "validation": "FITS_ENVELOPE_ONLY"
+        },
+        {
+          "bytes": 135360,
+          "center_offset_arcsec": 0.4971844870929464,
+          "content_type": "application/fits",
+          "derived_fits_member": "blind-optical-fits/field-0-blue.fits",
+          "derived_fits_sha256": "a4063e3ac57e8fe57b992bda3130d912f51a5d844f8b2d68e0499e773ec60fd8",
+          "elapsed_seconds": 1.426,
+          "http_status": 200,
+          "original_fits_member": "blind-optical-fits/field-0-blue-original.fits",
+          "query": {
+            "coordsys": "icrs",
+            "dec": -32.522,
+            "format": "fits",
+            "fov": 0.05,
+            "height": 256,
+            "hips": "CDS/P/DSS2/blue",
+            "projection": "TAN",
+            "ra": 335.897,
+            "width": 256
+          },
+          "retrieved_utc": "2026-12-29T13:34:52.884768+00:00",
+          "scientific_verdict": "HOLD",
+          "sha256": "104043a56444317390f04834e60df39994463dbafaa223beb876368bda5e02ed",
+          "source": "hips_blind",
+          "status": "FITS_WCS_PASS",
+          "survey": "CDS/P/DSS2/blue",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fblue&ra=335.897&dec=-32.522&fov=0.05&width=256&height=256&projection=TAN&coordsys=icrs&format=fits",
+          "validation": "FITS_ENVELOPE_ONLY"
+        },
+        {
+          "bytes": 267840,
+          "center_offset_arcsec": 0.4971844870929464,
+          "content_type": "application/fits",
+          "derived_fits_member": "blind-optical-fits/field-0-K.fits",
+          "derived_fits_sha256": "760cf1ab33c8faf278b41aefdf2e0d068f6b651f0fa1a632a01bc45054f89b0b",
+          "elapsed_seconds": 1.704,
+          "http_status": 200,
+          "original_fits_member": "blind-optical-fits/field-0-K-original.fits",
+          "query": {
+            "coordsys": "icrs",
+            "dec": -32.522,
+            "format": "fits",
+            "fov": 0.05,
+            "height": 256,
+            "hips": "CDS/P/2MASS/K",
+            "projection": "TAN",
+            "ra": 335.897,
+            "width": 256
+          },
+          "retrieved_utc": "2026-12-29T13:34:55.342429+00:00",
+          "scientific_verdict": "HOLD",
+          "sha256": "8421ac17bd97b0e711661dde2216e39de91fa94081260ff92fdee44cc9455442",
+          "source": "hips_blind",
+          "status": "FITS_WCS_PASS",
+          "survey": "CDS/P/2MASS/K",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2FK&ra=335.897&dec=-32.522&fov=0.05&width=256&height=256&projection=TAN&coordsys=icrs&format=fits",
+          "validation": "FITS_ENVELOPE_ONLY"
+        }
+      ],
+      "index": 0,
+      "single_survey_peaks": 7,
+      "status": "SCREENED",
+      "two_survey_matches": 10,
+      "upsampling_control": [
+        {
+          "results": [
+            {
+              "method": "nearest",
+              "normalized_native_rmse": 0.07186594588903379,
+              "normalized_rebin_rmse": 0.0,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "linear",
+              "normalized_native_rmse": 0.03968152726603396,
+              "normalized_rebin_rmse": 0.031889547397874356,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic",
+              "normalized_native_rmse": 0.01950268606193337,
+              "normalized_rebin_rmse": 0.01119879986896719,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic_rebin_consistent",
+              "normalized_native_rmse": 0.015966892156119503,
+              "normalized_rebin_rmse": 6.455231823888236e-17,
+              "output_shape": [
+                256,
+                256
+              ]
+            }
+          ],
+          "survey": "CDS/P/DSS2/red"
+        },
+        {
+          "results": [
+            {
+              "method": "nearest",
+              "normalized_native_rmse": 0.07884687403138445,
+              "normalized_rebin_rmse": 0.0,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "linear",
+              "normalized_native_rmse": 0.04655056493563162,
+              "normalized_rebin_rmse": 0.03648028494228955,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic",
+              "normalized_native_rmse": 0.024506897000921176,
+              "normalized_rebin_rmse": 0.013014787481915067,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic_rebin_consistent",
+              "normalized_native_rmse": 0.02076543540151148,
+              "normalized_rebin_rmse": 2.1424828255063757e-16,
+              "output_shape": [
+                256,
+                256
+              ]
+            }
+          ],
+          "survey": "CDS/P/DSS2/blue"
+        },
+        {
+          "results": [
+            {
+              "method": "nearest",
+              "normalized_native_rmse": 0.08079013239065905,
+              "normalized_rebin_rmse": 0.0,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "linear",
+              "normalized_native_rmse": 0.05738213709748962,
+              "normalized_rebin_rmse": 0.04570937710673683,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic",
+              "normalized_native_rmse": 0.025981974519531315,
+              "normalized_rebin_rmse": 0.016564690004958707,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic_rebin_consistent",
+              "normalized_native_rmse": 0.02001684403129514,
+              "normalized_rebin_rmse": 1.3582960690043218e-17,
+              "output_shape": [
+                256,
+                256
+              ]
+            }
+          ],
+          "survey": "CDS/P/2MASS/K"
+        }
+      ]
+    },
+    {
+      "catalog_queries": [
+        {
+          "catalog": "SIMBAD",
+          "error": "TimeoutError('The read operation timed out')",
+          "radius_deg": 0.05,
+          "status": "UNKNOWN",
+          "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+10001+main_id%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C150.456%2C49.456999999999994%2C0.05%29%29%3D1"
+        },
+        {
+          "catalog": "Gaia_DR3",
+          "error": "<HTTPError 503: '503'>",
+          "radius_deg": 0.05,
+          "status": "UNKNOWN",
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+10001+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C150.456%2C49.456999999999994%2C0.05%29%29%3D1"
+        },
+        {
+          "bytes": 3743,
+          "catalog": "2MASS",
+          "path": "data/cat-log/evidence/49d098dc0e13a5bbe57aa05a80c45188d324b55723391cd710adfa3e63f9028e.txt",
+          "radius_deg": 0.05,
+          "rows": 10,
+          "sha256": "49d098dc0e13a5bbe57aa05a80c45188d324b55723391cd710adfa3e63f9028e",
+          "status": "VALIDATED_CONE",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=fp_psc&spatial=Cone&objstr=150.456+%2B49.456999999999994&radius=180.0&radunits=arcsec&outfmt=1&outrows=10001&selcols=designation%2Cra%2Cdec"
+        },
+        {
+          "bytes": 17180,
+          "catalog": "AllWISE",
+          "path": "data/cat-log/evidence/2926b5908abfd50c41631b0a9bed57bda35ea5d34c7922617f033cef3a7bd68f.txt",
+          "radius_deg": 0.05,
+          "rows": 145,
+          "sha256": "2926b5908abfd50c41631b0a9bed57bda35ea5d34c7922617f033cef3a7bd68f",
+          "status": "VALIDATED_CONE",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=allwise_p3as_psd&spatial=Cone&objstr=150.456+%2B49.456999999999994&radius=180.0&radunits=arcsec&outfmt=1&outrows=10001&selcols=designation%2Cra%2Cdec"
+        }
+      ],
+      "center": [
+        150.456,
+        49.456999999999994
+      ],
+      "detections": {
+        "CDS/P/2MASS/K": 2,
+        "CDS/P/DSS2/blue": 11,
+        "CDS/P/DSS2/red": 5
+      },
+      "groups": [
+        {
+          "association_ambiguous": false,
+          "dec": 49.4526779170978,
+          "detections": [
+            {
+              "image_sha256": "08dcebb668fe316ca748b694c6eb6cc89b4458cb17ad751bee80fd813c8707fb",
+              "point": {
+                "dec": 49.4526779170978,
+                "peak_local_mad": 49.69672549788675,
+                "ra": 150.420505964492,
+                "x": 245.13793210535647,
+                "y": 104.89874242401348
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.45268001510903,
+                "peak_local_mad": 47.707211864456625,
+                "ra": 150.4204985401419,
+                "x": 245.16263816839978,
+                "y": 104.90949587406686
+              },
+              "separation_arcsec": 0.018945613043298972,
+              "survey": "CDS/P/DSS2/blue"
+            },
+            {
+              "image_sha256": "ff25d19f3250b621e38d7190766fbfbb1a6846e055f9d6fc52611c3ca8f0407d",
+              "point": {
+                "dec": 49.45248199347465,
+                "peak_local_mad": 12.094614942624974,
+                "ra": 150.42055230366097,
+                "x": 244.98416896948558,
+                "y": 103.89554100538606
+              },
+              "separation_arcsec": 0.7136133870824216,
+              "survey": "CDS/P/2MASS/K"
+            }
+          ],
+          "peak_local_mad": 49.69672549788675,
+          "ra": 150.420505964492,
+          "x": 245.13793210535647,
+          "y": 104.89874242401348
+        },
+        {
+          "association_ambiguous": false,
+          "dec": 49.475147489450464,
+          "detections": [
+            {
+              "image_sha256": "08dcebb668fe316ca748b694c6eb6cc89b4458cb17ad751bee80fd813c8707fb",
+              "point": {
+                "dec": 49.475147489450464,
+                "peak_local_mad": 48.72596382412061,
+                "ra": 150.4703935038368,
+                "x": 79.11479326774715,
+                "y": 219.91971512962175
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.47514471212531,
+                "peak_local_mad": 59.82683551627511,
+                "ra": 150.4703951713981,
+                "x": 79.10924280576003,
+                "y": 219.9054962838849
+              },
+              "separation_arcsec": 0.010732350198934712,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 48.72596382412061,
+          "ra": 150.4703935038368,
+          "x": 79.11479326774715,
+          "y": 219.91971512962175
+        },
+        {
+          "association_ambiguous": false,
+          "dec": 49.454238217219526,
+          "detections": [
+            {
+              "image_sha256": "08dcebb668fe316ca748b694c6eb6cc89b4458cb17ad751bee80fd813c8707fb",
+              "point": {
+                "dec": 49.454238217219526,
+                "peak_local_mad": 28.48501730106469,
+                "ra": 150.4374119456424,
+                "x": 188.86629216416904,
+                "y": 112.86729883294966
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.4542628789017,
+                "peak_local_mad": 25.76530398302416,
+                "ra": 150.4376092349211,
+                "x": 188.2096269464565,
+                "y": 112.99340561943141
+              },
+              "separation_arcsec": 0.4701546906558701,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 28.48501730106469,
+          "ra": 150.4374119456424,
+          "x": 188.86629216416904,
+          "y": 112.86729883294966
+        },
+        {
+          "association_ambiguous": false,
+          "dec": 49.45289610340247,
+          "detections": [
+            {
+              "image_sha256": "08dcebb668fe316ca748b694c6eb6cc89b4458cb17ad751bee80fd813c8707fb",
+              "point": {
+                "dec": 49.45289610340247,
+                "peak_local_mad": 21.636596058093485,
+                "ra": 150.48368329445583,
+                "x": 34.85965772276876,
+                "y": 106.00496506745216
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.45289774191121,
+                "peak_local_mad": 14.155916859170762,
+                "ra": 150.4839279264115,
+                "x": 34.045434306754245,
+                "y": 106.0136544900362
+              },
+              "separation_arcsec": 0.5725334182369165,
+              "survey": "CDS/P/DSS2/blue"
+            },
+            {
+              "image_sha256": "ff25d19f3250b621e38d7190766fbfbb1a6846e055f9d6fc52611c3ca8f0407d",
+              "point": {
+                "dec": 49.452691948286834,
+                "peak_local_mad": 8.069981460305105,
+                "ra": 150.48368069530792,
+                "x": 34.86792490505304,
+                "y": 104.95968777892584
+              },
+              "separation_arcsec": 0.7349835868790258,
+              "survey": "CDS/P/2MASS/K"
+            }
+          ],
+          "peak_local_mad": 21.636596058093485,
+          "ra": 150.48368329445583,
+          "x": 34.85965772276876,
+          "y": 106.00496506745216
+        },
+        {
+          "association_ambiguous": false,
+          "dec": 49.44039492920645,
+          "detections": [
+            {
+              "image_sha256": "08dcebb668fe316ca748b694c6eb6cc89b4458cb17ad751bee80fd813c8707fb",
+              "point": {
+                "dec": 49.44039492920645,
+                "peak_local_mad": 12.932395013821179,
+                "ra": 150.46678417207642,
+                "x": 91.09709343364176,
+                "y": 41.98460753544756
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.44040206352349,
+                "peak_local_mad": 19.700853634105723,
+                "ra": 150.466826763772,
+                "x": 90.95530145409818,
+                "y": 42.0211555558772
+              },
+              "separation_arcsec": 0.10295614215833483,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 12.932395013821179,
+          "ra": 150.46678417207642,
+          "x": 91.09709343364176,
+          "y": 41.98460753544756
+        },
+        {
+          "association_ambiguous": false,
+          "dec": 49.47108688094192,
+          "detections": [
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.47108688094192,
+                "peak_local_mad": 9.854734311883279,
+                "ra": 150.43317649137146,
+                "x": 202.93696647238332,
+                "y": 199.13632315388358
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 9.854734311883279,
+          "ra": 150.43317649137146,
+          "x": 202.93696647238332,
+          "y": 199.13632315388358
+        },
+        {
+          "association_ambiguous": false,
+          "dec": 49.45448797827628,
+          "detections": [
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.45448797827628,
+                "peak_local_mad": 9.498399971738463,
+                "ra": 150.431320782642,
+                "x": 209.13898383910836,
+                "y": 114.15189204177595
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 9.498399971738463,
+          "ra": 150.431320782642,
+          "x": 209.13898383910836,
+          "y": 114.15189204177595
+        },
+        {
+          "association_ambiguous": false,
+          "dec": 49.45759387436554,
+          "detections": [
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.45759387436554,
+                "peak_local_mad": 9.455173169898423,
+                "ra": 150.4355526036752,
+                "x": 195.0500477775705,
+                "y": 130.0498640703752
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 9.455173169898423,
+          "ra": 150.4355526036752,
+          "x": 195.0500477775705,
+          "y": 130.0498640703752
+        },
+        {
+          "association_ambiguous": false,
+          "dec": 49.45878350577756,
+          "detections": [
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.45878350577756,
+                "peak_local_mad": 8.562564836985201,
+                "ra": 150.44114322267208,
+                "x": 176.44296317165526,
+                "y": 136.1364204177812
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 8.562564836985201,
+          "ra": 150.44114322267208,
+          "x": 176.44296317165526,
+          "y": 136.1364204177812
+        },
+        {
+          "association_ambiguous": false,
+          "dec": 49.46203958055294,
+          "detections": [
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.46203958055294,
+                "peak_local_mad": 7.964888840306566,
+                "ra": 150.4355608525214,
+                "x": 195.0164247046399,
+                "y": 152.81187070371783
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 7.964888840306566,
+          "ra": 150.4355608525214,
+          "x": 195.0164247046399,
+          "y": 152.81187070371783
+        },
+        {
+          "association_ambiguous": false,
+          "dec": 49.4579848244403,
+          "detections": [
+            {
+              "image_sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+              "point": {
+                "dec": 49.4579848244403,
+                "peak_local_mad": 7.88289946418103,
+                "ra": 150.4376865616394,
+                "x": 187.94763327837848,
+                "y": 132.0497027866489
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 7.88289946418103,
+          "ra": 150.4376865616394,
+          "x": 187.94763327837848,
+          "y": 132.0497027866489
+        }
+      ],
+      "images": [
+        {
+          "bytes": 135360,
+          "center_offset_arcsec": 0.49718448705563656,
+          "content_type": "application/fits",
+          "derived_fits_member": "blind-optical-fits/field-1-red.fits",
+          "derived_fits_sha256": "db5859aac4aeb5e25feea29e6b19ce6600f769fdeddbbf55cd920bdecc0dc457",
+          "elapsed_seconds": 1.3,
+          "http_status": 200,
+          "original_fits_member": "blind-optical-fits/field-1-red-original.fits",
+          "query": {
+            "coordsys": "icrs",
+            "dec": 49.456999999999994,
+            "format": "fits",
+            "fov": 0.05,
+            "height": 256,
+            "hips": "CDS/P/DSS2/red",
+            "projection": "TAN",
+            "ra": 150.456,
+            "width": 256
+          },
+          "retrieved_utc": "2026-12-29T13:35:36.595914+00:00",
+          "scientific_verdict": "HOLD",
+          "sha256": "08dcebb668fe316ca748b694c6eb6cc89b4458cb17ad751bee80fd813c8707fb",
+          "source": "hips_blind",
+          "status": "FITS_WCS_PASS",
+          "survey": "CDS/P/DSS2/red",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fred&ra=150.456&dec=49.456999999999994&fov=0.05&width=256&height=256&projection=TAN&coordsys=icrs&format=fits",
+          "validation": "FITS_ENVELOPE_ONLY"
+        },
+        {
+          "bytes": 135360,
+          "center_offset_arcsec": 0.49718448705563656,
+          "content_type": "application/fits",
+          "derived_fits_member": "blind-optical-fits/field-1-blue.fits",
+          "derived_fits_sha256": "86e06b445e0d1d69348b906ba8bde8c544f96936edc25b839ac5e10cd72cb9da",
+          "elapsed_seconds": 1.405,
+          "http_status": 200,
+          "original_fits_member": "blind-optical-fits/field-1-blue-original.fits",
+          "query": {
+            "coordsys": "icrs",
+            "dec": 49.456999999999994,
+            "format": "fits",
+            "fov": 0.05,
+            "height": 256,
+            "hips": "CDS/P/DSS2/blue",
+            "projection": "TAN",
+            "ra": 150.456,
+            "width": 256
+          },
+          "retrieved_utc": "2026-12-29T13:35:38.925990+00:00",
+          "scientific_verdict": "HOLD",
+          "sha256": "88d0ddcf00db2bc114eb36fdd318814ddea77253af29bb9471770fa41c9112cc",
+          "source": "hips_blind",
+          "status": "FITS_WCS_PASS",
+          "survey": "CDS/P/DSS2/blue",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fblue&ra=150.456&dec=49.456999999999994&fov=0.05&width=256&height=256&projection=TAN&coordsys=icrs&format=fits",
+          "validation": "FITS_ENVELOPE_ONLY"
+        },
+        {
+          "bytes": 267840,
+          "center_offset_arcsec": 0.49718448705563656,
+          "content_type": "application/fits",
+          "derived_fits_member": "blind-optical-fits/field-1-K.fits",
+          "derived_fits_sha256": "f3aa754bd0ff701a0acd94b183c102071666a8edbca11591de49d5a6313f33a2",
+          "elapsed_seconds": 1.128,
+          "http_status": 200,
+          "original_fits_member": "blind-optical-fits/field-1-K-original.fits",
+          "query": {
+            "coordsys": "icrs",
+            "dec": 49.456999999999994,
+            "format": "fits",
+            "fov": 0.05,
+            "height": 256,
+            "hips": "CDS/P/2MASS/K",
+            "projection": "TAN",
+            "ra": 150.456,
+            "width": 256
+          },
+          "retrieved_utc": "2026-12-29T13:35:41.361600+00:00",
+          "scientific_verdict": "HOLD",
+          "sha256": "ff25d19f3250b621e38d7190766fbfbb1a6846e055f9d6fc52611c3ca8f0407d",
+          "source": "hips_blind",
+          "status": "FITS_WCS_PASS",
+          "survey": "CDS/P/2MASS/K",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2FK&ra=150.456&dec=49.456999999999994&fov=0.05&width=256&height=256&projection=TAN&coordsys=icrs&format=fits",
+          "validation": "FITS_ENVELOPE_ONLY"
+        }
+      ],
+      "index": 1,
+      "single_survey_peaks": 6,
+      "status": "SCREENED",
+      "two_survey_matches": 5,
+      "upsampling_control": [
+        {
+          "results": [
+            {
+              "method": "nearest",
+              "normalized_native_rmse": 0.0788838285135787,
+              "normalized_rebin_rmse": 0.0,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "linear",
+              "normalized_native_rmse": 0.061672688070623614,
+              "normalized_rebin_rmse": 0.0439304900091357,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic",
+              "normalized_native_rmse": 0.03744785389852288,
+              "normalized_rebin_rmse": 0.017566694746895706,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic_rebin_consistent",
+              "normalized_native_rmse": 0.03307193670280744,
+              "normalized_rebin_rmse": 6.473686818704188e-17,
+              "output_shape": [
+                256,
+                256
+              ]
+            }
+          ],
+          "survey": "CDS/P/DSS2/red"
+        },
+        {
+          "results": [
+            {
+              "method": "nearest",
+              "normalized_native_rmse": 0.09429068429945892,
+              "normalized_rebin_rmse": 0.0,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "linear",
+              "normalized_native_rmse": 0.08355022725751683,
+              "normalized_rebin_rmse": 0.05240548134863867,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic",
+              "normalized_native_rmse": 0.060701920330595155,
+              "normalized_rebin_rmse": 0.022932710227762266,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic_rebin_consistent",
+              "normalized_native_rmse": 0.05620332671142705,
+              "normalized_rebin_rmse": 2.0129953744509762e-16,
+              "output_shape": [
+                256,
+                256
+              ]
+            }
+          ],
+          "survey": "CDS/P/DSS2/blue"
+        },
+        {
+          "results": [
+            {
+              "method": "nearest",
+              "normalized_native_rmse": 0.06222192124253179,
+              "normalized_rebin_rmse": 0.0,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "linear",
+              "normalized_native_rmse": 0.04749584565958821,
+              "normalized_rebin_rmse": 0.036819362566181124,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic",
+              "normalized_native_rmse": 0.022891973434928686,
+              "normalized_rebin_rmse": 0.013983846456576072,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic_rebin_consistent",
+              "normalized_native_rmse": 0.018124416846463928,
+              "normalized_rebin_rmse": 9.626814229665092e-18,
+              "output_shape": [
+                256,
+                256
+              ]
+            }
+          ],
+          "survey": "CDS/P/2MASS/K"
+        }
+      ]
+    },
+    {
+      "catalog_queries": [
+        {
+          "catalog": "SIMBAD",
+          "error": "TimeoutError('The read operation timed out')",
+          "radius_deg": 0.05,
+          "status": "UNKNOWN",
+          "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+10001+main_id%2Cra%2Cdec+FROM+basic+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C233.099%2C-6.2719999999999985%2C0.05%29%29%3D1"
+        },
+        {
+          "bytes": 4442,
+          "catalog": "Gaia_DR3",
+          "path": "data/cat-log/evidence/c01d13551a87b9eb73303c18029cf62accde4a32e4aff00cdd333845b29014c8.txt",
+          "radius_deg": 0.05,
+          "rows": 77,
+          "sha256": "c01d13551a87b9eb73303c18029cf62accde4a32e4aff00cdd333845b29014c8",
+          "status": "VALIDATED_CONE",
+          "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+10001+source_id%2Cra%2Cdec+FROM+gaiadr3.gaia_source+WHERE+CONTAINS%28POINT%28%27ICRS%27%2Cra%2Cdec%29%2CCIRCLE%28%27ICRS%27%2C233.099%2C-6.2719999999999985%2C0.05%29%29%3D1"
+        },
+        {
+          "bytes": 5402,
+          "catalog": "2MASS",
+          "path": "data/cat-log/evidence/6ed2aab328c6cdb7391a26f8881e6db347322894f35f808cab4ce2993467702c.txt",
+          "radius_deg": 0.05,
+          "rows": 20,
+          "sha256": "6ed2aab328c6cdb7391a26f8881e6db347322894f35f808cab4ce2993467702c",
+          "status": "VALIDATED_CONE",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=fp_psc&spatial=Cone&objstr=233.099+-6.2719999999999985&radius=180.0&radunits=arcsec&outfmt=1&outrows=10001&selcols=designation%2Cra%2Cdec"
+        },
+        {
+          "bytes": 15980,
+          "catalog": "AllWISE",
+          "path": "data/cat-log/evidence/baad2adf35dfd2f7802621847eb96e413ce6c0964a0e3470af4b22a2423e57fa.txt",
+          "radius_deg": 0.05,
+          "rows": 134,
+          "sha256": "baad2adf35dfd2f7802621847eb96e413ce6c0964a0e3470af4b22a2423e57fa",
+          "status": "VALIDATED_CONE",
+          "url": "https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?catalog=allwise_p3as_psd&spatial=Cone&objstr=233.099+-6.2719999999999985&radius=180.0&radunits=arcsec&outfmt=1&outrows=10001&selcols=designation%2Cra%2Cdec"
+        }
+      ],
+      "center": [
+        233.099,
+        -6.2719999999999985
+      ],
+      "detections": {
+        "CDS/P/2MASS/K": 6,
+        "CDS/P/DSS2/blue": 17,
+        "CDS/P/DSS2/red": 16
+      },
+      "groups": [
+        {
+          "association_ambiguous": false,
+          "dec": -6.2745290448413815,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.2745290448413815,
+                "peak_local_mad": 81.97082211989377,
+                "ra": 233.10666506129473,
+                "x": 87.9899807461121,
+                "y": 114.05100603881455
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.274366635193436,
+                "peak_local_mad": 73.46385495338542,
+                "ra": 233.10666420110363,
+                "x": 87.99434638990338,
+                "y": 114.88254345631336
+              },
+              "separation_arcsec": 0.5846828352844661,
+              "survey": "CDS/P/DSS2/blue"
+            },
+            {
+              "image_sha256": "00594f8efee89a61f505ea4d2d245e11d58b517f28d665cbd98bd23d04c3d5a8",
+              "point": {
+                "dec": -6.274694612641036,
+                "peak_local_mad": 24.50156015241544,
+                "ra": 233.10685179001118,
+                "x": 87.03966954140597,
+                "y": 113.20328488471809
+              },
+              "separation_arcsec": 0.8954077227899242,
+              "survey": "CDS/P/2MASS/K"
+            }
+          ],
+          "peak_local_mad": 81.97082211989377,
+          "ra": 233.10666506129473,
+          "x": 87.9899807461121,
+          "y": 114.05100603881455
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.252077761481275,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.252077761481275,
+                "peak_local_mad": 80.12169424588555,
+                "ra": 233.11824057561802,
+                "x": 29.074159002853307,
+                "y": 229.00006823802536
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.252068899282555,
+                "peak_local_mad": 67.82831862298075,
+                "ra": 233.11807629157843,
+                "x": 29.910288985500234,
+                "y": 229.04547314799512
+              },
+              "separation_arcsec": 0.588770027175547,
+              "survey": "CDS/P/DSS2/blue"
+            },
+            {
+              "image_sha256": "00594f8efee89a61f505ea4d2d245e11d58b517f28d665cbd98bd23d04c3d5a8",
+              "point": {
+                "dec": -6.2522641856446235,
+                "peak_local_mad": 23.249255814619342,
+                "ra": 233.1184217433537,
+                "x": 28.152132320181366,
+                "y": 228.04554253506151
+              },
+              "separation_arcsec": 0.9331325323543682,
+              "survey": "CDS/P/2MASS/K"
+            }
+          ],
+          "peak_local_mad": 80.12169424588555,
+          "ra": 233.11824057561802,
+          "x": 29.074159002853307,
+          "y": 229.00006823802536
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.263610207086433,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.263610207086433,
+                "peak_local_mad": 78.02563794406157,
+                "ra": 233.10311662839464,
+                "x": 106.04868472240264,
+                "y": 169.9556551806968
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.263615407439486,
+                "peak_local_mad": 71.23106920733632,
+                "ra": 233.1031164965833,
+                "x": 106.04935577677027,
+                "y": 169.92902937932044
+              },
+              "separation_arcsec": 0.018727212211168704,
+              "survey": "CDS/P/DSS2/blue"
+            },
+            {
+              "image_sha256": "00594f8efee89a61f505ea4d2d245e11d58b517f28d665cbd98bd23d04c3d5a8",
+              "point": {
+                "dec": -6.2637763788152485,
+                "peak_local_mad": 22.706164241299728,
+                "ra": 233.10329663501142,
+                "x": 105.13255959812787,
+                "y": 169.1048486244203
+              },
+              "separation_arcsec": 0.8790910662498287,
+              "survey": "CDS/P/2MASS/K"
+            }
+          ],
+          "peak_local_mad": 78.02563794406157,
+          "ra": 233.10311662839464,
+          "x": 106.04868472240264,
+          "y": 169.9556551806968
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.2577607366686925,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.2577607366686925,
+                "peak_local_mad": 76.99098619414302,
+                "ra": 233.11963108439173,
+                "x": 21.998241326209904,
+                "y": 199.9029645074649
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.257945493070899,
+                "peak_local_mad": 76.41759644645563,
+                "ra": 233.11981700566102,
+                "x": 21.05203380194571,
+                "y": 198.95697436275802
+              },
+              "separation_arcsec": 0.9407712412123365,
+              "survey": "CDS/P/DSS2/blue"
+            },
+            {
+              "image_sha256": "00594f8efee89a61f505ea4d2d245e11d58b517f28d665cbd98bd23d04c3d5a8",
+              "point": {
+                "dec": -6.258147059352485,
+                "peak_local_mad": 73.32694463860464,
+                "ra": 233.11980735357832,
+                "x": 21.10119894048314,
+                "y": 197.92495688399123
+              },
+              "separation_arcsec": 1.52712516270716,
+              "survey": "CDS/P/2MASS/K"
+            }
+          ],
+          "peak_local_mad": 76.99098619414302,
+          "ra": 233.11963108439173,
+          "x": 21.998241326209904,
+          "y": 199.9029645074649
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.2643782118479505,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.2643782118479505,
+                "peak_local_mad": 62.912935002223605,
+                "ra": 233.0942907258582,
+                "x": 150.96751237017037,
+                "y": 166.0234456156406
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.264386959888028,
+                "peak_local_mad": 60.631352658191574,
+                "ra": 233.09428825180052,
+                "x": 150.98010350658413,
+                "y": 165.97865553932664
+              },
+              "separation_arcsec": 0.03271373860153413,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 62.912935002223605,
+          "ra": 233.0942907258582,
+          "x": 150.96751237017037,
+          "y": 166.0234456156406
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.253830794538143,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.253830794538143,
+                "peak_local_mad": 61.60979427698112,
+                "ra": 233.0795641748394,
+                "x": 225.91924044409308,
+                "y": 220.02450153385234
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.25383922763953,
+                "peak_local_mad": 49.69392842381241,
+                "ra": 233.07955617810902,
+                "x": 225.95993845584243,
+                "y": 219.9813225464241
+              },
+              "separation_arcsec": 0.04172057708423029,
+              "survey": "CDS/P/DSS2/blue"
+            },
+            {
+              "image_sha256": "00594f8efee89a61f505ea4d2d245e11d58b517f28d665cbd98bd23d04c3d5a8",
+              "point": {
+                "dec": -6.253996055967364,
+                "peak_local_mad": 10.386664415959473,
+                "ra": 233.07975803176515,
+                "x": 224.93256843561218,
+                "y": 219.17839921586125
+              },
+              "separation_arcsec": 0.9139030073722335,
+              "survey": "CDS/P/2MASS/K"
+            }
+          ],
+          "peak_local_mad": 61.60979427698112,
+          "ra": 233.0795641748394,
+          "x": 225.91924044409308,
+          "y": 220.02450153385234
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.2815903550214065,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.2815903550214065,
+                "peak_local_mad": 29.340692722981128,
+                "ra": 233.08191638349658,
+                "x": 213.94297039299937,
+                "y": 77.89596674539025
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.281732712625351,
+                "peak_local_mad": 14.460619801029283,
+                "ra": 233.08191574397515,
+                "x": 213.94620134098702,
+                "y": 77.16709570089193
+              },
+              "separation_arcsec": 0.5124924835926488,
+              "survey": "CDS/P/DSS2/blue"
+            },
+            {
+              "image_sha256": "00594f8efee89a61f505ea4d2d245e11d58b517f28d665cbd98bd23d04c3d5a8",
+              "point": {
+                "dec": -6.281745148289226,
+                "peak_local_mad": 8.605442733864125,
+                "ra": 233.08205774193678,
+                "x": 213.22353485817715,
+                "y": 77.10344858083877
+              },
+              "separation_arcsec": 0.7525975342429364,
+              "survey": "CDS/P/2MASS/K"
+            }
+          ],
+          "peak_local_mad": 29.340692722981128,
+          "ra": 233.08191638349658,
+          "x": 213.94297039299937,
+          "y": 77.89596674539025
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.259887712460099,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.259887712460099,
+                "peak_local_mad": 28.50596853124469,
+                "ra": 233.09764084539106,
+                "x": 133.91737929260518,
+                "y": 189.01490024629106
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.259909345112985,
+                "peak_local_mad": 34.219133110221655,
+                "ra": 233.09778226358898,
+                "x": 133.19763508011818,
+                "y": 188.90414283047954
+              },
+              "separation_arcsec": 0.5120270854400678,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 28.50596853124469,
+          "ra": 233.09764084539106,
+          "x": 133.91737929260518,
+          "y": 189.01490024629106
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.289011676950201,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.289011676950201,
+                "peak_local_mad": 20.494525289556407,
+                "ra": 233.120418076184,
+                "x": 17.99938619740169,
+                "y": 39.897985240276626
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.28901303180498,
+                "peak_local_mad": 17.834004102081714,
+                "ra": 233.1204390684291,
+                "x": 17.892552991714947,
+                "y": 39.89104400629817
+              },
+              "separation_arcsec": 0.07527547254318973,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 20.494525289556407,
+          "ra": 233.120418076184,
+          "x": 17.99938619740169,
+          "y": 39.897985240276626
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.290789322105329,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.290789322105329,
+                "peak_local_mad": 20.42611469322198,
+                "ra": 233.11626032809107,
+                "x": 39.15924836459442,
+                "y": 30.797223697415728
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.290790910568684,
+                "peak_local_mad": 26.175133723280585,
+                "ra": 233.11625422457573,
+                "x": 39.19031046403927,
+                "y": 30.7890917895035
+              },
+              "separation_arcsec": 0.022576574327926712,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 20.42611469322198,
+          "ra": 233.11626032809107,
+          "x": 39.15924836459442,
+          "y": 30.797223697415728
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.264598262231888,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.264598262231888,
+                "peak_local_mad": 18.893375815800535,
+                "ra": 233.10684550389774,
+                "x": 87.07088833111725,
+                "y": 164.89659687196516
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.264578933104087,
+                "peak_local_mad": 16.130797135524276,
+                "ra": 233.10665996674413,
+                "x": 88.01516451381575,
+                "y": 164.99557594503588
+              },
+              "separation_arcsec": 0.6675817105106314,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 18.893375815800535,
+          "ra": 233.10684550389774,
+          "x": 87.07088833111725,
+          "y": 164.89659687196516
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.26886117652131,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.26886117652131,
+                "peak_local_mad": 18.268979590782898,
+                "ra": 233.08448390935078,
+                "x": 200.87796642782195,
+                "y": 143.06975330063563
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.268873562549674,
+                "peak_local_mad": 23.438113567846937,
+                "ra": 233.08446878139526,
+                "x": 200.954956655905,
+                "y": 143.00633470617421
+              },
+              "separation_arcsec": 0.07013443205693128,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 18.268979590782898,
+          "ra": 233.08448390935078,
+          "x": 200.87796642782195,
+          "y": 143.06975330063563
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.273132987264739,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.273132987264739,
+                "peak_local_mad": 12.414269618290835,
+                "ra": 233.0827111479866,
+                "x": 209.89955174284987,
+                "y": 121.19781796333217
+              },
+              "survey": "CDS/P/DSS2/red"
+            }
+          ],
+          "peak_local_mad": 12.414269618290835,
+          "ra": 233.0827111479866,
+          "x": 209.89955174284987,
+          "y": 121.19781796333217
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.265351130403418,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.265351130403418,
+                "peak_local_mad": 9.230199737708631,
+                "ra": 233.09072018105064,
+                "x": 169.13946516650796,
+                "y": 161.04187803935832
+              },
+              "survey": "CDS/P/DSS2/red"
+            }
+          ],
+          "peak_local_mad": 9.230199737708631,
+          "ra": 233.09072018105064,
+          "x": 169.13946516650796,
+          "y": 161.04187803935832
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.2577527592068405,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.2577527592068405,
+                "peak_local_mad": 8.424529290290844,
+                "ra": 233.09978622374828,
+                "x": 122.99851988009164,
+                "y": 199.94586674258383
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.257770041961287,
+                "peak_local_mad": 8.379927842189087,
+                "ra": 233.09995230703967,
+                "x": 122.15324032199446,
+                "y": 199.85737764211748
+              },
+              "separation_arcsec": 0.597585064312434,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 8.424529290290844,
+          "ra": 233.09978622374828,
+          "x": 122.99851988009164,
+          "y": 199.94586674258383
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.270470895064503,
+          "detections": [
+            {
+              "image_sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+              "point": {
+                "dec": -6.270470895064503,
+                "peak_local_mad": 8.189470609250519,
+                "ra": 233.12063722588363,
+                "x": 16.880175646778312,
+                "y": 134.82674573520924
+              },
+              "survey": "CDS/P/DSS2/red"
+            },
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.270619819294263,
+                "peak_local_mad": 7.050639481339431,
+                "ra": 233.12043088712892,
+                "x": 17.930340941120143,
+                "y": 134.06429678270788
+              },
+              "separation_arcsec": 0.912485966999698,
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 8.189470609250519,
+          "ra": 233.12063722588363,
+          "x": 16.880175646778312,
+          "y": 134.82674573520924
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.2661197930918595,
+          "detections": [
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.2661197930918595,
+                "peak_local_mad": 7.995701679400332,
+                "ra": 233.11744267760469,
+                "x": 33.13762807990667,
+                "y": 157.10500874627073
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 7.995701679400332,
+          "ra": 233.11744267760469,
+          "x": 33.13762807990667,
+          "y": 157.10500874627073
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.266931333062131,
+          "detections": [
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.266931333062131,
+                "peak_local_mad": 7.589533398809293,
+                "ra": 233.08151208152486,
+                "x": 216.003071155308,
+                "y": 152.9500904317626
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 7.589533398809293,
+          "ra": 233.08151208152486,
+          "x": 216.003071155308,
+          "y": 152.9500904317626
+        },
+        {
+          "association_ambiguous": false,
+          "dec": -6.249354182355178,
+          "detections": [
+            {
+              "image_sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+              "point": {
+                "dec": -6.249354182355178,
+                "peak_local_mad": 7.036679480577006,
+                "ra": 233.10412301245023,
+                "x": 100.926044820252,
+                "y": 242.9464581300253
+              },
+              "survey": "CDS/P/DSS2/blue"
+            }
+          ],
+          "peak_local_mad": 7.036679480577006,
+          "ra": 233.10412301245023,
+          "x": 100.926044820252,
+          "y": 242.9464581300253
+        }
+      ],
+      "images": [
+        {
+          "bytes": 135360,
+          "center_offset_arcsec": 0.4971844870629322,
+          "content_type": "application/fits",
+          "derived_fits_member": "blind-optical-fits/field-2-red.fits",
+          "derived_fits_sha256": "560d2608989e16de54820ca38728571348ba251b018b2b3badfc37189502730f",
+          "elapsed_seconds": 1.46,
+          "http_status": 200,
+          "original_fits_member": "blind-optical-fits/field-2-red-original.fits",
+          "query": {
+            "coordsys": "icrs",
+            "dec": -6.2719999999999985,
+            "format": "fits",
+            "fov": 0.05,
+            "height": 256,
+            "hips": "CDS/P/DSS2/red",
+            "projection": "TAN",
+            "ra": 233.099,
+            "width": 256
+          },
+          "retrieved_utc": "2026-12-29T13:36:21.550463+00:00",
+          "scientific_verdict": "HOLD",
+          "sha256": "6353c790805223ebd9c161de338dedf44fc0cee22f34387d3fe31e397ce6df08",
+          "source": "hips_blind",
+          "status": "FITS_WCS_PASS",
+          "survey": "CDS/P/DSS2/red",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fred&ra=233.099&dec=-6.2719999999999985&fov=0.05&width=256&height=256&projection=TAN&coordsys=icrs&format=fits",
+          "validation": "FITS_ENVELOPE_ONLY"
+        },
+        {
+          "bytes": 135360,
+          "center_offset_arcsec": 0.4971844870629322,
+          "content_type": "application/fits",
+          "derived_fits_member": "blind-optical-fits/field-2-blue.fits",
+          "derived_fits_sha256": "726c8560577af6022218b64520cac29de52771a4854abface38d57db53a3ffdf",
+          "elapsed_seconds": 1.194,
+          "http_status": 200,
+          "original_fits_member": "blind-optical-fits/field-2-blue-original.fits",
+          "query": {
+            "coordsys": "icrs",
+            "dec": -6.2719999999999985,
+            "format": "fits",
+            "fov": 0.05,
+            "height": 256,
+            "hips": "CDS/P/DSS2/blue",
+            "projection": "TAN",
+            "ra": 233.099,
+            "width": 256
+          },
+          "retrieved_utc": "2026-12-29T13:36:24.044321+00:00",
+          "scientific_verdict": "HOLD",
+          "sha256": "85e8a63d71b804a4736415a785295010ef194ffc131aae47abad8915db659044",
+          "source": "hips_blind",
+          "status": "FITS_WCS_PASS",
+          "survey": "CDS/P/DSS2/blue",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fblue&ra=233.099&dec=-6.2719999999999985&fov=0.05&width=256&height=256&projection=TAN&coordsys=icrs&format=fits",
+          "validation": "FITS_ENVELOPE_ONLY"
+        },
+        {
+          "bytes": 267840,
+          "center_offset_arcsec": 0.4971844870629322,
+          "content_type": "application/fits",
+          "derived_fits_member": "blind-optical-fits/field-2-K.fits",
+          "derived_fits_sha256": "dfae14fd91ed112866a9b2b98c0534d6126f1484235735c9b5d5b9ded414891d",
+          "elapsed_seconds": 1.566,
+          "http_status": 200,
+          "original_fits_member": "blind-optical-fits/field-2-K-original.fits",
+          "query": {
+            "coordsys": "icrs",
+            "dec": -6.2719999999999985,
+            "format": "fits",
+            "fov": 0.05,
+            "height": 256,
+            "hips": "CDS/P/2MASS/K",
+            "projection": "TAN",
+            "ra": 233.099,
+            "width": 256
+          },
+          "retrieved_utc": "2026-12-29T13:36:26.271748+00:00",
+          "scientific_verdict": "HOLD",
+          "sha256": "00594f8efee89a61f505ea4d2d245e11d58b517f28d665cbd98bd23d04c3d5a8",
+          "source": "hips_blind",
+          "status": "FITS_WCS_PASS",
+          "survey": "CDS/P/2MASS/K",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2FK&ra=233.099&dec=-6.2719999999999985&fov=0.05&width=256&height=256&projection=TAN&coordsys=icrs&format=fits",
+          "validation": "FITS_ENVELOPE_ONLY"
+        }
+      ],
+      "index": 2,
+      "single_survey_peaks": 5,
+      "status": "SCREENED",
+      "two_survey_matches": 14,
+      "upsampling_control": [
+        {
+          "results": [
+            {
+              "method": "nearest",
+              "normalized_native_rmse": 0.04244333086372446,
+              "normalized_rebin_rmse": 0.0,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "linear",
+              "normalized_native_rmse": 0.02277410617207092,
+              "normalized_rebin_rmse": 0.018985360743209365,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic",
+              "normalized_native_rmse": 0.010259038821782489,
+              "normalized_rebin_rmse": 0.006313851635577535,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic_rebin_consistent",
+              "normalized_native_rmse": 0.008085985102061165,
+              "normalized_rebin_rmse": 2.1003117567416486e-17,
+              "output_shape": [
+                256,
+                256
+              ]
+            }
+          ],
+          "survey": "CDS/P/DSS2/red"
+        },
+        {
+          "results": [
+            {
+              "method": "nearest",
+              "normalized_native_rmse": 0.04179242848497102,
+              "normalized_rebin_rmse": 0.0,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "linear",
+              "normalized_native_rmse": 0.022681306488889275,
+              "normalized_rebin_rmse": 0.01884782922168024,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic",
+              "normalized_native_rmse": 0.010384659799398122,
+              "normalized_rebin_rmse": 0.006222528971637605,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic_rebin_consistent",
+              "normalized_native_rmse": 0.008313921598521727,
+              "normalized_rebin_rmse": 6.197649506954968e-17,
+              "output_shape": [
+                256,
+                256
+              ]
+            }
+          ],
+          "survey": "CDS/P/DSS2/blue"
+        },
+        {
+          "results": [
+            {
+              "method": "nearest",
+              "normalized_native_rmse": 0.08575724752280531,
+              "normalized_rebin_rmse": 0.0,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "linear",
+              "normalized_native_rmse": 0.06042404390750773,
+              "normalized_rebin_rmse": 0.04854862991383457,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic",
+              "normalized_native_rmse": 0.026103240159638847,
+              "normalized_rebin_rmse": 0.017459640498938195,
+              "output_shape": [
+                256,
+                256
+              ]
+            },
+            {
+              "method": "cubic_rebin_consistent",
+              "normalized_native_rmse": 0.019404641209762662,
+              "normalized_rebin_rmse": 1.8369285879065975e-17,
+              "output_shape": [
+                256,
+                256
+              ]
+            }
+          ],
+          "survey": "CDS/P/2MASS/K"
+        }
+      ]
+    }
+  ],
+  "matched_known": 37,
+  "no_match_all_four": 0,
+  "run_id": "52531839134",
+  "schema": "janus.cat-log.blind.v1",
+  "scientific_status": "HOLD",
+  "unknown_catalog_status": 10,
+  "upscaler_evidence_allowed": false
+}
